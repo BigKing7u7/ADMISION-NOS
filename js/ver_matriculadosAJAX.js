@@ -15,7 +15,7 @@ class MatriculadosManager {
         this.loadVacantes();
         this.loadProgramas();
         this.loadProcesos();
-        
+
         // Inicializar tooltips de Bootstrap
         this.initTooltips();
     }
@@ -34,7 +34,7 @@ class MatriculadosManager {
         document.getElementById('filtroPrograma')?.addEventListener('change', () => this.loadMatriculados());
         document.getElementById('filtroProceso')?.addEventListener('change', () => this.loadMatriculados());
         document.getElementById('filtroModalidad')?.addEventListener('change', () => this.loadMatriculados());
-        
+
         // Búsqueda
         const searchInput = document.getElementById('busqueda');
         if (searchInput) {
@@ -61,7 +61,7 @@ class MatriculadosManager {
         document.getElementById('filtroProceso').value = '';
         document.getElementById('filtroModalidad').value = '';
         document.getElementById('busqueda').value = '';
-        
+
         // Recargar datos
         this.loadMatriculados();
         this.showSuccess('Filtros limpiados');
@@ -82,7 +82,7 @@ class MatriculadosManager {
             }
 
             const result = await response.json();
-            
+
             if (!result.success) {
                 throw new Error(result.error || 'Error desconocido');
             }
@@ -101,7 +101,7 @@ class MatriculadosManager {
     async loadMatriculados(page = 1) {
         try {
             this.showLoading();
-            
+
             const filters = {
                 page: page,
                 limit: this.itemsPerPage,
@@ -120,7 +120,7 @@ class MatriculadosManager {
             this.renderMatriculados(result.data);
             this.renderPagination(result.pagination);
             this.updateTotals(result.totals);
-            
+
         } catch (error) {
             console.error('Error cargando matriculados:', error);
             this.showError('Error al cargar matriculados: ' + error.message);
@@ -134,7 +134,7 @@ class MatriculadosManager {
             const result = await this.makeRequest({
                 action: 'obtener_estadisticas_matriculados'
             });
-            
+
             this.updateEstadisticas(result.data);
         } catch (error) {
             console.error('Error cargando estadísticas:', error);
@@ -146,7 +146,7 @@ class MatriculadosManager {
             const result = await this.makeRequest({
                 action: 'obtener_estadisticas_vacantes'
             });
-            
+
             this.vacantesData = result.data;
             this.renderVacantes(result.data);
             this.updateEstadisticasVacantes(result.data);
@@ -160,7 +160,7 @@ class MatriculadosManager {
             const result = await this.makeRequest({
                 action: 'obtener_programas'
             });
-            
+
             this.populateSelect('filtroPrograma', result.data, 'id', 'nombre_programa');
         } catch (error) {
             console.error('Error cargando programas:', error);
@@ -172,7 +172,7 @@ class MatriculadosManager {
             const result = await this.makeRequest({
                 action: 'obtener_procesos'
             });
-            
+
             this.populateSelect('filtroProceso', result.data, 'id', 'nombre');
         } catch (error) {
             console.error('Error cargando procesos:', error);
@@ -251,12 +251,11 @@ class MatriculadosManager {
                 </td>
                 <td>
                     <div class="d-flex flex-column">
-                        <span class="badge ${vacante.ordinarios_matriculados > 0 ? 'bg-danger' : 'bg-secondary'}" 
-                              ${vacante.hay_flexibilidad ? `data-bs-toggle="tooltip" data-bs-placement="top" title="Cupos efectivos: ${vacante.cupos_ordinarios_original} originales + ${vacante.exonerados_no_utilizados} transferidos"` : ''}>
+                        <span class="badge ${vacante.ordinarios_matriculados > 0 ? 'bg-danger' : 'bg-secondary'}">
                             ${vacante.ordinarios_matriculados}/${vacante.cupos_ordinarios_efectivos}
                         </span>
                         ${vacante.hay_flexibilidad ? `
-                            <small class="text-muted">
+                            <small class="text-success">
                                 <i class="fas fa-plus"></i> +${vacante.exonerados_no_utilizados} cupos
                             </small>
                         ` : ''}
@@ -264,12 +263,12 @@ class MatriculadosManager {
                 </td>
                 <td>
                     <span class="badge ${vacante.exonerados_matriculados > 0 ? 'bg-danger' : 'bg-secondary'}">
-                        ${vacante.exonerados_matriculados}/${vacante.cupos_exonerados_original}
+                        ${vacante.exonerados_matriculados}/${vacante.limite_exonerados}
                     </span>
                 </td>
                 <td>
-                    <span class="badge ${vacante.observados > 0 ? 'bg-warning' : 'bg-secondary'}">
-                        ${vacante.observados}
+                    <span class="badge ${vacante.total_observados > 0 ? 'bg-warning' : 'bg-secondary'}">
+                        ${vacante.total_observados}
                     </span>
                 </td>
                 <td>
@@ -281,13 +280,13 @@ class MatriculadosManager {
                     </span>
                 </td>
                 <td>
-                    <span class="badge bg-danger">
-                        ${vacante.total_disponibles} DISPONIBLES
+                    <span class="badge ${vacante.cupos_disponibles > 0 ? 'bg-success' : 'bg-danger'}">
+                        ${vacante.cupos_disponibles} DISPONIBLES
                     </span>
                 </td>
             </tr>
         `).join('');
-        
+
         // Reinicializar tooltips después de renderizar
         this.initTooltips();
     }
@@ -313,8 +312,8 @@ class MatriculadosManager {
 
     updateEstadisticasVacantes(vacantes) {
         const totalProgramas = vacantes.length;
-        const totalVacantes = vacantes.reduce((sum, v) => sum + v.total_disponibles, 0);
-        
+        const totalVacantes = vacantes.reduce((sum, v) => sum + (v.cupos_disponibles || 0), 0);
+
         document.getElementById('totalProgramas').textContent = totalProgramas;
         document.getElementById('totalVacantes').textContent = totalVacantes;
     }
@@ -354,14 +353,14 @@ class MatriculadosManager {
         if (!container) return;
 
         const { current_page, total_pages, total_records } = pagination;
-        
+
         if (total_pages <= 1) {
             container.innerHTML = '';
             return;
         }
 
         let paginationHTML = '';
-        
+
         // Botón anterior
         paginationHTML += `
             <li class="page-item ${current_page === 1 ? 'disabled' : ''}">
@@ -402,7 +401,7 @@ class MatriculadosManager {
                 action: 'obtener_matriculado',
                 dni: dni
             });
-            
+
             this.showMatriculadoModal(result.data);
         } catch (error) {
             console.error('Error obteniendo matriculado:', error);
@@ -416,7 +415,7 @@ class MatriculadosManager {
                 action: 'obtener_documentos',
                 dni: dni
             });
-            
+
             this.showDocumentsModal(dni, result.data);
         } catch (error) {
             console.error('Error obteniendo documentos:', error);
@@ -441,7 +440,7 @@ class MatriculadosManager {
                 action: 'eliminar_matriculado',
                 dni: dni
             });
-            
+
             this.showSuccess('Matriculado eliminado exitosamente');
             this.loadMatriculados();
             this.loadEstadisticas();
@@ -458,20 +457,20 @@ class MatriculadosManager {
         if (container && container.hasAttribute('data-user-role')) {
             return container.getAttribute('data-user-role');
         }
-        
+
         // Fallback: verificar si los botones de eliminar están visibles
         const deleteButtons = document.querySelectorAll('.btn-outline-danger');
         if (deleteButtons.length === 0) {
             return 'verificador'; // Solo puede ver
         }
-        
+
         return 'admin'; // Por defecto, asumir admin
     }
 
     showMatriculadoModal(matriculado) {
         const modal = document.getElementById('viewMatriculadoModal');
         const body = document.getElementById('viewMatriculadoModalBody');
-        
+
         if (!modal || !body) return;
 
         body.innerHTML = `
@@ -506,7 +505,7 @@ class MatriculadosManager {
     showDocumentsModal(dni, documentos) {
         const modal = document.getElementById('documentsModal');
         const body = document.getElementById('documentsModalBody');
-        
+
         if (!modal || !body) return;
 
         if (documentos.length === 0) {
@@ -587,7 +586,7 @@ class MatriculadosManager {
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         `;
         document.body.appendChild(notification);
-        
+
         // Auto-remover después de 5 segundos
         setTimeout(() => {
             if (notification.parentNode) {
@@ -607,7 +606,7 @@ class MatriculadosManager {
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         `;
         document.body.appendChild(notification);
-        
+
         // Auto-remover después de 8 segundos
         setTimeout(() => {
             if (notification.parentNode) {
@@ -623,13 +622,13 @@ class MatriculadosManager {
         if (filtroPrograma) {
             filtroPrograma.value = programaId;
         }
-        
+
         // Recargar matriculados con el filtro
         this.loadMatriculados();
-        
+
         // Resaltar la fila seleccionada
         this.resaltarProgramaSeleccionado(programaId);
-        
+
         // Scroll suave a la tabla de matriculados
         const matriculadosSection = document.querySelector('.matriculados-section');
         if (matriculadosSection) {
@@ -643,7 +642,7 @@ class MatriculadosManager {
         filas.forEach(fila => {
             fila.classList.remove('table-active');
         });
-        
+
         // Resaltar la fila seleccionada
         const filaSeleccionada = document.querySelector(`#programasTableBody tr[data-programa-id="${programaId}"]`);
         if (filaSeleccionada) {
@@ -660,7 +659,7 @@ function refreshVacantes() {
 // Función global para exportar
 function exportarMatriculados() {
     console.log('Función exportarMatriculados llamada');
-    
+
     try {
         // Obtener filtros actuales
         const filters = {
@@ -670,19 +669,19 @@ function exportarMatriculados() {
             modalidad: document.getElementById('filtroModalidad')?.value || '',
             search: document.getElementById('busqueda')?.value || ''
         };
-        
+
         console.log('Filtros aplicados:', filters);
-        
+
         // Crear formulario para descarga directa
         const form = document.createElement('form');
         form.method = 'POST';
         form.action = '../controllers/exportar_matriculados.php';
         form.target = '_blank';
         form.style.display = 'none';
-        
+
         // No necesitamos action para el controlador específico de exportación
         // El controlador exportar_matriculados.php maneja directamente la exportación
-        
+
         // Agregar filtros como campos ocultos (solo los que tienen valor)
         Object.keys(filters).forEach(key => {
             if (filters[key] && filters[key].trim() !== '') {
@@ -694,26 +693,26 @@ function exportarMatriculados() {
                 console.log(`Agregando filtro: ${key} = ${filters[key]}`);
             }
         });
-        
+
         // Agregar formulario al DOM, enviarlo y removerlo
         document.body.appendChild(form);
         console.log('Enviando formulario de exportación...');
         form.submit();
-        
+
         // Remover formulario después de un pequeño delay
         setTimeout(() => {
             if (document.body.contains(form)) {
                 document.body.removeChild(form);
             }
         }, 1000);
-        
+
         // Mostrar notificación
         if (matriculadosManager) {
             matriculadosManager.showSuccess('Exportación iniciada. El archivo se descargará automáticamente.');
         } else {
             alert('Exportación iniciada. El archivo se descargará automáticamente.');
         }
-        
+
     } catch (error) {
         console.error('Error en exportación:', error);
         if (matriculadosManager) {
@@ -727,29 +726,29 @@ function exportarMatriculados() {
 // Función global para abrir modal de columnas
 function toggleColumnas() {
     console.log('Función toggleColumnas llamada - Abriendo modal');
-    
+
     const table = document.getElementById('matriculadosTable');
     if (!table) {
         console.error('Tabla matriculadosTable no encontrada');
         return;
     }
-    
+
     // Obtener todas las columnas
     const columns = table.querySelectorAll('th');
     const columnasCheckboxes = document.getElementById('columnasCheckboxes');
-    
+
     if (!columnasCheckboxes) {
         console.error('Contenedor de checkboxes no encontrado');
         return;
     }
-    
+
     // Generar checkboxes para cada columna con diseño moderno
     let checkboxesHTML = '';
     columns.forEach((column, index) => {
         const columnName = column.textContent.trim();
         const isVisible = column.style.display !== 'none';
         const isAlwaysVisible = index === 0 || index === columns.length - 1; // DNI y Acciones
-        
+
         // Iconos para cada tipo de columna
         const getColumnIcon = (columnName) => {
             const name = columnName.toLowerCase();
@@ -763,7 +762,7 @@ function toggleColumnas() {
             if (name.includes('acción') || name.includes('accion')) return 'fas fa-cogs';
             return 'fas fa-columns';
         };
-        
+
         checkboxesHTML += `
             <div class="column-checkbox-item ${isAlwaysVisible ? 'always-visible' : ''}">
                 <div class="form-check">
@@ -781,9 +780,9 @@ function toggleColumnas() {
             </div>
         `;
     });
-    
+
     columnasCheckboxes.innerHTML = checkboxesHTML;
-    
+
     // Abrir modal
     const modal = new bootstrap.Modal(document.getElementById('columnasModal'));
     modal.show();
@@ -792,23 +791,23 @@ function toggleColumnas() {
 // Función para aplicar la configuración de columnas
 function aplicarConfiguracionColumnas() {
     console.log('Aplicando configuración de columnas');
-    
+
     const table = document.getElementById('matriculadosTable');
     if (!table) return;
-    
+
     const columns = table.querySelectorAll('th');
     const rows = table.querySelectorAll('tbody tr');
-    
+
     // Contador de cambios
     let cambiosAplicados = 0;
-    
+
     // Aplicar configuración de cada columna
     columns.forEach((column, index) => {
         const checkbox = document.getElementById(`columna_${index}`);
         if (checkbox) {
             const isChecked = checkbox.checked;
             const wasVisible = column.style.display !== 'none';
-            
+
             if (isChecked && !wasVisible) {
                 // Mostrar columna
                 column.style.display = '';
@@ -830,11 +829,11 @@ function aplicarConfiguracionColumnas() {
             }
         }
     });
-    
+
     // Cerrar modal con animación
     const modal = bootstrap.Modal.getInstance(document.getElementById('columnasModal'));
     modal.hide();
-    
+
     // Mostrar notificación personalizada
     setTimeout(() => {
         if (matriculadosManager) {
@@ -851,7 +850,7 @@ function aplicarConfiguracionColumnas() {
 
 // Inicializar cuando el DOM esté listo
 let matriculadosManager;
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     console.log('DOM cargado, inicializando MatriculadosManager');
     matriculadosManager = new MatriculadosManager();
     matriculadosManager.init();

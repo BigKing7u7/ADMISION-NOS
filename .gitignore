@@ -1,0 +1,38 @@
+# =====================================================
+# GIT IGNORE - Archivos a NO subir a GitHub
+# =====================================================
+
+# Archivo con contraseñas y credenciales REALES
+.env
+
+# Archivos temporales
+*.tmp
+*.log
+*.cache
+
+# Archivos de usuario (uploads)
+uploads/*
+!uploads/.htaccess
+
+# Logs del sistema
+logs/*
+!logs/.htaccess
+
+# Backups de base de datos
+backups/*
+!backups/.htaccess
+
+# Archivos de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos de cache de PHP
+*.php~

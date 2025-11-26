@@ -165,7 +165,7 @@ require_once '../templates/sidebar.php';
 <div class="modal fade" id="programaModal" tabindex="-1" aria-labelledby="programaModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <div class="modal-header bg-primary text-white">
+            <div class="modal-header modal-info">
                 <h5 class="modal-title" id="programaModalLabel">
                     <i class="fas fa-graduation-cap"></i>
                     <span id="modalTitle">Nuevo Programa</span>
@@ -207,23 +207,6 @@ require_once '../templates/sidebar.php';
                     </button>
                 </div>
             </form>
-        </div>
-    </div>
-</div>
-
-
-
-<style>
-.card {
-    border: none;
-    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
-    border-radius: 0.5rem;
-}
-
-.card-header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border-radius: 0.5rem 0.5rem 0 0 !important;
     border: none;
 }
 
@@ -684,7 +667,7 @@ require_once '../templates/sidebar.php';
 <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <div class="modal-header bg-danger text-white">
+            <div class="modal-header modal-danger">
                 <h5 class="modal-title" id="confirmModalLabel">
                     <i class="fas fa-exclamation-triangle"></i>
                     Confirmar Eliminación
@@ -822,7 +805,7 @@ document.getElementById('programaForm').addEventListener('submit', function(e) {
 $(document).ready(function() {
     $('#programasTable').DataTable({
         language: {
-            url: '//cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'
+            url: 'https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'
         },
         responsive: true,
         order: [[0, 'desc']]

@@ -47,55 +47,6 @@ if ($rol !== 'admin') {
 // Obtener datos de modalidades
 try {
     $stmt = $dbh->query("SELECT * FROM modalidad ORDER BY nombre");
-    $modalidades = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} catch (PDOException $e) {
-    $modalidades = [];
-    error_log("Error al obtener modalidades: " . $e->getMessage());
-}
-
-// Contar inscripciones por modalidad
-try {
-    $stmt = $dbh->query("
-        SELECT m.id, COUNT(i.id) as total 
-        FROM modalidad m 
-        LEFT JOIN inscripcion i ON i.modalidad_id = m.id AND i.activo = 1
-        GROUP BY m.id
-    ");
-    $statsModalidades = [];
-    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-        $statsModalidades[$row['id']] = $row['total'];
-    }
-} catch (PDOException $e) {
-    $statsModalidades = [];
-}
-
-$activePage = 'configurar_modalidades';
-require_once '../templates/header.php';
-require_once '../templates/sidebar.php';
-?>
-
-    <main class="main-content">
-        <div class="content-wrapper">
-            <!-- Page Header - Diseño Moderno Azul -->
-            <div class="page-header">
-                <div class="d-flex justify-content-between align-items-center flex-wrap">
-                    <div class="flex-grow-1">
-                        <h1 class="page-title">
-                            <i class="fas fa-layer-group"></i> 
-                            Configurar Modalidades
-                        </h1>
-                        <p class="page-subtitle">Administra las modalidades de admisión de la institución</p>
-                    </div>
-                    <div class="d-flex gap-2 flex-shrink-0">
-                        <button class="btn btn-light" id="btnExportar" title="Exportar">
-                            <i class="fas fa-download"></i>
-                            <span class="btn-text d-none d-sm-inline">Exportar</span>
-                        </button>
-                        <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#modalidadModal" onclick="limpiarFormulario()" title="Nueva Modalidad">
-                            <i class="fas fa-plus"></i>
-                            <span class="btn-text d-none d-sm-inline">Nueva Modalidad</span>
-                        </button>
-                    </div>
                 </div>
             </div>
             <!-- Cards de Estadísticas Minimalistas -->
@@ -851,7 +802,7 @@ document.getElementById('modalidadForm').addEventListener('submit', function(e) 
 $(document).ready(function() {
     $('#modalidadesTable').DataTable({
         language: {
-            url: '//cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'
+            url: 'https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'
         },
         responsive: true,
         order: [[0, 'desc']]

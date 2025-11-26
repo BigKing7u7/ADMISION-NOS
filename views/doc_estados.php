@@ -35,7 +35,7 @@ require_once '../templates/sidebar.php';
 <script>
 $(function(){
   $('#estadosValTable').DataTable({
-    language: { url: '//cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json' },
+    language: { url: 'https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json' },
     ajax: { url:'../controllers/documentosController.php', type:'POST', data:{ action:'estados_validacion' }, dataSrc: json => (json && json.data)? json.data : [] }
   });
 });

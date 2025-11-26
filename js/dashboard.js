@@ -7,35 +7,32 @@ let sidebarCollapsed = false;
 let currentUser = null;
 
 // Inicialización cuando el DOM esté listo
-document.addEventListener('DOMContentLoaded', function() {
+// Inicializar dashboard cuando el DOM esté listo
+document.addEventListener('DOMContentLoaded', function () {
+    console.log('Dashboard: Inicializando...');
     initializeDashboard();
-    loadDynamicData();
-    setupEventListeners();
-    setupKeyboardShortcuts();
-    
-    // Configurar actualizaciones automáticas
-    setInterval(loadDynamicData, 300000); // Actualizar cada 5 minutos
 });
 
-// Función de inicialización del dashboard
+// Función principal de inicialización del dashboard
 function initializeDashboard() {
-    // Crear overlay para sidebar móvil
-    createSidebarOverlay();
-    
-    // Cargar tema guardado
-    loadTheme();
-    
-    // Cargar estado del sidebar
-    loadSidebarState();
-    
-    // Inicializar tooltips
-    initializeTooltips();
-    
-    // Configurar animaciones de entrada
-    animateDashboardElements();
-    
-    // Configurar comportamiento responsivo
-    setupResponsiveBehavior();
+    console.log('Dashboard: Configurando componentes...');
+
+    // NOTA: Sidebar/overlay ahora manejados por footer.php
+    // createSidebarOverlay(); // DEPRECATED - no llamar
+
+    // Configurar estadísticas
+    // initializeStats(); // Removed: Function not defined
+
+
+    // Configurar gráficos si existen
+    if (typeof Chart !== 'undefined') {
+        initializeCharts();
+    }
+
+    // Cargar datos iniciales
+    loadDynamicData();
+
+    // NOTA: setupResponsiveBehavior ahora manejado por footer.php
 }
 
 // Función para cargar datos dinámicos
@@ -65,11 +62,11 @@ async function updateStats() {
         });
 
         const data = await response.json();
-        
+
         if (data.success) {
             updateStatCards(data.data);
         }
-        
+
     } catch (error) {
         console.error('Error updating stats:', error);
     }
@@ -79,13 +76,13 @@ async function updateStats() {
 function generateStatCards(statsData) {
     const statsGrid = document.getElementById('statsGrid');
     if (!statsGrid) return;
-    
+
     // Obtener configuración del rol desde el servidor o usar configuración por defecto
     const roleConfig = window.roleConfig || getDefaultRoleConfig();
-    
+
     // Limpiar el grid
     statsGrid.innerHTML = '';
-    
+
     // Generar tarjetas según la configuración del rol
     roleConfig.stats_cards.forEach(card => {
         const cardElement = createStatCard(card, statsData);
@@ -98,7 +95,7 @@ function createStatCard(cardConfig, statsData) {
     const card = document.createElement('div');
     card.className = 'stat-card';
     card.setAttribute('data-stat', cardConfig.id);
-    
+
     // Obtener el valor de los datos
     let value = 0;
     if (statsData.postulantes && statsData.postulantes[cardConfig.id]) {
@@ -108,7 +105,7 @@ function createStatCard(cardConfig, statsData) {
     } else if (statsData.documentos && statsData.documentos[cardConfig.id]) {
         value = statsData.documentos[cardConfig.id];
     }
-    
+
     card.innerHTML = `
         <div class="stat-icon" style="background: ${cardConfig.color}">
             <i class="fas ${cardConfig.icon}"></i>
@@ -119,7 +116,7 @@ function createStatCard(cardConfig, statsData) {
             <span class="stat-trend" data-trend></span>
         </div>
     `;
-    
+
     return card;
 }
 
@@ -128,10 +125,10 @@ function getDefaultRoleConfig() {
     // Esta configuración debería venir del servidor, pero por ahora usamos una por defecto
     return {
         stats_cards: [
-            {id: 'total_postulantes', title: 'Total Postulantes', icon: 'fa-users', color: '#22c55e'},
-            {id: 'inscritos', title: 'Inscritos', icon: 'fa-user-check', color: '#3b82f6'},
-            {id: 'matriculados', title: 'Matriculados', icon: 'fa-user-graduate', color: '#16a34a'},
-            {id: 'observados', title: 'En Observación', icon: 'fa-exclamation-triangle', color: '#f59e0b'}
+            { id: 'total_postulantes', title: 'Total Postulantes', icon: 'fa-users', color: '#22c55e' },
+            { id: 'inscritos', title: 'Inscritos', icon: 'fa-user-check', color: '#3b82f6' },
+            { id: 'matriculados', title: 'Matriculados', icon: 'fa-user-graduate', color: '#16a34a' },
+            { id: 'observados', title: 'En Observación', icon: 'fa-exclamation-triangle', color: '#f59e0b' }
         ]
     };
 }
@@ -144,16 +141,16 @@ function updateStatCards(statsData) {
         generateStatCards(statsData);
         return;
     }
-    
+
     // Actualizar tarjetas existentes
     statCards.forEach(card => {
         const statId = card.getAttribute('data-stat');
         const statValue = card.querySelector('h3');
         const trendElement = card.querySelector('[data-trend]');
-        
+
         if (statValue && statId) {
             let value = 0;
-            
+
             // Buscar el valor en los datos según la estructura
             if (statsData.postulantes && statsData.postulantes[statId]) {
                 value = statsData.postulantes[statId];
@@ -162,13 +159,13 @@ function updateStatCards(statsData) {
             } else if (statsData.documentos && statsData.documentos[statId]) {
                 value = statsData.documentos[statId];
             }
-            
+
             // Animar el cambio de número
             const currentValue = parseInt(statValue.getAttribute('data-value') || '0');
             animateNumberChange(statValue, currentValue, value);
             statValue.setAttribute('data-value', value);
         }
-        
+
         // Actualizar tendencias si existen
         if (trendElement && statsData.tendencias && statsData.tendencias[statId]) {
             const trend = statsData.tendencias[statId];
@@ -190,11 +187,11 @@ async function updateRecentActivity() {
         });
 
         const data = await response.json();
-        
+
         if (data.success) {
             renderRecentActivity(data.data);
         }
-        
+
     } catch (error) {
         console.error('Error updating activity:', error);
     }
@@ -230,11 +227,11 @@ async function updateUserInfo() {
         });
 
         const data = await response.json();
-        
+
         if (data.success) {
             updateUserProfile(data.data);
         }
-        
+
     } catch (error) {
         console.error('Error updating user info:', error);
     }
@@ -246,19 +243,19 @@ function updateUserProfile(userData) {
     const profileRole = document.querySelector('.profile-role');
     const userAvatar = document.querySelector('.user-avatar');
     const headerUserName = document.querySelector('.user-profile span');
-    
+
     if (profileName && userData.nombre_completo) {
         profileName.textContent = userData.nombre_completo;
     }
-    
+
     if (profileRole && userData.rol) {
         profileRole.textContent = userData.rol.toUpperCase();
     }
-    
+
     if (userAvatar && userData.iniciales) {
         userAvatar.textContent = userData.iniciales;
     }
-    
+
     if (headerUserName && userData.nombre_completo) {
         headerUserName.textContent = userData.nombre_completo;
     }
@@ -276,7 +273,7 @@ async function updateSidebarBadges() {
         });
 
         const data = await response.json();
-        
+
         if (data.success) {
             const badges = {
                 'badge-postulantes': data.data.postulantes?.total_postulantes || 0,
@@ -291,7 +288,7 @@ async function updateSidebarBadges() {
                 }
             });
         }
-        
+
     } catch (error) {
         console.error('Error updating badges:', error);
     }
@@ -301,26 +298,26 @@ async function updateSidebarBadges() {
 function animateNumberChange(element, from, to) {
     const duration = 1000;
     const start = performance.now();
-    
+
     function update(currentTime) {
         const elapsed = currentTime - start;
         const progress = Math.min(elapsed / duration, 1);
-        
+
         const current = Math.floor(from + (to - from) * progress);
         element.textContent = current.toLocaleString();
-        
+
         if (progress < 1) {
             requestAnimationFrame(update);
         }
     }
-    
+
     requestAnimationFrame(update);
 }
 
 // Función para alternar tema
 function toggleTheme() {
     isDarkTheme = !isDarkTheme;
-    
+
     if (isDarkTheme) {
         document.body.classList.add('dark-theme');
         document.querySelector('.theme-toggle i').className = 'fas fa-sun';
@@ -328,10 +325,10 @@ function toggleTheme() {
         document.body.classList.remove('dark-theme');
         document.querySelector('.theme-toggle i').className = 'fas fa-moon';
     }
-    
+
     // Guardar preferencia
     localStorage.setItem('darkTheme', isDarkTheme);
-    
+
     // Mostrar notificación
     showNotification(
         isDarkTheme ? 'Modo oscuro activado' : 'Modo claro activado',
@@ -349,42 +346,17 @@ function loadTheme() {
     }
 }
 
-// Función para alternar sidebar
+// DEPRECATED: toggleSidebar ahora manejado por footer.php
+// Esta función se mantiene comentada para compatibilidad
+/*
 function toggleSidebar() {
-    const sidebar = document.getElementById('sidebar');
-    const mainContent = document.getElementById('mainContent');
-    const overlay = document.querySelector('.sidebar-overlay');
-    const profileMenu = document.getElementById('profile-menu');
-    const isMobile = window.innerWidth < 768;
-    if (sidebar && mainContent) {
-        if (isMobile) {
-            const isOpen = sidebar.classList.toggle('show');
-            if (isOpen) {
-                sidebar.classList.remove('collapsed');
-                if (overlay) overlay.classList.add('show');
-                document.body.classList.add('sidebar-open');
-            } else {
-                sidebar.classList.add('collapsed');
-                sidebar.classList.remove('show');
-                if (overlay) overlay.classList.remove('show');
-                document.body.classList.remove('sidebar-open');
-            }
-            if (profileMenu && profileMenu.classList.contains('show')) {
-                profileMenu.classList.remove('show');
-                const closeBtn = profileMenu.querySelector('.close-modal-btn');
-                if (closeBtn) closeBtn.remove();
-            }
-        } else {
-            sidebar.classList.toggle('collapsed');
-            mainContent.classList.toggle('expanded');
-            if (sidebar.classList.contains('collapsed')) {
-                document.body.classList.add('sidebar-collapsed');
-            } else {
-                document.body.classList.remove('sidebar-collapsed');
-            }
-        }
+    // Esta función ha sido reemplazada por la implementación en footer.php
+    // Para evitar conflictos, ahora usamos window.toggleSidebar()
+    if (typeof window.toggleSidebar === 'function') {
+        window.toggleSidebar();
     }
 }
+*/
 
 // Función para cargar estado del sidebar
 function loadSidebarState() {
@@ -429,7 +401,7 @@ function toggleProfileMenu() {
                 const closeBtn = document.createElement('button');
                 closeBtn.className = 'close-modal-btn';
                 closeBtn.innerHTML = '&times;';
-                closeBtn.onclick = function() {
+                closeBtn.onclick = function () {
                     menu.classList.remove('show');
                 };
                 menu.appendChild(closeBtn);
@@ -455,7 +427,7 @@ function showNotification(message, type = 'info') {
             <i class="fas fa-times"></i>
         </button>
     `;
-    
+
     // Agregar estilos
     notification.style.cssText = `
         position: fixed;
@@ -473,10 +445,10 @@ function showNotification(message, type = 'info') {
         max-width: 400px;
         animation: slideInRight 0.3s ease;
     `;
-    
+
     // Agregar al DOM
     document.body.appendChild(notification);
-    
+
     // Auto-remover después de 5 segundos
     setTimeout(() => {
         if (notification.parentElement) {
@@ -508,9 +480,9 @@ function getNotificationColor(type) {
 // Función para inicializar tooltips
 function initializeTooltips() {
     const tooltipElements = document.querySelectorAll('[data-tooltip]');
-    
+
     tooltipElements.forEach(element => {
-        element.addEventListener('mouseenter', function(e) {
+        element.addEventListener('mouseenter', function (e) {
             const tooltip = document.createElement('div');
             tooltip.className = 'tooltip';
             tooltip.textContent = this.getAttribute('data-tooltip');
@@ -525,17 +497,17 @@ function initializeTooltips() {
                 pointer-events: none;
                 white-space: nowrap;
             `;
-            
+
             document.body.appendChild(tooltip);
-            
+
             const rect = this.getBoundingClientRect();
             tooltip.style.left = rect.left + (rect.width / 2) - (tooltip.offsetWidth / 2) + 'px';
             tooltip.style.top = rect.top - tooltip.offsetHeight - 5 + 'px';
-            
+
             this.tooltip = tooltip;
         });
-        
-        element.addEventListener('mouseleave', function() {
+
+        element.addEventListener('mouseleave', function () {
             if (this.tooltip) {
                 this.tooltip.remove();
                 this.tooltip = null;
@@ -547,11 +519,11 @@ function initializeTooltips() {
 // Función para animar elementos del dashboard
 function animateDashboardElements() {
     const elements = document.querySelectorAll('.stat-card, .quick-action-card, .activity-item');
-    
+
     elements.forEach((element, index) => {
         element.style.opacity = '0';
         element.style.transform = 'translateY(20px)';
-        
+
         setTimeout(() => {
             element.style.transition = 'all 0.5s ease';
             element.style.opacity = '1';
@@ -560,91 +532,47 @@ function animateDashboardElements() {
     });
 }
 
-// Función para crear overlay del sidebar
-function createSidebarOverlay() {
-    if (!document.querySelector('.sidebar-overlay')) {
-        const overlay = document.createElement('div');
-        overlay.className = 'sidebar-overlay';
-        overlay.addEventListener('click', () => {
-            const sidebar = document.getElementById('sidebar');
-            if (sidebar) {
-                sidebar.classList.remove('show');
-                sidebar.classList.add('collapsed');
-                overlay.classList.remove('show');
-                document.body.classList.remove('sidebar-open');
-            }
-        });
-        document.body.appendChild(overlay);
-    }
-}
+// DEPRECATED: Sidebar overlay now handled by footer.php
+// createSidebarOverlay() removed to avoid conflicts
 
-// Función para configurar comportamiento responsivo
-function setupResponsiveBehavior() {
-    const handleResize = () => {
-        const isMobile = window.innerWidth <= 1024;
-        const sidebar = document.getElementById('sidebar');
-        const overlay = document.querySelector('.sidebar-overlay');
-        
-        if (isMobile) {
-            // En móvil, siempre colapsar sidebar
-            if (sidebar) {
-                sidebar.classList.add('collapsed');
-                sidebar.style.transform = 'translateX(-100%)';
-            }
-            if (overlay) {
-                overlay.classList.remove('show');
-            }
-        } else {
-            // En desktop, restaurar estado guardado
-            if (sidebar) {
-                sidebar.style.transform = '';
-            }
-            if (overlay) {
-                overlay.classList.remove('show');
-            }
-        }
-    };
-    
-    // Ejecutar al cargar y en resize
-    handleResize();
-    window.addEventListener('resize', debounce(handleResize, 250));
-}
+// DEPRECATED: Responsive behavior now handled by footer.php  
+// setupResponsiveBehavior() removed to avoid conflicts
 
-// Función para configurar event listeners
-function setupEventListeners() {
+// Función para inicializar eventos del sidebar
+function initializeSidebarEvents() {
     // Cerrar menú de perfil al hacer clic fuera
-    document.addEventListener('click', function(e) {
+    document.addEventListener('click', function (e) {
         const profileMenu = document.getElementById('profile-menu');
         const userProfile = document.querySelector('.user-profile');
-        
+
         if (profileMenu && userProfile && !userProfile.contains(e.target)) {
             profileMenu.classList.remove('show');
         }
     });
-    
+
     // Cerrar submenús al hacer clic fuera
-    document.addEventListener('click', function(e) {
+    document.addEventListener('click', function (e) {
         if (!e.target.closest('.sidebar-item')) {
             const submenus = document.querySelectorAll('.sidebar-subitems');
             const toggles = document.querySelectorAll('.submenu-toggle');
-            
+
             submenus.forEach(submenu => {
                 submenu.style.display = 'none';
             });
-            
+
             toggles.forEach(toggle => {
                 toggle.textContent = '▼';
                 toggle.style.transform = 'rotate(0deg)';
             });
         }
     });
-    
+
     // Event listener para cards de estadísticas
-    document.addEventListener('click', function(e) {
+    document.addEventListener('click', function (e) {
         if (e.target.closest('.stat-card')) {
             const card = e.target.closest('.stat-card');
             const statId = card.getAttribute('data-stat');
-            
+
             if (statId) {
                 showStatDetails(statId);
             }
@@ -654,7 +582,7 @@ function setupEventListeners() {
 
 // Función para configurar atajos de teclado
 function setupKeyboardShortcuts() {
-    document.addEventListener('keydown', function(e) {
+    document.addEventListener('keydown', function (e) {
         // Ctrl/Cmd + K para búsqueda
         if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
             e.preventDefault();
@@ -663,30 +591,32 @@ function setupKeyboardShortcuts() {
                 searchInput.focus();
             }
         }
-        
+
         // Ctrl/Cmd + B para alternar sidebar
         if ((e.ctrlKey || e.metaKey) && e.key === 'b') {
             e.preventDefault();
-            toggleSidebar();
+            if (typeof window.toggleSidebar === 'function') {
+                window.toggleSidebar();
+            }
         }
-        
+
         // Ctrl/Cmd + D para alternar tema
         if ((e.ctrlKey || e.metaKey) && e.key === 'd') {
             e.preventDefault();
             toggleTheme();
         }
-        
+
         // Escape para cerrar modales y menús
         if (e.key === 'Escape') {
             const modals = document.querySelectorAll('.modal');
             const profileMenu = document.getElementById('profile-menu');
-            
+
             modals.forEach(modal => {
                 if (modal.style.display === 'block') {
                     modal.style.display = 'none';
                 }
             });
-            
+
             if (profileMenu) {
                 profileMenu.classList.remove('show');
             }
@@ -711,7 +641,7 @@ function showStatDetails(statId) {
         justify-content: center;
         z-index: 1000;
     `;
-    
+
     modal.innerHTML = `
         <div class="modal-content" style="
             background: white;
@@ -737,9 +667,9 @@ function showStatDetails(statId) {
             </div>
         </div>
     `;
-    
+
     document.body.appendChild(modal);
-    
+
     // Cargar detalles específicos
     loadStatDetails(statId, modal);
 }
@@ -756,7 +686,7 @@ function getStatTitle(statId) {
         'documentos_pendientes': 'Documentos Pendientes',
         'revisados_hoy': 'Documentos Revisados Hoy'
     };
-    
+
     return titles[statId] || 'Estadística';
 }
 
@@ -768,14 +698,14 @@ async function loadStatDetails(statId, modal) {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({ 
+            body: JSON.stringify({
                 action: 'get_chart_data',
                 stat_id: statId
             })
         });
 
         const data = await response.json();
-        
+
         if (data.success) {
             renderStatDetails(statId, data.data, modal);
         } else {
@@ -783,7 +713,7 @@ async function loadStatDetails(statId, modal) {
                 <p style="color: #666; text-align: center;">No hay datos disponibles para esta estadística.</p>
             `;
         }
-        
+
     } catch (error) {
         console.error('Error loading stat details:', error);
         modal.querySelector('#statDetailsContent').innerHTML = `
@@ -795,9 +725,9 @@ async function loadStatDetails(statId, modal) {
 // Función para renderizar detalles de estadísticas
 function renderStatDetails(statId, data, modal) {
     const content = modal.querySelector('#statDetailsContent');
-    
+
     let html = '';
-    
+
     switch (statId) {
         case 'total_postulantes':
         case 'inscritos':
@@ -815,7 +745,7 @@ function renderStatDetails(statId, data, modal) {
         default:
             html = renderGenericDetails(data);
     }
-    
+
     content.innerHTML = html;
 }
 
@@ -906,12 +836,12 @@ function exportAuditData() {
 function searchTable() {
     const searchInput = document.getElementById('searchInput');
     const table = document.getElementById('auditTable');
-    
+
     if (!searchInput || !table) return;
-    
+
     const searchTerm = searchInput.value.toLowerCase();
     const rows = table.querySelectorAll('tbody tr');
-    
+
     rows.forEach(row => {
         const text = row.textContent.toLowerCase();
         row.style.display = text.includes(searchTerm) ? '' : 'none';
@@ -953,10 +883,10 @@ function showLoading(show = true) {
 function validateForm(formId) {
     const form = document.getElementById(formId);
     if (!form) return false;
-    
+
     const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
     let isValid = true;
-    
+
     inputs.forEach(input => {
         if (!input.value.trim()) {
             input.style.borderColor = '#ef4444';
@@ -965,7 +895,7 @@ function validateForm(formId) {
             input.style.borderColor = '';
         }
     });
-    
+
     return isValid;
 }
 
@@ -1032,7 +962,7 @@ function debounce(func, wait) {
 // Función para throttle
 function throttle(func, limit) {
     let inThrottle;
-    return function() {
+    return function () {
         const args = arguments;
         const context = this;
         if (!inThrottle) {
@@ -1046,7 +976,7 @@ function throttle(func, limit) {
 // Exportar funciones para uso global
 window.dashboard = {
     toggleTheme,
-    toggleSidebar,
+    // toggleSidebar ahora manejado por footer.php via window.toggleSidebar
     toggleSubmenu,
     toggleProfileMenu,
     showNotification,
@@ -1116,7 +1046,7 @@ dynamicStyles.textContent = `
 document.head.appendChild(dynamicStyles);
 
 // Cerrar sidebar con ESC en móvil
-window.addEventListener('keydown', function(e) {
+window.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
         const sidebar = document.getElementById('sidebar');
         const overlay = document.querySelector('.sidebar-overlay');

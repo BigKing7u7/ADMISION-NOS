@@ -145,35 +145,57 @@ function obtenerEstadisticasVacantes($dbh) {
     $vacantes = $stmt->fetchAll(PDO::FETCH_ASSOC);
     
     foreach ($vacantes as &$vacante) {
-        $limite_ordinarios = 30;
-        $limite_exonerados = 10;
+        // LÍMITES POR PROGRAMA - SISTEMA DE CUPOS FLEXIBLES
+        $limite_ordinarios = 20;  // Cupos base para ordinarios
+        $limite_exonerados = 10;  // Cupos base para exonerados
+        $limite_total = 30;       // Total de cupos (20 + 10)
+        
         $ordinarios_matriculados = intval($vacante['ordinarios_matriculados']);
         $exonerados_matriculados = intval($vacante['exonerados_matriculados']);
         $total_observados = intval($vacante['observados']);
         
-        $ordinarios_disponibles = max(0, $limite_ordinarios - $ordinarios_matriculados);
-        $exonerados_disponibles = max(0, $limite_exonerados - $exonerados_matriculados);
-        $total_disponibles = $ordinarios_disponibles + $exonerados_disponibles;
-        
-        // Flexibilidad: si exonerados no se usan, se transfieren a ordinarios
+        // FLEXIBILIDAD: Transferir cupos no usados de exonerados a ordinarios
         $exonerados_no_utilizados = max(0, $limite_exonerados - $exonerados_matriculados);
         $cupos_ordinarios_efectivos = $limite_ordinarios + $exonerados_no_utilizados;
         $hay_flexibilidad = $exonerados_no_utilizados > 0;
         
-        $vacante['estado_programa'] = ($vacante['total_matriculados'] >= ($limite_ordinarios + $limite_exonerados)) ? 'completo' : 
-                                      (($vacante['total_matriculados'] >= ($limite_ordinarios + $limite_exonerados) * 0.8) ? 'casi_completo' : 'disponible');
-        $vacante['estado_texto'] = $vacante['estado_programa'] === 'completo' ? 'Completo' : 
-                                   ($vacante['estado_programa'] === 'casi_completo' ? 'Casi Completo' : 'Disponible');
+        // Total de matriculados (ordinarios + exonerados)
+        $total_matriculados = $ordinarios_matriculados + $exonerados_matriculados;
+        
+        // Cupos disponibles totales
+        $ordinarios_disponibles = max(0, $cupos_ordinarios_efectivos - $ordinarios_matriculados);
+        $exonerados_disponibles = max(0, $limite_exonerados - $exonerados_matriculados);
+        $cupos_disponibles = max(0, $limite_total - $total_matriculados);
+        
+        // Estado del programa
+        if ($total_matriculados >= $limite_total) {
+            $estado = 'completo';
+            $estado_texto = 'Completo';
+        } elseif ($total_matriculados >= ($limite_total * 0.8)) {
+            $estado = 'casi_completo';
+            $estado_texto = 'Casi Completo';
+        } else {
+            $estado = 'disponible';
+            $estado_texto = 'Disponible';
+        }
+        
+        // Asignar valores para el frontend
+        $vacante['estado_programa'] = $estado;
+        $vacante['estado_texto'] = $estado_texto;
+        $vacante['limite_total'] = $limite_total;
         $vacante['limite_ordinarios'] = $limite_ordinarios;
         $vacante['limite_exonerados'] = $limite_exonerados;
-        $vacante['limite_total'] = $limite_ordinarios + $limite_exonerados;
+        $vacante['total_matriculados'] = $total_matriculados;
+        $vacante['cupos_disponibles'] = $cupos_disponibles;
+        $vacante['ordinarios_matriculados'] = $ordinarios_matriculados;
+        $vacante['exonerados_matriculados'] = $exonerados_matriculados;
+        $vacante['total_observados'] = $total_observados;
         $vacante['ordinarios_disponibles'] = $ordinarios_disponibles;
         $vacante['exonerados_disponibles'] = $exonerados_disponibles;
-        $vacante['total_disponibles'] = $total_disponibles;
         $vacante['cupos_ordinarios_efectivos'] = $cupos_ordinarios_efectivos;
-        $vacante['cupos_ordinarios_original'] = $limite_ordinarios;
         $vacante['exonerados_no_utilizados'] = $exonerados_no_utilizados;
         $vacante['hay_flexibilidad'] = $hay_flexibilidad;
+        $vacante['porcentaje_ocupacion'] = $limite_total > 0 ? round(($total_matriculados / $limite_total) * 100, 1) : 0;
     }
     
     echo json_encode(['success' => true, 'data' => $vacantes]);

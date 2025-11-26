@@ -18,6 +18,10 @@ $iniciales = strtoupper(substr(preg_replace('/\s+/', ' ', trim($nombre)), 0, 2))
   <title><?= htmlspecialchars($title) ?></title>
   <link rel="icon" type="image/png" href="<?= BASE_URL ?>images/logo-mejor.jpg">
 
+  <!-- ========= SISTEMA DE DISEÑO - DEBE IR PRIMERO ========= -->
+  <link rel="stylesheet" href="<?= BASE_URL ?>css/design-system.css">
+  <link rel="stylesheet" href="<?= BASE_URL ?>css/components.css">
+
   <!-- Bootstrap 5 (CSS) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -32,9 +36,7 @@ $iniciales = strtoupper(substr(preg_replace('/\s+/', ' ', trim($nombre)), 0, 2))
   <!-- Tus CSS (si los usas local) -->
   <link rel="stylesheet" href="<?= BASE_URL ?>css/style.css">
   <link rel="stylesheet" href="<?= BASE_URL ?>css/dashboard.css">
-  <link rel="stylesheet" href="<?= BASE_URL ?>css/dashboard.responsive.css">
   <link rel="stylesheet" href="<?= BASE_URL ?>css/inscripcion.css">
-  <link rel="stylesheet" href="<?= BASE_URL ?>css/DashboardGestiones.css">
 
   <!-- jQuery (único lugar) -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

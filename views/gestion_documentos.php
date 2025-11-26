@@ -210,7 +210,7 @@ require_once '../templates/sidebar.php';
 <div class="modal fade" id="confirmModal" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
-            <div class="modal-header bg-danger text-white">
+            <div class="modal-header modal-danger">
                 <h5 class="modal-title">
                     <i class="fas fa-exclamation-triangle"></i>
                     Confirmar Eliminación
@@ -311,7 +311,7 @@ document.getElementById('documentoForm').addEventListener('submit', function(e) 
 
 $(document).ready(function() {
     $('#documentosTable').DataTable({
-        language: {url: '//cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'},
+        language: {url: 'https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'},
         responsive: true,
         order: [[0, 'asc']]
     });

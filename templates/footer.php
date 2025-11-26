@@ -17,30 +17,130 @@
         document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
       }
 
-      /* ===== Sidebar toggle desde el HEADER ===== */
+      /* ===== SIDEBAR RESPONSIVE - DESAPARECE COMPLETAMENTE ===== */
       const btnHamburger = document.getElementById('topbarHamburger');
-      const body         = document.body;
-      const sidebar      = document.getElementById('appSidebar') || document.querySelector('.sidebar');
-      const KEY_SIDEBAR  = 'sidebar-collapsed';
-
-      function applySidebarState(collapsed){
-        body.classList.toggle('sidebar-collapsed', collapsed);
-        if (sidebar) sidebar.classList.toggle('collapsed', collapsed);
+      const body = document.body;
+      const sidebar = document.getElementById('sidebar') || document.querySelector('.sidebar');
+      const KEY_SIDEBAR = 'sidebar-hidden';
+      
+      // Crear overlay para móvil
+      let overlay = document.querySelector('.sidebar-overlay');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.className = 'sidebar-overlay';
+        document.body.appendChild(overlay);
       }
-      try { applySidebarState(localStorage.getItem(KEY_SIDEBAR) === '1'); } catch(e){}
+      
+      // Detectar móvil
+      function isMobile() {
+        return window.innerWidth <= 900;
+      }
 
+      /* ===== FUNCIONES MÓVIL ===== */
+      function closeMobileSidebar() {
+        if (!sidebar || !overlay) return;
+        sidebar.classList.remove('show');
+        overlay.classList.remove('show');
+        body.style.overflow = '';
+        body.classList.remove('sidebar-open');
+      }
+      
+      function openMobileSidebar() {
+        if (!sidebar || !overlay) return;
+        sidebar.classList.add('show');
+        overlay.classList.add('show');
+        body.style.overflow = 'hidden';
+        body.classList.add('sidebar-open');
+      }
+
+      /* ===== FUNCIONES DESKTOP ===== */
+      function toggleDesktopSidebar() {
+        const isHidden = body.classList.contains('sidebar-hidden');
+        if (isHidden) {
+          // Mostrar
+          body.classList.remove('sidebar-hidden');
+          try { localStorage.setItem(KEY_SIDEBAR, '0'); } catch(e){}
+        } else {
+          // Ocultar
+          body.classList.add('sidebar-hidden');
+          try { localStorage.setItem(KEY_SIDEBAR, '1'); } catch(e){}
+        }
+      }
+
+      /* ===== TOGGLE PRINCIPAL ===== */
+      function toggleSidebarMain() {
+        if (isMobile()) {
+          // MÓVIL: toggle overlay
+          const isOpen = sidebar && sidebar.classList.contains('show');
+          if (isOpen) {
+            closeMobileSidebar();
+          } else {
+            openMobileSidebar();
+          }
+        } else {
+          // DESKTOP: toggle hide (desaparece completamente)
+          toggleDesktopSidebar();
+        }
+      }
+      
+      // Click en overlay cierra sidebar (solo móvil)
+      if (overlay) {
+        overlay.addEventListener('click', closeMobileSidebar);
+      }
+      
+      // Click en hamburger
       if (btnHamburger) {
-        btnHamburger.addEventListener('click', function(){
-          const collapsed = !body.classList.contains('sidebar-collapsed');
-          applySidebarState(collapsed);
-          try { localStorage.setItem(KEY_SIDEBAR, collapsed ? '1' : '0'); } catch(e){}
+        btnHamburger.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleSidebarMain();
         });
       }
+      
+      // Resize: ajustar comportamiento
+      let resizeTimer;
+      window.addEventListener('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function() {
+          if (!isMobile()) {
+            // Pasando a desktop: cerrar móvil, restaurar estado guardado
+            closeMobileSidebar();
+            const savedHidden = localStorage.getItem(KEY_SIDEBAR) === '1';
+            if (savedHidden) {
+              body.classList.add('sidebar-hidden');
+            } else {
+              body.classList.remove('sidebar-hidden');
+            }
+          } else {
+            // Pasando a móvil: limpiar clase hidden, cerrar sidebar
+            body.classList.remove('sidebar-hidden');
+            closeMobileSidebar();
+          }
+        }, 250);
+      });
+      
+      // Inicialización
+      if (isMobile()) {
+        // Móvil: cerrar sidebar
+        closeMobileSidebar();
+        body.classList.remove('sidebar-hidden');
+      } else {
+        // Desktop: restaurar estado guardado
+        try {
+          const savedHidden = localStorage.getItem(KEY_SIDEBAR) === '1';
+          if (savedHidden) {
+            body.classList.add('sidebar-hidden');
+          }
+        } catch(e){}
+      }
 
-      /* ===== Tema (claro/oscuro) ===== */
-      const btnTheme   = document.getElementById('themeToggle');
-      const iconTheme  = document.getElementById('themeIcon');
-      const KEY_THEME  = 'app-theme';
+      // Exponer función global
+      window.toggleSidebar = toggleSidebarMain;
+
+      /* ===== TEMA (claro/oscuro) ===== */
+      const btnTheme = document.getElementById('themeToggle');
+      const iconTheme = document.getElementById('themeIcon');
+      const KEY_THEME = 'app-theme';
 
       function setTheme(mode){
         body.setAttribute('data-theme', mode);

@@ -1,0 +1,128 @@
+/* ========================================
+   DARK MODE - Configurar Modalidades
+   Sobrescribir estilos inline agresivamente
+   ======================================== */
+
+/* COLUMNAS STICKY - Forzar Dark Mode */
+[data-theme="dark"] .table thead th:first-child,
+[data-theme="dark"] .table tbody td:first-child {
+    background: var(--surface-elevated) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .table tbody tr:hover td:first-child {
+    background: var(--gray-200) !important;
+}
+
+/* ========================================
+   DARK MODE - Configurar Modalidades
+   Sobrescribir estilos inline agresivamente
+   ======================================== */
+
+/* COLUMNAS STICKY - Forzar Dark Mode */
+[data-theme="dark"] .table thead th:first-child,
+[data-theme="dark"] .table tbody td:first-child {
+    background: var(--surface-elevated) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .table tbody tr:hover td:first-child {
+    background: var(--gray-200) !important;
+}
+
+[data-theme="dark"] .table thead th {
+    background: var(--surface-elevated) !important;
+    color: var(--text-primary) !important;
+}
+
+/* ========== STATS CARDS - MEJOR PADDING Y CONTRASTE ========== */
+[data-theme="dark"] .stats-card {
+    background: var(--surface-primary) !important;
+    border: 1px solid var(--border-primary) !important;
+    padding: 28px 24px !important;
+    box-shadow: var(--shadow-md) !important;
+}
+
+[data-theme="dark"] .stats-card::before {
+    background: linear-gradient(90deg, var(--primary-500), var(--primary-600)) !important;
+}
+
+[data-theme="dark"] .stats-number {
+    color: #ffffff !important;
+    font-size: 2.5rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 12px !important;
+}
+
+[data-theme="dark"] .stats-label {
+    color: var(--text-secondary) !important;
+    font-size: 0.95rem !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+}
+
+/* CARD */
+[data-theme="dark"] .card {
+    background: var(--surface-primary) !important;
+    border-color: var(--border-primary) !important;
+}
+
+[data-theme="dark"] .card-header {
+    background: var(--surface-elevated) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .card-title {
+    color: var(--text-primary) !important;
+}
+
+/* TABLE CONTAINER */
+[data-theme="dark"] .table-container {
+    background: transparent !important;
+}
+
+/* TEXT MUTED */
+[data-theme="dark"] .text-muted,
+[data-theme="dark"] small.text-muted {
+    color: var(--text-tertiary) !important;
+}
+
+/* STRONG */
+[data-theme="dark"] strong {
+    color: var(--text-primary) !important;
+}
+
+/* FORM LABELS */
+[data-theme="dark"] .form-label {
+    color: var(--text-secondary) !important;
+}
+
+/* PAGE HEADER */
+[data-theme="dark"] .page-header {
+    background: linear-gradient(135deg, #047857 0%, #059669 100%) !important;
+}
+
+[data-theme="dark"] .page-title {
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .page-subtitle {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* ========== HEADER ICONS (luna/hamburguesa) ========== */
+[data-theme="dark"] #theme-toggle .bi,
+[data-theme="dark"] .navbar-toggler .bi,
+[data-theme="dark"] .sidebar-toggle i,
+[data-theme="dark"] #btnTheme i {
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .navbar-toggler:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}

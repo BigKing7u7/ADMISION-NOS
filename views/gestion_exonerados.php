@@ -198,7 +198,7 @@ require_once '../templates/sidebar.php';
 <div class="modal fade" id="exoneradoModal" tabindex="-1" aria-labelledby="exoneradoModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <div class="modal-header bg-success text-white">
+            <div class="modal-header modal-success">
                 <h5 class="modal-title" id="exoneradoModalLabel">
                     <i class="fas fa-medal"></i>
                     <span id="modalTitle">Nuevo Tipo de Exoneración</span>
@@ -261,7 +261,7 @@ require_once '../templates/sidebar.php';
 <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <div class="modal-header bg-danger text-white">
+            <div class="modal-header modal-danger">
                 <h5 class="modal-title" id="confirmModalLabel">
                     <i class="fas fa-exclamation-triangle"></i>
                     Confirmar Eliminación
@@ -285,109 +285,6 @@ require_once '../templates/sidebar.php';
         </div>
     </div>
 </div>
-
-<style>
-/* Reutilizar estilos modernos de modalidades */
-.page-header {
-    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
-}
-
-.btn-success {
-    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
-    border-color: #28a745;
-}
-
-.btn-success:hover {
-    background: linear-gradient(135deg, #20c997 0%, #198754 100%);
-    transform: translateY(-2px);
-}
-
-.modal-header {
-    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
-}
-
-.badge.bg-warning {
-    background: linear-gradient(135deg, #ffc107 0%, #ff8c00 100%) !important;
-    color: #000;
-}
-
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-    margin-bottom: 32px;
-}
-
-.stats-card {
-    background: white;
-    padding: 24px;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    border: 1px solid #e5e7eb;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.stats-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, #28a745, #20c997);
-}
-
-.stats-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-}
-
-.stats-number {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #1f2937;
-    margin-bottom: 8px;
-}
-
-.stats-label {
-    font-size: 0.875rem;
-    color: #6b7280;
-    font-weight: 500;
-}
-
-.table-container {
-    overflow-x: auto;
-    position: relative;
-}
-
-.table thead th {
-    background: #343a40;
-    color: white;
-    border: none;
-    padding: 16px;
-    font-weight: 600;
-}
-
-.table tbody td {
-    padding: 16px;
-    vertical-align: middle;
-}
-
-@media (max-width: 768px) {
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 576px) {
-    .stats-grid {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
-
 <script>
 let tipoAEliminar = null;
 
@@ -498,7 +395,7 @@ document.getElementById('exoneradoForm').addEventListener('submit', function(e) 
 $(document).ready(function() {
     $('#exoneradosTable').DataTable({
         language: {
-            url: '//cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'
+            url: 'https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'
         },
         responsive: true,
         order: [[0, 'asc']]

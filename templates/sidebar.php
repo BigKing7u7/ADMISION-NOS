@@ -77,40 +77,14 @@ function has_active_child(array $children, string $activePage): bool {
 }
 ?>
 
-<!-- ===== CSS embebido del sidebar ===== -->
-<style>
-  /* Layout con/sin colapso (controlado por BODY) */
-  .with-sidebar main, .with-sidebar .main-content { margin-left: 268px; transition: margin-left .2s; }
-  body.sidebar-collapsed main, body.sidebar-collapsed .main-content { margin-left: 84px; }
+<nav id="sidebar" class="sidebar">
+  <!-- Botón Cerrar Profesional -->
+  <button class="sidebar-close-btn" onclick="window.toggleSidebar()" title="Cerrar menú">
+    <i class="fa-solid fa-xmark"></i>
+  </button>
 
-  /* Sidebar */
-  .sidebar { width: 268px; background: var(--surface); border-right:1px solid var(--border);
-             position: sticky; top:60px; height: calc(100vh - 60px); overflow:auto; transition: width .2s; }
-  body.sidebar-collapsed .sidebar { width: 84px; }
-
-  /* Ítems */
-  .sidebar-nav .sidebar-item {
-    color: var(--text); padding:10px 12px; border-radius:10px;
-    display:flex; align-items:center; gap:.6rem;
-    transition: background .15s, color .15s; width:100%;
-  }
-  .sidebar-nav .sidebar-item:hover{ background:#f3f4f6; color:#0f5132; text-decoration:none; }
-  body[data-theme="dark"] .sidebar-nav .sidebar-item:hover{ background:#0b1220; color:#d1eadf; }
-  .sidebar-nav .sidebar-item.active, .sidebar-nav .sidebar-item.active-parent{
-    background: rgba(16,185,129,.12); color:#0f5132;
-  }
-  .sidebar-item[aria-expanded="true"] .chevron { transform: rotate(180deg); }
-  .sidebar-item .chevron { transition: transform .2s; }
-
-  /* Colapsado: oculta textos, centra iconos */
-  body.sidebar-collapsed .sidebar-item span{ display:none; }
-  body.sidebar-collapsed .sidebar-item{ justify-content:center; }
-  body.sidebar-collapsed .collapse.show{ display:block !important; } /* evita animación rara */
-</style>
-
-<aside class="sidebar" id="appSidebar">
-  <nav class="sidebar-nav p-3 pt-2">
-    <ul class="list-unstyled m-0">
+  <div class="sidebar-content">
+    <ul class="nav flex-column p-3 pt-2">
       <?php foreach ($items as $idx => $it):
         $isParent  = !empty($it['children']) && is_array($it['children']);
         $isActive  = (!empty($it['page']) && $it['page'] === $activePage);
@@ -166,4 +140,4 @@ function has_active_child(array $children, string $activePage): bool {
       </a>
     </div>
   </nav>
-</aside>
+</nav>

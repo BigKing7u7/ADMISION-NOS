@@ -9,7 +9,7 @@ function initializeUbigeosData() {
             console.log('Ubigeos cargados desde variable global:', ubigeosData.length);
             return;
         }
-        
+
         // Si no hay variable global, intentar con el script
         const ubigeosScript = document.getElementById('ubigeosData');
         if (ubigeosScript && ubigeosScript.textContent) {
@@ -26,7 +26,7 @@ function initializeUbigeosData() {
 }
 
 // Inicializar cuando el DOM esté listo
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     initializeUbigeosData();
 });
 
@@ -44,12 +44,12 @@ class PostulantesManager {
         this.filterPrograma = '';
         this.filterProceso = '';
         this.filterModalidad = '';
-        
+
         // Asegurar que ubigeosData esté inicializado
         if (!Array.isArray(ubigeosData) || ubigeosData.length === 0) {
             initializeUbigeosData();
         }
-        
+
         this.init();
     }
 
@@ -119,7 +119,7 @@ class PostulantesManager {
                 this.loadPostulantes();
             });
         }
-        
+
         const filterModalidad = document.getElementById('filterModalidad');
         if (filterModalidad) {
             filterModalidad.addEventListener('change', (e) => {
@@ -162,13 +162,13 @@ class PostulantesManager {
                 const dni = document.getElementById('changeStatusModal').dataset.dni;
                 const estado = document.getElementById('estado').value;
                 const estadoActual = document.getElementById('changeStatusModal').dataset.estadoActual;
-                
+
                 // Validaciones del frontend
                 if (!dni || !estado) {
                     this.showError('Por favor selecciona un estado válido.');
                     return;
                 }
-                
+
                 if (estado === estadoActual) {
                     // Si es el mismo estado, solo cerrar el modal y recargar la tabla
                     this.closeModal('changeStatusModal');
@@ -176,13 +176,13 @@ class PostulantesManager {
                     this.showSuccess('Estado confirmado. La tabla se ha actualizado.');
                     return;
                 }
-                
+
                 // Validar cambios de estado lógicos
                 if (!this.validarCambioEstadoFrontend(estadoActual, estado)) {
                     this.showError('Este cambio de estado no es válido según las reglas del sistema.');
                     return;
                 }
-                
+
                 this.changeStatus(dni, estado);
             });
         }
@@ -194,9 +194,9 @@ class PostulantesManager {
                 if (e.target === modal) {
                     this.closeModal(modal.id);
                 }
-        }
+            }
         });
-        
+
         // Botón limpiar filtros
         const btnLimpiarFiltros = document.getElementById('limpiarFiltros');
         if (btnLimpiarFiltros) {
@@ -255,7 +255,7 @@ class PostulantesManager {
     toggleProgramaEdit() {
         const select = document.getElementById('edit_programa_id');
         const btn = document.getElementById('btn-edit-programa');
-        
+
         if (select && btn) {
             if (select.disabled) {
                 select.disabled = false;
@@ -277,7 +277,7 @@ class PostulantesManager {
     toggleModalidadEdit() {
         const select = document.getElementById('edit_modalidad');
         const btn = document.getElementById('btn-edit-modalidad');
-        
+
         if (select && btn) {
             if (select.disabled) {
                 select.disabled = false;
@@ -301,7 +301,7 @@ class PostulantesManager {
         const provSelect = document.getElementById('edit_dom_provincia');
         const distSelect = document.getElementById('edit_dom_distrito');
         const btn = document.getElementById('btn-edit-ubicacion');
-        
+
         if (depSelect && provSelect && distSelect && btn) {
             if (depSelect.disabled) {
                 // Habilitar todos los selects de ubicación
@@ -352,7 +352,7 @@ class PostulantesManager {
                     try {
                         const errorText = await response.text();
                         if (errorText) serverMessage = errorText;
-                    } catch (_) {}
+                    } catch (_) { }
                 }
                 throw new Error(serverMessage);
             }
@@ -386,13 +386,14 @@ class PostulantesManager {
 
             this.renderPostulantes(result.data);
             this.renderPagination(result.pagination);
-            
+
             // Actualizar badges de totales filtrados con verificaciones robustas
             if (result.totals) {
                 this.actualizarBadgesTotales(result.totals);
             }
         } catch (error) {
             console.error('Error cargando postulantes:', error);
+            this.showError('No se pudieron cargar los postulantes. Por favor, verifica tu conexión e intenta nuevamente.');
         }
     }
 
@@ -403,34 +404,34 @@ class PostulantesManager {
             const inscritos = totals.inscritos ?? 0;
             const observados = totals.observados ?? 0;
             const verificados = totals.verificados ?? 0;
-            
+
             // Verificar que los elementos existan antes de actualizarlos
             const elTotal = document.getElementById('badgeTotalPostulantes');
             const elInscritos = document.getElementById('badgeTotalInscritos');
             const elObservados = document.getElementById('badgeTotalObservados');
             const elVerificados = document.getElementById('badgeTotalVerificados');
-            
+
             if (elTotal) {
                 elTotal.textContent = 'Total: ' + total;
                 console.log('Badge Total actualizado:', total);
             } else {
                 console.warn('Elemento badgeTotalPostulantes no encontrado');
             }
-            
+
             if (elInscritos) {
                 elInscritos.textContent = 'Inscritos: ' + inscritos;
                 console.log('Badge Inscritos actualizado:', inscritos);
             } else {
                 console.warn('Elemento badgeTotalInscritos no encontrado');
             }
-            
+
             if (elObservados) {
                 elObservados.textContent = 'Observados: ' + observados;
                 console.log('Badge Observados actualizado:', observados);
             } else {
                 console.warn('Elemento badgeTotalObservados no encontrado');
             }
-            
+
             if (elVerificados) {
                 elVerificados.textContent = 'Docs. Verificados: ' + verificados;
                 console.log('Badge Verificados actualizado:', verificados);
@@ -442,26 +443,6 @@ class PostulantesManager {
         }
     }
 
-    async buscarPostulantes() {
-        if (this.searchTerm.trim() === '') {
-            this.loadPostulantes();
-            return;
-        }
-
-        try {
-            const result = await this.makeRequest({
-                action: 'buscar_postulantes',
-                search: this.searchTerm,
-                page: this.currentPage,
-                limit: this.recordsPerPage
-            });
-
-            this.renderPostulantes(result.data);
-            this.hidePagination();
-        } catch (error) {
-            console.error('Error en búsqueda:', error);
-        }
-    }
 
     async loadEstadisticas() {
         try {
@@ -473,6 +454,7 @@ class PostulantesManager {
             console.log('Estadísticas cargadas:', result.data);
         } catch (error) {
             console.error('Error cargando estadísticas:', error);
+            this.showError('No se pudieron cargar las estadísticas.');
         }
     }
 
@@ -485,6 +467,7 @@ class PostulantesManager {
             this.populateProgramasSelect(result.data);
         } catch (error) {
             console.error('Error cargando programas:', error);
+            this.showError('No se pudieron cargar los programas. Algunos campos pueden no estar disponibles.');
         }
     }
 
@@ -498,6 +481,7 @@ class PostulantesManager {
             await this.showViewModal(result.data);
         } catch (error) {
             console.error('Error obteniendo postulante:', error);
+            this.showError('No se pudo cargar la información del postulante.');
         }
     }
 
@@ -511,13 +495,14 @@ class PostulantesManager {
             this.showEditModal(result.data);
         } catch (error) {
             console.error('Error obteniendo postulante:', error);
+            this.showError('No se pudo cargar el formulario de edición. Intenta nuevamente.');
         }
     }
 
     async createPostulante() {
         const form = document.getElementById('createPostulanteForm');
         const formData = new FormData(form);
-        
+
         const data = {
             action: 'crear_postulante',
             dni: formData.get('dni'),
@@ -533,10 +518,14 @@ class PostulantesManager {
             this.showSuccess(result.message);
             this.closeModal('createPostulanteModal');
             this.loadPostulantes();
-            this.loadEstadisticas();
+
+            // Actualizar badges en tiempo real
+            await this.actualizarBadgesDespuesDeCambio();
+
             form.reset();
         } catch (error) {
             console.error('Error creando postulante:', error);
+            this.showError('No se pudo crear el postulante. Verifica los datos e intenta nuevamente.');
         }
     }
 
@@ -544,6 +533,16 @@ class PostulantesManager {
         try {
             const form = document.getElementById('updatePostulanteForm');
             const formData = new FormData(form);
+
+            // Validar fecha de nacimiento
+            const fechaNac = formData.get('fecha_nacimiento');
+            const validacion = this.validarFechaNacimiento(fechaNac);
+
+            if (!validacion.valid) {
+                this.showError(validacion.error);
+                return;
+            }
+
             formData.append('action', 'actualizar_postulante');
             const response = await fetch(this.apiUrl, {
                 method: 'POST',
@@ -562,6 +561,40 @@ class PostulantesManager {
         }
     }
 
+    // Validar fecha de nacimiento del postulante
+    validarFechaNacimiento(fecha) {
+        if (!fecha) {
+            return { valid: false, error: 'La fecha de nacimiento es obligatoria' };
+        }
+
+        const fechaNac = new Date(fecha);
+        const hoy = new Date();
+        hoy.setHours(0, 0, 0, 0);
+
+        // No puede ser futura
+        if (fechaNac > hoy) {
+            return { valid: false, error: 'La fecha de nacimiento no puede ser futura' };
+        }
+
+        // Calcular edad
+        let edad = hoy.getFullYear() - fechaNac.getFullYear();
+        const mes = hoy.getMonth() - fechaNac.getMonth();
+        if (mes < 0 || (mes === 0 && hoy.getDate() < fechaNac.getDate())) {
+            edad--;
+        }
+
+        // Validar rango de edad
+        if (edad < 15) {
+            return { valid: false, error: 'Debes tener al menos 15 años para postular' };
+        }
+
+        if (edad > 80) {
+            return { valid: false, error: 'Por favor verifica la fecha ingresada (edad máxima: 80 años)' };
+        }
+
+        return { valid: true, edad: edad };
+    }
+
     async deletePostulante(dni) {
         if (!confirm('¿Estás seguro de que deseas eliminar este postulante? Esta acción no se puede deshacer.')) {
             return;
@@ -575,9 +608,12 @@ class PostulantesManager {
 
             this.showSuccess(result.message);
             this.loadPostulantes();
-            this.loadEstadisticas();
+
+            // Actualizar badges en tiempo real
+            await this.actualizarBadgesDespuesDeCambio();
         } catch (error) {
             console.error('Error eliminando postulante:', error);
+            this.showError('No se pudo eliminar el postulante. Por favor, intenta nuevamente.');
         }
     }
 
@@ -585,12 +621,12 @@ class PostulantesManager {
         const modal = document.getElementById('changeStatusModal');
         modal.dataset.dni = dni;
         modal.dataset.estadoActual = estadoActual; // Guardar estado actual para validación
-        
+
         const selectEstado = document.getElementById('estado');
         if (selectEstado) {
             // No seleccionar el estado actual por defecto
             selectEstado.value = '';
-            
+
             // Agregar opción del estado actual deshabilitada
             const currentOption = selectEstado.querySelector(`option[value="${estadoActual}"]`);
             if (currentOption) {
@@ -598,7 +634,7 @@ class PostulantesManager {
                 currentOption.textContent = `${currentOption.textContent} (Estado actual)`;
             }
         }
-        
+
         // Mostrar información del estado actual
         const estadoText = this.getEstadoText(estadoActual);
         const infoDiv = document.getElementById('estadoActualInfo');
@@ -606,17 +642,17 @@ class PostulantesManager {
             infoDiv.innerHTML = `<strong>Estado actual:</strong> ${estadoText}`;
             infoDiv.style.display = 'block';
         }
-        
+
         // Verificar documentos antes de mostrar el modal
         try {
             const documentosResult = await this.makeRequest({
                 action: 'verificar_documentos_matricula',
                 dni: dni
             });
-            
+
             // Actualizar información de documentos en el modal
             this.actualizarInfoDocumentosEnModal(documentosResult.data);
-            
+
             // Deshabilitar opción "Matricular" si no todos los documentos están verificados
             // IMPORTANTE: El estado 2 es MATRICULADO
             if (selectEstado) {
@@ -646,14 +682,14 @@ class PostulantesManager {
                 }
             }
         }
-        
+
         this.openModal('changeStatusModal');
     }
 
     getEstadoText(estado) {
         const estados = {
             1: 'Inscrito',
-            2: 'Matriculado', 
+            2: 'Matriculado',
             3: 'Observado'
         };
         return estados[estado] || 'Desconocido';
@@ -663,12 +699,12 @@ class PostulantesManager {
         // Convertir a números para comparación
         const actual = parseInt(estadoActual);
         const nuevo = parseInt(estadoNuevo);
-        
+
         // Si es el mismo estado, no es válido
         if (actual === nuevo) {
             return false;
         }
-        
+
         // Reglas de validación básicas en el frontend
         // Las validaciones completas se hacen en el backend
         // Estados: 1=INSCRITO, 2=MATRICULADO, 3=OBSERVADO
@@ -683,13 +719,13 @@ class PostulantesManager {
                 return false;
         }
     }
-    
+
     actualizarInfoDocumentosEnModal(documentosData) {
         const infoDiv = document.getElementById('estadoActualInfo');
         if (!infoDiv) return;
-        
+
         let html = '';
-        
+
         if (documentosData.todos_verificados) {
             html += `<div class="alert alert-success mb-2" style="font-size: 0.9rem;">
                 <i class="fas fa-check-circle"></i>
@@ -700,14 +736,14 @@ class PostulantesManager {
                 <i class="fas fa-exclamation-triangle"></i>
                 <strong>⚠️ Documentos pendientes:</strong> ${documentosData.mensaje}
             </div>`;
-            
+
             // Mostrar detalles de documentos
             if (documentosData.documentos_detalle && documentosData.documentos_detalle.length > 0) {
                 html += `<div class="mt-2" style="font-size: 0.85rem;">
                     <strong>Estado de documentos:</strong>
                     <ul class="mt-1 mb-0" style="padding-left: 20px;">
                 `;
-                
+
                 documentosData.documentos_detalle.forEach(doc => {
                     const icon = doc.verificado === 1 ? '✅' : doc.verificado === 2 ? '❌' : '⏳';
                     const color = doc.verificado === 1 ? 'text-success' : doc.verificado === 2 ? 'text-danger' : 'text-warning';
@@ -717,11 +753,11 @@ class PostulantesManager {
                     }
                     html += `</li>`;
                 });
-                
+
                 html += `</ul></div>`;
             }
         }
-        
+
         infoDiv.innerHTML = html;
         infoDiv.style.display = 'block';
     }
@@ -755,7 +791,7 @@ class PostulantesManager {
                     action: 'verificar_documentos_matricula',
                     dni: dni
                 });
-                
+
                 if (!documentosResult.data.todos_verificados) {
                     // Crear mensaje de error visual muy llamativo
                     let mensajeError = `
@@ -766,7 +802,7 @@ class PostulantesManager {
                                 <strong>${documentosResult.data.mensaje}</strong>
                             </div>
                     `;
-                    
+
                     if (documentosResult.data.documentos_detalle) {
                         mensajeError += `
                             <div style="background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 15px;">
@@ -790,17 +826,17 @@ class PostulantesManager {
                             </div>
                         `;
                     }
-                    
+
                     mensajeError += `
                         <div style="margin-top: 20px; padding: 15px; background: #d1ecf1; border: 1px solid #bee5eb; border-radius: 8px;">
                             <strong>⚠️ Acción requerida:</strong> Todos los documentos obligatorios deben estar verificados antes de poder matricular al postulante.
                         </div>
                     </div>
                     `;
-                    
+
                     // Cerrar el modal de cambio de estado antes de mostrar el error
                     this.closeModal('changeStatusModal');
-                    
+
                     // Mostrar el error con SweetAlert2 para mejor visualización
                     Swal.fire({
                         title: '🚫 Matrícula Bloqueada',
@@ -811,7 +847,7 @@ class PostulantesManager {
                         allowOutsideClick: false,
                         width: '600px'
                     });
-                    
+
                     // Deshabilitar opción Matriculado por seguridad en el modal original
                     const selectEstado = document.getElementById('estado');
                     if (selectEstado) {
@@ -823,10 +859,10 @@ class PostulantesManager {
                     }
                     return;
                 }
-                
+
                 // Cerrar el modal de cambio de estado antes de mostrar la confirmación
                 this.closeModal('changeStatusModal');
-                
+
                 // Confirmación visual mejorada para matrícula exitosa
                 const confirmMessage = `
                     <div style="text-align: center; padding: 20px;">
@@ -843,7 +879,7 @@ class PostulantesManager {
                         </div>
                     </div>
                 `;
-                
+
                 const result = await Swal.fire({
                     title: 'Confirmar Matrícula',
                     html: confirmMessage,
@@ -855,7 +891,7 @@ class PostulantesManager {
                     cancelButtonColor: '#6c757d',
                     width: '500px'
                 });
-                
+
                 if (!result.isConfirmed) {
                     return;
                 }
@@ -875,7 +911,7 @@ class PostulantesManager {
                     action: 'verificar_documentos_matricula',
                     dni: dni
                 });
-                
+
                 if (!verificacionFinal.data.todos_verificados) {
                     throw new Error('VALIDACIÓN FINAL FALLIDA: Los documentos no están completamente verificados');
                 }
@@ -895,13 +931,17 @@ class PostulantesManager {
             const estadoText = this.getEstadoText(estado);
             const mensajePersonalizado = `Estado cambiado exitosamente a: ${estadoText}. La tabla se ha actualizado automáticamente.`;
             this.showSuccess(mensajePersonalizado);
+
+            // Actualizar badges en tiempo real
+            await this.actualizarBadgesDespuesDeCambio();
+
             console.log(`Estado cambiado a: ${estadoText} (${estado})`);
         } catch (error) {
             // Manejo especial de errores de validación de matrícula
             if (parseInt(estado) === 2 && error.message && error.message.includes('MATRÍCULA BLOQUEADA')) {
                 // Cerrar el modal de cambio de estado antes de mostrar el error
                 this.closeModal('changeStatusModal');
-                
+
                 // Crear mensaje de error visual para errores del backend
                 let mensajeError = `
                     <div style="text-align: center; padding: 20px;">
@@ -915,7 +955,7 @@ class PostulantesManager {
                         </div>
                     </div>
                 `;
-                
+
                 Swal.fire({
                     title: '🚫 Matrícula Bloqueada',
                     html: mensajeError,
@@ -957,10 +997,16 @@ class PostulantesManager {
             this.showDocumentsModal(dni, result.data, inscripcion_id);
         } catch (error) {
             console.error('Error obteniendo documentos:', error);
+            this.showError('No se pudieron cargar los documentos. Por favor, intenta nuevamente.');
         }
     }
 
     async approveDocument(documentId) {
+        // Confirmación de seguridad
+        if (!confirm('¿Estás seguro de que deseas aprobar este documento?\n\nUna vez aprobado, contará como verificado para permitir la matriculación del postulante.')) {
+            return;
+        }
+
         try {
             const result = await this.makeRequest({
                 action: 'aprobar_documento',
@@ -976,6 +1022,7 @@ class PostulantesManager {
             }
         } catch (error) {
             console.error('Error aprobando documento:', error);
+            this.showError('No se pudo aprobar el documento. Intenta nuevamente.');
         }
     }
 
@@ -999,6 +1046,7 @@ class PostulantesManager {
             }
         } catch (error) {
             console.error('Error rechazando documento:', error);
+            this.showError('No se pudo rechazar el documento. Intenta nuevamente.');
         }
     }
 
@@ -1013,13 +1061,13 @@ class PostulantesManager {
             const columnasGuardadas = localStorage.getItem('columnasPostulantes');
             if (columnasGuardadas) {
                 columnas = JSON.parse(columnasGuardadas);
-        } else {
+            } else {
                 // Columnas por defecto
-                columnas = ['dni','nombre','email','telefono','programa','estado','documentos','acciones'];
+                columnas = ['dni', 'nombre', 'email', 'telefono', 'programa', 'estado', 'documentos', 'acciones'];
             }
         } catch (error) {
             console.error('Error cargando columnas:', error);
-            columnas = ['dni','nombre','email','telefono','programa','estado','documentos','acciones'];
+            columnas = ['dni', 'nombre', 'email', 'telefono', 'programa', 'estado', 'documentos', 'acciones'];
         }
 
         // Mapeo de columnas a títulos legibles
@@ -1102,39 +1150,32 @@ class PostulantesManager {
         if (!container) return;
 
         const { current_page, total_pages, total_records } = pagination;
-        
+
         if (total_pages <= 1) {
             container.innerHTML = '';
             return;
         }
 
         let paginationHTML = '<nav><ul class="pagination justify-content-center">';
-        
+
         // Botón anterior
         if (current_page > 1) {
             paginationHTML += `<li class="page-item"><a class="page-link" href="#" onclick="postulantesManager.goToPage(${current_page - 1})">Anterior</a></li>`;
         }
-        
+
         // Números de página
         for (let i = Math.max(1, current_page - 2); i <= Math.min(total_pages, current_page + 2); i++) {
             const active = i === current_page ? 'active' : '';
             paginationHTML += `<li class="page-item ${active}"><a class="page-link" href="#" onclick="postulantesManager.goToPage(${i})">${i}</a></li>`;
         }
-        
+
         // Botón siguiente
         if (current_page < total_pages) {
             paginationHTML += `<li class="page-item"><a class="page-link" href="#" onclick="postulantesManager.goToPage(${current_page + 1})">Siguiente</a></li>`;
         }
-        
+
         paginationHTML += '</ul></nav>';
         container.innerHTML = paginationHTML;
-    }
-
-    hidePagination() {
-        const paginationContainer = document.getElementById('paginationContainer');
-        if (paginationContainer) {
-            paginationContainer.innerHTML = '';
-        }
     }
 
     renderEstadisticas(stats) {
@@ -1150,14 +1191,14 @@ class PostulantesManager {
         if (elements.totalInscritos) elements.totalInscritos.textContent = stats.inscritos || 0;
         if (elements.totalMatriculados) elements.totalMatriculados.textContent = stats.matriculados || 0;
         if (elements.totalObservados) elements.totalObservados.textContent = stats.observados || 0;
-        
+
         // Actualizar los badges de totales
         this.actualizarBadgesTotales(stats);
     }
 
     populateProgramasSelect(programas) {
         const selects = ['programa_id', 'edit_programa_id'];
-        
+
         selects.forEach(selectId => {
             const select = document.getElementById(selectId);
             if (select) {
@@ -1177,19 +1218,19 @@ class PostulantesManager {
             this.showError('Error: No se pudo cargar el visor de ficha. Contacte al administrador.');
             return;
         }
-        
+
         // Mostrar el modal primero
         this.openModal('viewPostulanteModal');
-        
+
         // Mostrar indicador de carga en el modal
         const pdfLoading = document.getElementById('pdfLoading');
         if (pdfLoading) {
             pdfLoading.style.display = 'flex';
         }
-        
+
         // Usar el código EXACTO de la BD sin modificaciones
         let codigo = postulante.codigo_inscripcion || postulante.codigo || null;
-        
+
         // Si no viene en el JSON, obtenerlo del backend
         if (!codigo && postulante.dni) {
             try {
@@ -1204,14 +1245,14 @@ class PostulantesManager {
                 console.error('Error obteniendo código:', e);
             }
         }
-        
+
         // Si el código existe, usarlo tal cual está en BD para buscar el archivo
         // El archivo se guardó con el código exacto de la BD
 
         // Configurar eventos del iframe
         const self = this;
         const posiblesCodigos = [];
-        
+
         // PRIORIDAD 1: Extraer el número del código de BD primero (MÁS IMPORTANTE)
         // El código de BD es la fuente de verdad, no el inscripcion_id
         if (codigo && codigo.includes('-')) {
@@ -1220,7 +1261,7 @@ class PostulantesManager {
                 const numStr = partes[2].trim();
                 const prefix = partes[0];
                 const year = partes[1];
-                
+
                 // PRIORIDAD: Si es formato "0X0" (ej: "050"), el número real es X (5)
                 // Esto debe ser PRIMERO para que se intente antes que 50
                 if (numStr.length === 3 && numStr[0] === '0' && numStr[2] === '0') {
@@ -1231,7 +1272,7 @@ class PostulantesManager {
                         console.log(`Caso especial "0X0": "${numStr}" -> ${numMedio} -> ${codigoMedio}`);
                     }
                 }
-                
+
                 // También probar tomando desde posición 1 hasta final-1: "050" -> "5"
                 if (numStr.length > 2 && numStr.startsWith('0') && numStr.endsWith('0')) {
                     const numSinExtremos = parseInt(numStr.substring(1, numStr.length - 1), 10);
@@ -1242,7 +1283,7 @@ class PostulantesManager {
                         }
                     }
                 }
-                
+
                 // Otras variaciones (menos prioritarias)
                 const numCompleto = parseInt(numStr, 10);
                 if (!isNaN(numCompleto)) {
@@ -1251,7 +1292,7 @@ class PostulantesManager {
                         posiblesCodigos.push(codigoCompleto);
                     }
                 }
-                
+
                 const sinCeros = numStr.replace(/^0+/, '');
                 if (sinCeros) {
                     const numSinCeros = parseInt(sinCeros, 10);
@@ -1264,12 +1305,12 @@ class PostulantesManager {
                 }
             }
         }
-        
+
         // PRIORIDAD 2: Código tal cual de BD
         if (codigo && !posiblesCodigos.includes(codigo)) {
             posiblesCodigos.push(codigo);
         }
-        
+
         // PRIORIDAD 3: Si tenemos inscripcion_id, usarlo como último recurso (MENOS CONFIABLE)
         // Solo si no hemos encontrado nada con el código de BD
         if (postulante.inscripcion_id && posiblesCodigos.length === 0) {
@@ -1279,7 +1320,7 @@ class PostulantesManager {
             posiblesCodigos.push(id5);
             console.log(`Último recurso - Desde inscripcion_id: ${id5}`);
         }
-        
+
         function intentarCargarPDF(indice) {
             if (indice >= posiblesCodigos.length) {
                 // Ya intentó todos los códigos, mostrar error
@@ -1293,27 +1334,27 @@ class PostulantesManager {
                 }
                 return;
             }
-            
+
             const codigoActual = posiblesCodigos[indice];
             const rutaPDF = `../fichas/ficha_${codigoActual}.pdf`;
-            
-            iframe.onload = function() {
+
+            iframe.onload = function () {
                 if (pdfLoading) {
                     pdfLoading.style.display = 'none';
                 }
             };
-            
-            iframe.onerror = function() {
+
+            iframe.onerror = function () {
                 // Intentar siguiente variación
                 intentarCargarPDF(indice + 1);
             };
-            
+
             iframe.src = rutaPDF;
             console.log(`Intentando cargar PDF: ${rutaPDF}`);
         }
-        
+
         let triedHtmlFallback = false;
-        const errorHandler = function() {
+        const errorHandler = function () {
             if (pdfLoading) {
                 pdfLoading.innerHTML = `
                     <div style="color: #dc3545; font-weight: 500;">
@@ -1338,7 +1379,7 @@ class PostulantesManager {
                 } else {
                     self.showError('No se pudo determinar el código/DNI para generar la ficha.');
                 }
-            } catch (_) {}
+            } catch (_) { }
         };
 
         if (codigo && posiblesCodigos.length > 0) {
@@ -1367,10 +1408,10 @@ class PostulantesManager {
 
     showEditModal(postulante) {
         console.log('Mostrando modal de edición para:', postulante);
-        
+
         // Llenar todos los campos del modal de edición, comprobando que existen
-        const set = (id, val) => { 
-            const el = document.getElementById(id); 
+        const set = (id, val) => {
+            const el = document.getElementById(id);
             if (el) {
                 el.value = val ?? '';
                 console.log(`Campo ${id} establecido a:`, val);
@@ -1378,7 +1419,7 @@ class PostulantesManager {
                 console.warn(`Elemento ${id} no encontrado en el modal de edición`);
             }
         };
-        
+
         // Función para establecer disabled de forma segura
         const setDisabled = (id, disabled) => {
             const el = document.getElementById(id);
@@ -1388,7 +1429,7 @@ class PostulantesManager {
                 console.warn(`Elemento ${id} no encontrado para establecer disabled`);
             }
         };
-        
+
         // Función para remover clase de forma segura
         const removeClass = (id, className) => {
             const el = document.getElementById(id);
@@ -1398,7 +1439,7 @@ class PostulantesManager {
                 console.warn(`Elemento ${id} no encontrado para remover clase ${className}`);
             }
         };
-        
+
         // Campos básicos del postulante
         set('edit_dni', postulante.dni);
         set('edit_nombres', postulante.nombres);
@@ -1410,23 +1451,23 @@ class PostulantesManager {
         set('edit_telefono', postulante.telefono);
         set('edit_ano_egreso', postulante.ano_egreso);
         set('edit_direccion', postulante.direccion);
-        
+
         // Prellenar selects con valores existentes (solo si existen)
         this.populateProgramasSelectForEdit(postulante.programa_id);
         this.populateModalidadSelect(postulante.modalidad_id);
         this.populateProcesoAdmisionSelect(postulante.proceso_admision_id);
-        
+
         // Configurar ubicación solo si los elementos existen
         const depSelect = document.getElementById('edit_dom_departamento');
         const provSelect = document.getElementById('edit_dom_provincia');
         const distSelect = document.getElementById('edit_dom_distrito');
-        
+
         if (depSelect && provSelect && distSelect) {
             this.setupUbicacionSelects(postulante);
         } else {
             console.warn('Los campos de ubicación no están disponibles en el modal de edición');
         }
-        
+
         // Llenar datos del apoderado si existen
         if (postulante.apoderado) {
             set('apoderado_dni', postulante.apoderado.dni || '');
@@ -1445,7 +1486,7 @@ class PostulantesManager {
             set('apoderado_direccion', '');
             set('apoderado_parentesco', '');
         }
-        
+
         // Resetear estados de edición de forma segura
         this.programaEditable = false;
         this.modalidadEditable = false;
@@ -1453,18 +1494,18 @@ class PostulantesManager {
         setDisabled('edit_modalidad', true);
         removeClass('btn-edit-programa', 'active');
         removeClass('btn-edit-modalidad', 'active');
-        
+
         // Resetear ubicación a solo lectura (solo si existen)
         setDisabled('edit_dom_departamento', true);
         setDisabled('edit_dom_provincia', true);
         setDisabled('edit_dom_distrito', true);
         removeClass('btn-edit-ubicacion', 'active');
-        
+
         // Mostrar miniatura de la foto actual
         if (typeof setFotoPerfilEdicion === 'function') {
             setFotoPerfilEdicion(postulante.foto);
         }
-        
+
         // Abrir el modal de edición
         const modalEditar = document.getElementById('updatePostulanteModal');
         if (modalEditar) {
@@ -1479,9 +1520,9 @@ class PostulantesManager {
     populateProgramasSelectForEdit(selectedId) {
         const select = document.getElementById('edit_programa_id');
         if (!select) return;
-        
+
         select.innerHTML = '<option value="">-- Selecciona --</option>';
-        
+
         if (window.programasData && Array.isArray(window.programasData)) {
             window.programasData.forEach(p => {
                 const option = document.createElement('option');
@@ -1490,7 +1531,7 @@ class PostulantesManager {
                 select.appendChild(option);
             });
         }
-        
+
         if (selectedId) {
             select.value = selectedId;
             console.log('Programa seleccionado:', selectedId);
@@ -1502,9 +1543,9 @@ class PostulantesManager {
     populateModalidadSelect(selectedVal) {
         const select = document.getElementById('edit_modalidad');
         if (!select) return;
-        
+
         select.innerHTML = '<option value="">-- Selecciona --</option>';
-        
+
         if (window.modalidadesData && Array.isArray(window.modalidadesData)) {
             window.modalidadesData.forEach(m => {
                 const option = document.createElement('option');
@@ -1513,7 +1554,7 @@ class PostulantesManager {
                 select.appendChild(option);
             });
         }
-        
+
         if (selectedVal) {
             select.value = selectedVal;
             console.log('Modalidad seleccionada:', selectedVal);
@@ -1525,9 +1566,9 @@ class PostulantesManager {
     populateProcesoAdmisionSelect(selectedId) {
         const select = document.getElementById('edit_proceso_admision');
         if (!select) return;
-        
+
         select.innerHTML = '<option value="">-- Selecciona --</option>';
-        
+
         if (window.procesosAdmisionData && Array.isArray(window.procesosAdmisionData)) {
             window.procesosAdmisionData.forEach(p => {
                 const option = document.createElement('option');
@@ -1536,7 +1577,7 @@ class PostulantesManager {
                 select.appendChild(option);
             });
         }
-        
+
         if (selectedId) {
             select.value = selectedId;
             console.log('Proceso de admisión seleccionado:', selectedId);
@@ -1547,11 +1588,11 @@ class PostulantesManager {
 
     setupUbicacionSelects(postulante) {
         console.log('Configurando ubicación para:', postulante.dom_departamento, postulante.dom_provincia, postulante.dom_distrito);
-        
+
         const depSelect = document.getElementById('edit_dom_departamento');
         const provSelect = document.getElementById('edit_dom_provincia');
         const distSelect = document.getElementById('edit_dom_distrito');
-        
+
         if (!depSelect || !provSelect || !distSelect) {
             console.warn('No se encontraron los selects de ubicación. Elementos faltantes:', {
                 depSelect: !!depSelect,
@@ -1560,19 +1601,19 @@ class PostulantesManager {
             });
             return;
         }
-        
+
         // Verificar que ubigeosData sea un array
         if (!Array.isArray(ubigeosData) || ubigeosData.length === 0) {
             console.error('ubigeosData no es un array válido:', ubigeosData);
             return;
         }
-        
+
         try {
             // Limpiar selects
             depSelect.innerHTML = '<option value="">-- Selecciona --</option>';
             provSelect.innerHTML = '<option value="">-- Selecciona --</option>';
             distSelect.innerHTML = '<option value="">-- Selecciona --</option>';
-            
+
             // Cargar departamentos únicos
             const departamentos = [...new Set(ubigeosData.map(u => u.departamento))].sort();
             departamentos.forEach(dep => {
@@ -1581,12 +1622,12 @@ class PostulantesManager {
                 option.textContent = dep;
                 depSelect.appendChild(option);
             });
-            
+
             // Si hay valor, seleccionarlo y cargar dependientes
             if (postulante.dom_departamento) {
                 depSelect.value = postulante.dom_departamento;
                 console.log('Departamento establecido:', postulante.dom_departamento);
-                
+
                 // Cargar provincias del departamento seleccionado
                 const provincias = [...new Set(
                     ubigeosData.filter(u => u.departamento === depSelect.value).map(u => u.provincia)
@@ -1597,11 +1638,11 @@ class PostulantesManager {
                     option.textContent = prov;
                     provSelect.appendChild(option);
                 });
-                
+
                 if (postulante.dom_provincia) {
                     provSelect.value = postulante.dom_provincia;
                     console.log('Provincia establecida:', postulante.dom_provincia);
-                    
+
                     // Cargar distritos de la provincia seleccionada
                     const distritos = ubigeosData
                         .filter(u => u.departamento === depSelect.value && u.provincia === provSelect.value)
@@ -1613,23 +1654,23 @@ class PostulantesManager {
                         option.textContent = dist;
                         distSelect.appendChild(option);
                     });
-                    
+
                     if (postulante.dom_distrito) {
                         distSelect.value = postulante.dom_distrito;
                         console.log('Distrito establecido:', postulante.dom_distrito);
                     }
                 }
             }
-            
+
             // Configurar listeners para dependencias (solo funcionan cuando está habilitado)
-            depSelect.onchange = function() {
+            depSelect.onchange = function () {
                 if (depSelect.disabled) return; // No hacer nada si está deshabilitado
-                
+
                 provSelect.innerHTML = '<option value="">-- Selecciona --</option>';
                 distSelect.innerHTML = '<option value="">-- Selecciona --</option>';
                 provSelect.disabled = true;
                 distSelect.disabled = true;
-                
+
                 if (depSelect.value) {
                     const provincias = [...new Set(
                         ubigeosData.filter(u => u.departamento === depSelect.value).map(u => u.provincia)
@@ -1643,13 +1684,13 @@ class PostulantesManager {
                     provSelect.disabled = false;
                 }
             };
-            
-            provSelect.onchange = function() {
+
+            provSelect.onchange = function () {
                 if (provSelect.disabled) return; // No hacer nada si está deshabilitado
-                
+
                 distSelect.innerHTML = '<option value="">-- Selecciona --</option>';
                 distSelect.disabled = true;
-                
+
                 if (depSelect.value && provSelect.value) {
                     const distritos = ubigeosData
                         .filter(u => u.departamento === depSelect.value && u.provincia === provSelect.value)
@@ -1664,7 +1705,7 @@ class PostulantesManager {
                     distSelect.disabled = false;
                 }
             };
-            
+
             // Por defecto, los selects están deshabilitados (solo se habilitan con el lápiz)
             depSelect.disabled = true;
             provSelect.disabled = true;
@@ -1672,9 +1713,9 @@ class PostulantesManager {
             depSelect.classList.remove('editable');
             provSelect.classList.remove('editable');
             distSelect.classList.remove('editable');
-            
+
             console.log('Configuración de ubicación completada exitosamente');
-            
+
         } catch (error) {
             console.error('Error configurando selects de ubicación:', error);
         }
@@ -1746,30 +1787,30 @@ class PostulantesManager {
             content.innerHTML = headerHTML + visorHTML + `
                 <div class="docs-list">
                 ${documentos.map((doc, idx) => {
-                    // Estados y clases dinámicas
-                    const estados = {
-                        0: { texto: 'Pendiente', clase: 'badge-secondary', color: '#6b7280' },
-                        1: { texto: 'Aprobado', clase: 'badge-success', color: '#22c55e' }, // verde
-                        2: { texto: 'Observado', clase: 'badge-warning', color: '#f59e0b' }
-                    };
-                    const estado = estados[doc.verificado] || estados[0];
-                    
-                    // Iconos según tipo de archivo
-                    const getFileIcon = (ext) => {
-                        const icons = {
-                            'pdf': 'fa-file-pdf',
-                            'jpg': 'fa-file-image',
-                            'jpeg': 'fa-file-image',
-                            'png': 'fa-file-image',
-                            'doc': 'fa-file-word',
-                            'docx': 'fa-file-word',
-                            'xls': 'fa-file-excel',
-                            'xlsx': 'fa-file-excel'
-                        };
-                        return icons[ext.toLowerCase()] || 'fa-file';
-                    };
+                // Estados y clases dinámicas
+                const estados = {
+                    0: { texto: 'Pendiente', clase: 'badge-secondary', color: '#6b7280' },
+                    1: { texto: 'Aprobado', clase: 'badge-success', color: '#22c55e' }, // verde
+                    2: { texto: 'Observado', clase: 'badge-warning', color: '#f59e0b' }
+                };
+                const estado = estados[doc.verificado] || estados[0];
 
-                    return `
+                // Iconos según tipo de archivo
+                const getFileIcon = (ext) => {
+                    const icons = {
+                        'pdf': 'fa-file-pdf',
+                        'jpg': 'fa-file-image',
+                        'jpeg': 'fa-file-image',
+                        'png': 'fa-file-image',
+                        'doc': 'fa-file-word',
+                        'docx': 'fa-file-word',
+                        'xls': 'fa-file-excel',
+                        'xlsx': 'fa-file-excel'
+                    };
+                    return icons[ext.toLowerCase()] || 'fa-file';
+                };
+
+                return `
                     <div class="doc-card" data-docid="${doc.documento_id}" data-estado="${doc.verificado}" 
                          style="border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 20px; margin-bottom: 20px; 
                                 background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.04); 
@@ -1842,7 +1883,7 @@ class PostulantesManager {
                             </div>
                         </div>
                     </div>`;
-                }).join('')}
+            }).join('')}
                 </div>
             `;
         }
@@ -1858,7 +1899,7 @@ class PostulantesManager {
     // Nueva función para inicializar eventos de documentos
     initializeDocumentEvents(dni, inscripcion_id, documentos) {
         console.log('Inicializando eventos de documentos para DNI:', dni, 'Inscripción:', inscripcion_id, 'Documentos:', documentos.length);
-        
+
         // Variables globales para el visor
         window.visorState = {
             documentos: documentos,
@@ -1866,14 +1907,14 @@ class PostulantesManager {
             dni: dni,
             inscripcion_id: inscripcion_id
         };
-        
+
         // Verificar que los elementos existen
         const btnVerDocs = document.querySelectorAll('.btn-ver-doc');
         const btnVerificarDocs = document.querySelectorAll('.btn-verificar-doc');
         const btnObservarDocs = document.querySelectorAll('.btn-observar-doc');
         const btnDescargarDocs = document.querySelectorAll('.btn-descargar-doc');
         const comentariosDocs = document.querySelectorAll('.comentario-doc');
-        
+
         console.log('Elementos encontrados:', {
             btnVer: btnVerDocs.length,
             btnVerificar: btnVerificarDocs.length,
@@ -1881,13 +1922,13 @@ class PostulantesManager {
             btnDescargar: btnDescargarDocs.length,
             comentarios: comentariosDocs.length
         });
-        
+
         // Eventos del visor
         btnVerDocs.forEach((btn, index) => {
             btn.onclick = (e) => {
                 // Actualizar el índice actual
                 window.visorState.currentIndex = index;
-                
+
                 // Cargar el documento
                 this.cargarDocumentoEnVisor(index);
             };
@@ -1902,14 +1943,14 @@ class PostulantesManager {
                 const comentario = comentarioEl ? comentarioEl.value.trim() : '';
                 const documentoId = window.visorState.documentos[idx].documento_id;
                 const estadoActual = window.visorState.documentos[idx].verificado;
-                
+
                 // Si ya está verificado, preguntar si quiere cambiar el estado
                 if (estadoActual === 1) {
                     if (!confirm('Este documento ya está verificado. ¿Desea cambiar su estado?')) {
                         return;
                     }
                 }
-                
+
                 // Guardar estado original del botón
                 const originalHTML = btn.innerHTML;
                 const originalDisabled = btn.disabled;
@@ -1931,12 +1972,12 @@ class PostulantesManager {
             btn.onclick = (e) => {
                 console.log('Botón Observar clickeado - mostrando campo');
                 if (btn.disabled) return;
-                
+
                 const idx = btn.getAttribute('data-idx');
                 const comentarioContainer = document.querySelector(`.comentario-container[data-idx='${idx}']`);
                 const comentarioEl = document.querySelector(`.comentario-doc[data-idx='${idx}']`);
                 const comentarioActions = document.querySelector(`.comentario-actions[data-idx='${idx}']`);
-                
+
                 if (comentarioContainer) {
                     console.log('Mostrando campo de comentario');
                     comentarioContainer.style.display = 'block';
@@ -1958,7 +1999,7 @@ class PostulantesManager {
                 const idx = area.getAttribute('data-idx');
                 const comentario = area.value.trim();
                 const comentarioActions = document.querySelector(`.comentario-actions[data-idx='${idx}']`);
-                
+
                 // Mostrar/ocultar botones según si hay contenido
                 if (comentarioActions) {
                     if (comentario.length > 0) {
@@ -1972,14 +2013,14 @@ class PostulantesManager {
                     }
                 }
             };
-            
+
             // Evento cuando se presiona Enter
             area.onkeydown = (e) => {
                 if (e.key === 'Enter' && !e.shiftKey) {
                     e.preventDefault();
                     const idx = area.getAttribute('data-idx');
                     const comentario = area.value.trim();
-                    
+
                     if (comentario) {
                         // Simular clic en el botón Enviar
                         const btnEnviar = document.querySelector(`.btn-enviar-comentario[data-idx='${idx}']`);
@@ -1993,7 +2034,7 @@ class PostulantesManager {
                 }
             };
         });
-        
+
         // Eventos para botón Enviar Comentario
         const btnEnviarComentarios = document.querySelectorAll('.btn-enviar-comentario');
         btnEnviarComentarios.forEach(btn => {
@@ -2001,7 +2042,7 @@ class PostulantesManager {
                 const idx = btn.getAttribute('data-idx');
                 const comentarioEl = document.querySelector(`.comentario-doc[data-idx='${idx}']`);
                 const comentario = comentarioEl ? comentarioEl.value.trim() : '';
-                
+
                 if (!comentario) {
                     this.showError('Debe agregar un motivo para la observación');
                     if (comentarioEl) {
@@ -2009,23 +2050,23 @@ class PostulantesManager {
                     }
                     return;
                 }
-                
+
                 const documentoId = window.visorState.documentos[idx].documento_id;
                 const estadoActual = window.visorState.documentos[idx].verificado;
-                
+
                 // Si ya está observado, preguntar si quiere cambiar el estado
                 if (estadoActual === 2) {
                     if (!confirm('Este documento ya está observado. ¿Desea cambiar su estado?')) {
                         return;
                     }
                 }
-                
+
                 // Guardar estado original del botón
                 const originalHTML = btn.innerHTML;
                 const originalDisabled = btn.disabled;
                 btn.disabled = true;
                 btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
-                
+
                 try {
                     console.log('Procesando observación con comentario:', comentario);
                     await this.actualizarEstadoDocumento(window.visorState.dni, window.visorState.inscripcion_id, documentoId, 2, comentario);
@@ -2038,7 +2079,7 @@ class PostulantesManager {
                 }
             };
         });
-        
+
         // Eventos para botón Cancelar Comentario
         const btnCancelarComentarios = document.querySelectorAll('.btn-cancelar-comentario');
         btnCancelarComentarios.forEach(btn => {
@@ -2047,7 +2088,7 @@ class PostulantesManager {
                 const comentarioContainer = document.querySelector(`.comentario-container[data-idx='${idx}']`);
                 const comentarioEl = document.querySelector(`.comentario-doc[data-idx='${idx}']`);
                 const comentarioActions = document.querySelector(`.comentario-actions[data-idx='${idx}']`);
-                
+
                 // Limpiar y ocultar
                 if (comentarioEl) {
                     comentarioEl.value = '';
@@ -2066,7 +2107,7 @@ class PostulantesManager {
             btn.onclick = (e) => {
                 const url = btn.getAttribute('data-url');
                 const filename = btn.getAttribute('data-filename');
-                
+
                 if (url && filename) {
                     this.downloadFile(url, filename);
                 } else {
@@ -2074,26 +2115,26 @@ class PostulantesManager {
                 }
             };
         });
-        
+
         // Configurar eventos de navegación
         this.configurarNavegacionVisor();
     }
-    
+
     // Función para cargar documento en el visor
     cargarDocumentoEnVisor(index) {
         if (!window.visorState || !window.visorState.documentos || index < 0 || index >= window.visorState.documentos.length) {
             console.error('Índice de documento inválido:', index);
             return;
         }
-        
+
         const documento = window.visorState.documentos[index];
         const visor = document.getElementById('visorDocumento');
         const visorContent = document.getElementById('visorContent');
         const visorInfo = document.getElementById('visorInfo');
-        
+
         // Actualizar información del visor
         visorInfo.textContent = `${index + 1} de ${window.visorState.documentos.length} - ${documento.tipo_documento}`;
-        
+
         // Mostrar loading mejorado
         visorContent.innerHTML = `
             <div class="document-loading" style="text-align: center; padding: 40px; background: #f8fafc; border-radius: 12px; height: 400px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
@@ -2102,19 +2143,19 @@ class PostulantesManager {
                 <small style="color: #94a3b8; margin-top: 8px;">${documento.nombre_archivo}</small>
             </div>
         `;
-        
+
         visor.style.display = 'block';
-        
+
         // Actualizar botones de navegación
         this.actualizarBotonesNavegacion(index);
-        
+
         // Resaltar el documento actual en la lista
         this.resaltarDocumentoActual(documento.documento_id);
-        
+
         // Cargar contenido según tipo con mejor manejo de errores
         setTimeout(() => {
             const ext = documento.extension.toLowerCase();
-            
+
             if (ext === 'pdf') {
                 const iframe = document.createElement('iframe');
                 iframe.src = documento.archivo;
@@ -2143,7 +2184,7 @@ class PostulantesManager {
                 };
                 visorContent.innerHTML = '';
                 visorContent.appendChild(iframe);
-            } else if(['jpg','jpeg','png'].includes(ext)) {
+            } else if (['jpg', 'jpeg', 'png'].includes(ext)) {
                 const img = document.createElement('img');
                 img.src = documento.archivo;
                 img.style.cssText = 'width: 100%; max-height: 500px; object-fit: contain; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);';
@@ -2191,12 +2232,12 @@ class PostulantesManager {
             }
         }, 300);
     }
-    
+
     // Función para configurar navegación del visor
     configurarNavegacionVisor() {
         const btnPrev = document.getElementById('btnPrevDoc');
         const btnNext = document.getElementById('btnNextDoc');
-        
+
         if (btnPrev) {
             btnPrev.onclick = () => {
                 if (window.visorState && window.visorState.currentIndex > 0) {
@@ -2205,7 +2246,7 @@ class PostulantesManager {
                 }
             };
         }
-        
+
         if (btnNext) {
             btnNext.onclick = () => {
                 if (window.visorState && window.visorState.currentIndex < window.visorState.documentos.length - 1) {
@@ -2214,7 +2255,7 @@ class PostulantesManager {
                 }
             };
         }
-        
+
         // Configurar navegación con teclado
         document.addEventListener('keydown', (e) => {
             if (document.getElementById('visorDocumento').style.display !== 'none') {
@@ -2237,12 +2278,12 @@ class PostulantesManager {
             }
         });
     }
-    
+
     // Función para actualizar botones de navegación
     actualizarBotonesNavegacion(currentIndex) {
         const btnPrev = document.getElementById('btnPrevDoc');
         const btnNext = document.getElementById('btnNextDoc');
-        
+
         if (btnPrev) {
             if (currentIndex > 0) {
                 btnPrev.style.display = 'inline-block';
@@ -2252,7 +2293,7 @@ class PostulantesManager {
                 btnPrev.disabled = true;
             }
         }
-        
+
         if (btnNext) {
             if (currentIndex < window.visorState.documentos.length - 1) {
                 btnNext.style.display = 'inline-block';
@@ -2267,7 +2308,7 @@ class PostulantesManager {
     // Nueva función para actualizar estado y comentario de documento (UX mejorada)
     async actualizarEstadoDocumento(dni, inscripcion_id, documento_id, verificado, comentario) {
         console.log('Actualizando documento:', { dni, inscripcion_id, documento_id, verificado, comentario });
-        
+
         try {
             // Validaciones
             if (!dni || !inscripcion_id || !documento_id) {
@@ -2293,18 +2334,18 @@ class PostulantesManager {
                 1: 'Documento verificado exitosamente',
                 2: 'Documento marcado como observado'
             };
-            
+
             this.showSuccess(mensajes[verificado] || 'Documento actualizado');
-            
+
             // Actualizar solo la tarjeta del documento afectado y reordenar
             this.actualizarTarjetaDocumentoEnModal(documento_id, verificado, comentario);
-            
+
             // Actualizar badges sin recargar toda la página
             this.actualizarBadgesDespuesDeCambio();
-            
+
             // Actualizar el estado de inscripción basándose en todos los documentos
             this.actualizarEstadoInscripcionSegunDocumentos(dni);
-            
+
         } catch (error) {
             console.error('Error actualizando documento:', error);
             this.showError('Error al actualizar documento: ' + error.message);
@@ -2341,7 +2382,7 @@ class PostulantesManager {
         // Actualizar comentario
         const area = card.querySelector('.comentario-doc');
         const comentarioContainer = card.querySelector('.comentario-container');
-        
+
         if (area) {
             area.value = nuevoComentario || '';
         }
@@ -2368,7 +2409,7 @@ class PostulantesManager {
         // Actualizar botones - AMBOS SIEMPRE HABILITADOS
         const btnVerificar = card.querySelector('.btn-verificar-doc');
         const btnObservar = card.querySelector('.btn-observar-doc');
-        
+
         if (btnVerificar) {
             // Siempre habilitado, pero cambiar texto según estado
             btnVerificar.disabled = false;
@@ -2416,7 +2457,7 @@ class PostulantesManager {
 
         // Reordenar las tarjetas con animación
         this.reordenarTarjetasDocumentosEnModal();
-        
+
         // Actualizar estado de inscripción después de reordenar
         if (window.visorState && window.visorState.dni) {
             setTimeout(() => {
@@ -2433,7 +2474,7 @@ class PostulantesManager {
                 console.warn('No se encontró la lista de documentos');
                 return;
             }
-            
+
             const cards = Array.from(lista.querySelectorAll('.doc-card'));
             if (cards.length === 0) {
                 console.warn('No hay tarjetas de documentos para reordenar');
@@ -2466,14 +2507,14 @@ class PostulantesManager {
                 if (nuevoIndice !== -1) {
                     window.visorState.currentIndex = nuevoIndice;
                     console.log(`Visor actualizado: documento ${documentoActualId} ahora en posición ${nuevoIndice}`);
-                    
+
                     // Actualizar la información del visor si está visible
                     const visorInfo = document.getElementById('visorInfo');
                     if (visorInfo && document.getElementById('visorDocumento').style.display !== 'none') {
                         const docActual = window.visorState.documentos[nuevoIndice];
                         visorInfo.textContent = `${nuevoIndice + 1} de ${window.visorState.documentos.length} - ${docActual.tipo_documento}`;
                     }
-                    
+
                     // Hacer scroll al documento actual después del reordenamiento
                     setTimeout(() => {
                         this.hacerScrollADocumento(documentoActualId);
@@ -2509,12 +2550,9 @@ class PostulantesManager {
 
     goToPage(page) {
         this.currentPage = page;
-        if (this.searchTerm.trim() === '') {
-            this.loadPostulantes();
-        } else {
-            this.buscarPostulantes();
-        }
+        this.loadPostulantes();
     }
+
 
     showLoading() {
         const loading = document.getElementById('loadingSpinner');
@@ -2542,7 +2580,7 @@ class PostulantesManager {
         // Crear notificación moderna
         this.createModernNotification(message, type);
     }
-    
+
     limpiarFiltros() {
         // Limpiar búsqueda
         const searchInput = document.getElementById('searchInput');
@@ -2550,46 +2588,46 @@ class PostulantesManager {
             searchInput.value = '';
             this.searchTerm = '';
         }
-        
+
         // Limpiar filtros
         const filterEstado = document.getElementById('filterEstado');
         if (filterEstado) {
             filterEstado.value = '';
             this.filterEstado = '';
         }
-        
+
         const filterPrograma = document.getElementById('filterPrograma');
         if (filterPrograma) {
             filterPrograma.value = '';
             this.filterPrograma = '';
         }
-        
+
         const filterProceso = document.getElementById('filterProceso');
         if (filterProceso) {
             filterProceso.value = '';
             this.filterProceso = '';
         }
-        
+
         const filterModalidad = document.getElementById('filterModalidad');
         if (filterModalidad) {
             filterModalidad.value = '';
             this.filterModalidad = '';
         }
-        
+
         // Recargar postulantes
         this.currentPage = 1;
         this.loadPostulantes();
-        
+
         // Mostrar notificación
         this.showSuccess('Filtros limpiados correctamente');
     }
-    
+
     toggleColumnas() {
         const modalElement = document.getElementById('modalConfigColumnas');
         if (modalElement) {
             // Cargar estado actual de columnas en los checkboxes
             this.cargarEstadoColumnasEnModal();
-            
+
             // Verificar si ya existe una instancia del modal
             let modal = bootstrap.Modal.getInstance(modalElement);
             if (!modal) {
@@ -2601,18 +2639,18 @@ class PostulantesManager {
             modal.show();
         }
     }
-    
+
     cargarEstadoColumnasEnModal() {
         try {
             const columnasGuardadas = localStorage.getItem('columnasPostulantes');
             let columnasActuales = [];
-            
+
             if (columnasGuardadas) {
                 columnasActuales = JSON.parse(columnasGuardadas);
             } else {
                 columnasActuales = ['dni', 'nombre', 'email', 'telefono', 'programa', 'estado', 'documentos', 'acciones'];
             }
-            
+
             // Actualizar checkboxes
             const checkboxes = document.querySelectorAll('#modalConfigColumnas .form-check-input');
             checkboxes.forEach(checkbox => {
@@ -2624,48 +2662,48 @@ class PostulantesManager {
                     checkbox.disabled = false;
                 }
             });
-            
+
             console.log('Estado de columnas cargado en modal:', columnasActuales);
         } catch (error) {
             console.error('Error cargando estado de columnas:', error);
         }
     }
-    
+
     aplicarConfiguracionColumnas() {
         const checkboxes = document.querySelectorAll('#modalConfigColumnas .form-check-input:not(:disabled)');
         const columnasSeleccionadas = [];
-        
+
         checkboxes.forEach(checkbox => {
             if (checkbox.checked) {
                 columnasSeleccionadas.push(checkbox.value);
             }
         });
-        
+
         // Asegurar que DNI siempre esté incluido
         if (!columnasSeleccionadas.includes('dni')) {
             columnasSeleccionadas.unshift('dni');
         }
-        
+
         // Guardar en localStorage
         localStorage.setItem('columnasPostulantes', JSON.stringify(columnasSeleccionadas));
-        
+
         // Recargar la tabla inmediatamente
         this.loadPostulantes();
-        
+
         // Cerrar modal
         const modal = bootstrap.Modal.getInstance(document.getElementById('modalConfigColumnas'));
         if (modal) {
             modal.hide();
         }
-        
+
         this.showSuccess('Configuración de columnas aplicada correctamente');
-        
+
         console.log('Columnas aplicadas:', columnasSeleccionadas);
     }
-    
+
     restaurarColumnasPorDefecto() {
         const columnasPorDefecto = ['dni', 'nombre', 'email', 'telefono', 'programa', 'estado', 'documentos', 'acciones'];
-        
+
         // Actualizar checkboxes
         const checkboxes = document.querySelectorAll('#modalConfigColumnas .form-check-input');
         checkboxes.forEach(checkbox => {
@@ -2677,15 +2715,15 @@ class PostulantesManager {
                 checkbox.disabled = false;
             }
         });
-        
+
         // Guardar en localStorage
         localStorage.setItem('columnasPostulantes', JSON.stringify(columnasPorDefecto));
-        
+
         // Recargar la tabla inmediatamente
         this.loadPostulantes();
-        
+
         this.showSuccess('Columnas restauradas por defecto');
-        
+
         console.log('Columnas restauradas:', columnasPorDefecto);
     }
 
@@ -2697,14 +2735,14 @@ class PostulantesManager {
         // Crear nueva notificación
         const notification = document.createElement('div');
         notification.className = 'modern-notification';
-        
+
         const iconMap = {
             'success': 'fa-check-circle',
             'error': 'fa-exclamation-circle',
             'warning': 'fa-exclamation-triangle',
             'info': 'fa-info-circle'
         };
-        
+
         const colorMap = {
             'success': 'linear-gradient(135deg, #22c55e, #16a34a)',
             'error': 'linear-gradient(135deg, #ef4444, #dc2626)',
@@ -2817,18 +2855,18 @@ class PostulantesManager {
             link.href = url;
             link.download = filename;
             link.target = '_blank';
-            
+
             // Agregar al DOM temporalmente
             document.body.appendChild(link);
             link.click();
-            
+
             // Limpiar
             setTimeout(() => {
                 if (link.parentNode) {
                     link.parentNode.removeChild(link);
                 }
             }, 100);
-            
+
             this.showSuccess('Descarga iniciada');
         } catch (error) {
             console.error('Error descargando archivo:', error);
@@ -2862,16 +2900,16 @@ class PostulantesManager {
     actualizarEstadoInscripcionSegunDocumentos(dni) {
         try {
             console.log('Actualizando estado de inscripción según documentos para DNI:', dni);
-            
+
             if (!window.visorState || !window.visorState.documentos) {
                 console.warn('No hay documentos en el visor');
                 return;
             }
-            
+
             const documentos = window.visorState.documentos;
             let tieneObservados = false;
             let todosVerificados = true;
-            
+
             // Verificar el estado de todos los documentos
             documentos.forEach(doc => {
                 if (doc.verificado === 2) {
@@ -2881,7 +2919,7 @@ class PostulantesManager {
                     todosVerificados = false;
                 }
             });
-            
+
             // Determinar el estado de inscripción
             let nuevoEstado;
             if (tieneObservados) {
@@ -2891,17 +2929,17 @@ class PostulantesManager {
             } else {
                 nuevoEstado = 'INSCRITO';
             }
-            
+
             console.log('Estado calculado:', {
                 tieneObservados,
                 todosVerificados,
                 nuevoEstado,
                 documentos: documentos.map(d => ({ id: d.documento_id, estado: d.verificado }))
             });
-            
+
             // Actualizar en la tabla
             this.actualizarEstadoInscripcionEnTabla(dni, nuevoEstado);
-            
+
         } catch (error) {
             console.error('Error actualizando estado de inscripción según documentos:', error);
         }
@@ -2911,13 +2949,13 @@ class PostulantesManager {
     actualizarEstadoInscripcionEnTabla(dni, nuevoEstado) {
         try {
             console.log('Actualizando estado de inscripción en tabla:', { dni, nuevoEstado });
-            
+
             // Buscar la fila en la tabla que corresponda al DNI
             let fila = null;
-            
+
             // Primero intentar buscar por data-dni
             fila = document.querySelector(`tr[data-dni="${dni}"]`);
-            
+
             // Si no encuentra, buscar por el contenido del DNI en todas las filas
             if (!fila) {
                 const filas = document.querySelectorAll('#postulantesTableBody tr');
@@ -2933,18 +2971,18 @@ class PostulantesManager {
                     }
                 }
             }
-            
+
             if (!fila) {
                 console.warn('No se encontró la fila del postulante en la tabla:', dni);
                 // Recargar la tabla para asegurar sincronización
                 this.loadPostulantes();
                 return;
             }
-            
+
             // Buscar la celda del estado
             const celdas = fila.querySelectorAll('td');
             let celdaEstado = null;
-            
+
             // Buscar la celda que contenga un elemento con clase 'status'
             for (let celda of celdas) {
                 const statusElement = celda.querySelector('.status');
@@ -2953,12 +2991,12 @@ class PostulantesManager {
                     break;
                 }
             }
-            
+
             if (!celdaEstado) {
                 console.warn('No se encontró la celda de estado para el DNI:', dni);
                 return;
             }
-            
+
             // Mapear el nuevo estado a clases CSS y texto
             const estados = {
                 'OBSERVADO': {
@@ -2978,22 +3016,22 @@ class PostulantesManager {
                     clase: 'matriculado'
                 }
             };
-            
+
             const estado = estados[nuevoEstado] || estados['OBSERVADO'];
-            
+
             // Actualizar el texto y la clase CSS
             celdaEstado.textContent = estado.texto;
             celdaEstado.className = `status ${estado.clase}`;
-            
+
             // Animación de confirmación
             celdaEstado.style.transform = 'scale(1.1)';
             celdaEstado.style.transition = 'transform 0.2s ease';
             setTimeout(() => {
                 celdaEstado.style.transform = 'scale(1)';
             }, 200);
-            
+
             console.log('Estado de inscripción actualizado en tabla:', nuevoEstado);
-            
+
         } catch (error) {
             console.error('Error actualizando estado de inscripción en tabla:', error);
         }
@@ -3007,7 +3045,7 @@ class PostulantesManager {
             card.style.border = '1.5px solid #e2e8f0';
             card.style.boxShadow = '0 2px 8px rgba(0,0,0,0.04)';
         });
-        
+
         // Resaltar el documento actual
         const cardActual = document.querySelector(`.doc-card[data-docid='${documentoId}']`);
         if (cardActual) {
@@ -3015,13 +3053,13 @@ class PostulantesManager {
             cardActual.style.boxShadow = '0 4px 20px rgba(34,197,94,0.2)';
         }
     }
-    
+
     // Función para hacer scroll al documento especificado
     hacerScrollADocumento(documentoId) {
         const card = document.querySelector(`.doc-card[data-docid='${documentoId}']`);
         if (card) {
-            card.scrollIntoView({ 
-                behavior: 'smooth', 
+            card.scrollIntoView({
+                behavior: 'smooth',
                 block: 'center',
                 inline: 'nearest'
             });
@@ -3035,7 +3073,7 @@ class PostulantesManager {
         form.method = 'POST';
         form.action = '../controllers/exportar_postulantes.php';
         form.target = '_blank';
-        
+
         // Agregar los filtros actuales
         const filters = {
             estado: this.filterEstado,
@@ -3044,7 +3082,7 @@ class PostulantesManager {
             modalidad: this.filterModalidad,
             search: this.searchTerm
         };
-        
+
         Object.keys(filters).forEach(key => {
             if (filters[key]) {
                 const input = document.createElement('input');
@@ -3054,19 +3092,19 @@ class PostulantesManager {
                 form.appendChild(input);
             }
         });
-        
+
         // Agregar el formulario al DOM, enviarlo y removerlo
         document.body.appendChild(form);
         form.submit();
         document.body.removeChild(form);
-        
+
         this.showSuccess('Exportación iniciada. El archivo se descargará automáticamente.');
     }
 
     printTable() {
         const printWindow = window.open('', '_blank');
         const table = document.querySelector('.table');
-        
+
         printWindow.document.write(`
             <html>
             <head>
@@ -3088,7 +3126,7 @@ class PostulantesManager {
             </body>
             </html>
         `);
-        
+
         printWindow.document.close();
         printWindow.print();
     }
@@ -3096,18 +3134,18 @@ class PostulantesManager {
     // Agregar la función navegarAutomaticamenteDespuesDeCambio a la clase:
     navegarAutomaticamenteDespuesDeCambio(documentoId) {
         console.log('Navegando automáticamente después de cambio:', documentoId);
-        
+
         // Esperar a que se complete el reordenamiento
         setTimeout(() => {
             // Buscar la nueva posición del documento después del reordenamiento
             const documentos = window.visorState.documentos;
             const nuevoIdx = documentos.findIndex(doc => doc.documento_id == documentoId);
-            
+
             console.log('Documento encontrado en posición:', nuevoIdx, 'de', documentos.length);
-            
+
             // Abrir automáticamente el siguiente documento
             let siguienteIdx = nuevoIdx + 1;
-            
+
             // Si el documento actual es el último, cerrar el visor
             if (siguienteIdx >= documentos.length) {
                 console.log('Es el último documento, cerrando visor');
@@ -3121,7 +3159,7 @@ class PostulantesManager {
 }
 
 // Inicializar cuando el DOM esté listo
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     window.postulantesManager = new PostulantesManager();
 });
 
@@ -3194,70 +3232,37 @@ function downloadFile(url, filename) {
     document.body.removeChild(link);
 }
 
-// Función para alternar sidebar
-function toggleSidebar() {
-    const sidebar = document.querySelector('.sidebar');
-    const overlay = document.querySelector('.sidebar-overlay');
-    
-    if (sidebar) {
-        if (sidebar.classList.contains('show')) {
-            sidebar.classList.remove('show');
-            if (overlay) overlay.classList.remove('show');
-        } else {
-            sidebar.classList.add('show');
-            if (overlay) overlay.classList.add('show');
-        }
-    }
-}
-
-// Crear overlay para sidebar móvil
-function createSidebarOverlay() {
-    if (!document.querySelector('.sidebar-overlay')) {
-        const overlay = document.createElement('div');
-        overlay.className = 'sidebar-overlay';
-        overlay.addEventListener('click', () => {
-            const sidebar = document.querySelector('.sidebar');
-            if (sidebar) {
-                sidebar.classList.remove('show');
-                overlay.classList.remove('show');
-            }
-        });
-        document.body.appendChild(overlay);
-    }
-}
-
-// Inicializar overlay al cargar
-document.addEventListener('DOMContentLoaded', function() {
-    createSidebarOverlay();
-});
+// DEPRECATED: Sidebar functions now handled by footer.php
+// toggleSidebar() and createSidebarOverlay() removed to avoid conflicts
+// These functions were creating duplicate overlays and event listeners
 
 // Lógica de edición de ubicación
 let ubicacionEditable = false;
 function toggleUbicacionEdit() {
-  ubicacionEditable = !ubicacionEditable;
-  const dep = document.getElementById('edit_dom_departamento');
-  const prov = document.getElementById('edit_dom_provincia');
-  const dist = document.getElementById('edit_dom_distrito');
-  
-  if (dep) dep.disabled = !ubicacionEditable;
-  if (prov) prov.disabled = !ubicacionEditable;
-  if (dist) dist.disabled = !ubicacionEditable;
-  if (ubicacionEditable) {
-    dep.classList.add('editable');
-    prov.classList.add('editable');
-    dist.classList.add('editable');
-    // Si no hay valor seleccionado, cargar departamentos
-    if (!dep.value) {
-      dep.selectedIndex = 0;
-      prov.selectedIndex = 0;
-      dist.selectedIndex = 0;
+    ubicacionEditable = !ubicacionEditable;
+    const dep = document.getElementById('edit_dom_departamento');
+    const prov = document.getElementById('edit_dom_provincia');
+    const dist = document.getElementById('edit_dom_distrito');
+
+    if (dep) dep.disabled = !ubicacionEditable;
+    if (prov) prov.disabled = !ubicacionEditable;
+    if (dist) dist.disabled = !ubicacionEditable;
+    if (ubicacionEditable) {
+        dep.classList.add('editable');
+        prov.classList.add('editable');
+        dist.classList.add('editable');
+        // Si no hay valor seleccionado, cargar departamentos
+        if (!dep.value) {
+            dep.selectedIndex = 0;
+            prov.selectedIndex = 0;
+            dist.selectedIndex = 0;
+        }
+    } else {
+        dep.classList.remove('editable');
+        prov.classList.remove('editable');
+        dist.classList.remove('editable');
     }
-  } else {
-    dep.classList.remove('editable');
-    prov.classList.remove('editable');
-    dist.classList.remove('editable');
-  }
-  document.getElementById('btn-edit-ubicacion').classList.toggle('active', ubicacionEditable);
+    document.getElementById('btn-edit-ubicacion').classList.toggle('active', ubicacionEditable);
 }
 
 // Lógica de edición de programa
@@ -3280,20 +3285,20 @@ function toggleModalidadEdit() {
 // Función de prueba para verificar ubigeos
 function testUbigeos() {
     console.log('=== PRUEBA COMPLETA DE SELECTS ===');
-    
+
     // Verificar datos de ubigeos
     console.log('Script ubigeos encontrado:', !!document.getElementById('ubigeosData'));
     console.log('Tipo de ubigeosData:', typeof ubigeosData);
     console.log('Es array:', Array.isArray(ubigeosData));
     console.log('Datos de ubigeos cargados:', ubigeosData.length);
-    
+
     // Verificar variables globales
     console.log('Variables globales disponibles:', {
         programas: !!window.programasData,
         modalidades: !!window.modalidadesData,
         procesosAdmision: !!window.procesosAdmisionData
     });
-    
+
     // Verificar selects individuales
     const selects = {
         'Departamento': document.getElementById('edit_dom_departamento'),
@@ -3304,7 +3309,7 @@ function testUbigeos() {
         'Proceso Admisión': document.getElementById('edit_proceso_admision'),
         'Sexo': document.getElementById('edit_genero_id')
     };
-    
+
     console.log('=== ESTADO DE SELECTS ===');
     Object.entries(selects).forEach(([nombre, select]) => {
         if (select) {
@@ -3313,29 +3318,29 @@ function testUbigeos() {
             console.log(`${nombre}: NO ENCONTRADO`);
         }
     });
-    
+
     // Verificar datos disponibles
     if (window.programasData) {
         console.log('Programas disponibles:', window.programasData.length);
         console.log('Primeros 3 programas:', window.programasData.slice(0, 3));
     }
-    
+
     if (window.modalidadesData) {
         console.log('Modalidades disponibles:', window.modalidadesData.length);
         console.log('Primeras 3 modalidades:', window.modalidadesData.slice(0, 3));
     }
-    
+
     if (window.procesosAdmisionData) {
         console.log('Procesos de admisión disponibles:', window.procesosAdmisionData.length);
         console.log('Primeros 3 procesos:', window.procesosAdmisionData.slice(0, 3));
     }
-    
+
     // Reintentar inicialización si no hay datos
     if (!Array.isArray(ubigeosData) || ubigeosData.length === 0) {
         console.log('Reintentando inicialización de ubigeos...');
         initializeUbigeosData();
         console.log('Después de reintentar:', ubigeosData.length);
     }
-    
+
     alert(`Prueba completada.\nUbigeos: ${ubigeosData.length}\nProgramas: ${window.programasData?.length || 0}\nModalidades: ${window.modalidadesData?.length || 0}\nProcesos: ${window.procesosAdmisionData?.length || 0}\n\nVer consola para detalles completos`);
 }

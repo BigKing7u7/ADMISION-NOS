@@ -117,7 +117,7 @@ $(document).ready(function() {
 
 function cargarDatos() {
     table = $('#cambiosTable').DataTable({
-        language: { url: '//cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json' },
+        language: { url: 'https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json' },
         ajax: {
             url: '../controllers/auditoriaController.php',
             type: 'POST',

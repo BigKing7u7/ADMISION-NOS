@@ -33,17 +33,24 @@ $search = $_POST['search'] ?? '';
 $where = [];
 $bind = [];
 
+// IMPORTANTE: Por defecto, excluir matriculados (estado 2) de Ver Postulantes
+// Solo mostrar INSCRITOS (1) y OBSERVADOS (3)
 if (!empty($estado) && $estado !== '') {
+    // Si hay filtro específico de estado, usarlo
     $where[] = 'i.estado_inscripcion_id = :estado';
     $bind[':estado'] = $estado;
+} else {
+    // Por defecto: solo inscritos y observados (excluir matriculados)
+    $where[] = 'i.estado_inscripcion_id IN (1, 3)';
 }
+
 if (!empty($programa) && $programa !== '') {
     $where[] = 'ip.programa_id = :programa';
     $bind[':programa'] = $programa;
 }
 if (!empty($proceso) && $proceso !== '') {
     $where[] = 'i.proceso_admision_id = :proceso';
-    $bind[':proceso'] = $proceso;
+   $bind[':proceso'] = $proceso;
 }
 if (!empty($modalidad) && $modalidad !== '') {
     $where[] = 'i.modalidad_id = :modalidad';
@@ -155,4 +162,4 @@ foreach ($postulantes as $postulante) {
 
 fclose($output);
 exit;
-?> 
+?>

@@ -72,6 +72,9 @@ require_once '../templates/header.php';
 require_once '../templates/sidebar.php';
 ?>
 
+<!-- Cargar CSS específico para esta página -->
+<link rel="stylesheet" href="<?= BASE_URL ?>css/ver_postulantes_specific.css">
+
     <main class="main-content">
         <div class="content-wrapper">
             <!-- Page Header - Diseño Moderno Azul -->
@@ -129,7 +132,6 @@ require_once '../templates/sidebar.php';
                         <select class="form-select" id="filterEstado">
         <option value="">Todos</option>
         <option value="1">Inscrito</option>
-        <option value="2">Matriculado</option>
         <option value="3">Observado</option>
                             </select>
                         </div>
@@ -184,579 +186,6 @@ require_once '../templates/sidebar.php';
                     </span>
                 </div>
 </div>
-<style>
-        /* Reset y estilos base */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-            min-height: 100vh;
-            color: #1f2937;
-        }
-        
-        .dashboard-container {
-            display: flex;
-            min-height: 100vh;
-        }
-        
-        .main-content {
-            flex: 1;
-            padding: 24px;
-            background: #f8fafc;
-            overflow-x: hidden;
-        }
-        
-        .content-wrapper {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        
-        /* Header Styles - Moderno y elegante AZUL */
-        .page-header {
-            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-            color: white;
-            padding: 32px;
-            border-radius: 16px;
-            margin-bottom: 32px;
-            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2);
-        }
-        
-        .page-title {
-            font-size: 2.25rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-            letter-spacing: -0.025em;
-        }
-        
-        .page-subtitle {
-            opacity: 0.95;
-            font-size: 1.125rem;
-            font-weight: 400;
-        }
-        
-        /* Filtros modernos */
-        .filters-section {
-            background: white;
-            padding: 24px;
-            border-radius: 12px;
-            margin-bottom: 24px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            border: 1px solid #e5e7eb;
-        }
-        
-        .filters-section .form-label {
-            font-weight: 600;
-            color: #374151;
-            margin-bottom: 8px;
-            font-size: 0.875rem;
-        }
-        
-        .filters-section .form-select,
-        .filters-section .form-control {
-            border: 2px solid #e5e7eb;
-            border-radius: 8px;
-            padding: 10px 12px;
-            font-size: 0.875rem;
-            transition: all 0.2s ease;
-        }
-        
-        .filters-section .form-select:focus,
-        .filters-section .form-control:focus {
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-            outline: none;
-        }
-        
-        /* Estadísticas modernas */
-
-        
-        /* Totals Section */
-        .totals-section {
-            background: white;
-            padding: 16px 24px;
-            border-radius: 12px;
-            margin-bottom: 24px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            border: 1px solid #e5e7eb;
-        }
-        
-        /* Modal de pantalla completa SOLO para Ver Ficha de Inscripción */
-        #viewPostulanteModal.modal.fade .modal-dialog.modal-fullscreen {
-            transform: scale(0.95);
-            transition: transform 0.3s ease-out;
-            margin: 0 !important;
-            max-width: none !important;
-            width: 100vw !important;
-            height: 100vh !important;
-        }
-        
-        #viewPostulanteModal.modal.show .modal-dialog.modal-fullscreen {
-            transform: scale(1);
-        }
-        
-        #viewPostulanteModal .modal-backdrop.show {
-            opacity: 0.8;
-        }
-        
-        #viewPostulanteModal .modal-content {
-            border: none !important;
-            box-shadow: none !important;
-            margin: 0 auto !important;
-            position: fixed !important;
-            top: 50% !important;
-            left: 50% !important;
-            transform: translate(-50%, -50%) !important;
-            width: 100vw !important;
-            height: 100vh !important;
-        }
-        
-        #viewPostulanteModal .modal-header {
-            border-bottom: none !important;
-            height: 60px !important;
-            min-height: 60px !important;
-            padding: 12px 20px !important;
-        }
-        
-        #viewPostulanteModal .modal-body {
-            border: none !important;
-            height: calc(100vh - 60px) !important;
-            padding: 0 !important;
-            overflow: hidden !important;
-        }
-        
-        #viewPostulanteModal .modal-footer {
-            border-top: none !important;
-        }
-        
-        /* Animaciones del modal de pantalla completa SOLO para Ver Ficha */
-        @keyframes modalFullscreenSlideIn {
-            from {
-                opacity: 0;
-                transform: scale(0.95);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-        
-        #viewPostulanteModal.modal.show .modal-content {
-            animation: modalFullscreenSlideIn 0.3s ease-out;
-        }
-        
-        /* Asegurar que el modal esté por encima de todo SOLO para Ver Ficha */
-        #viewPostulanteModal.modal-fullscreen {
-            z-index: 9999 !important;
-        }
-        
-        #viewPostulanteModal.modal-fullscreen .modal-content {
-            z-index: 10000 !important;
-        }
-        
-        .totals-badges {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        
-        .totals-badges .badge {
-            font-size: 0.875rem;
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        
-        /* Botones modernos */
-        .btn {
-            border-radius: 8px;
-            font-weight: 600;
-            padding: 10px 16px;
-            transition: all 0.2s ease;
-            border: 2px solid transparent;
-        }
-        
-        .btn-primary {
-            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-            border-color: #3b82f6;
-        }
-        
-        .btn-primary:hover {
-            background: linear-gradient(135deg, #1d4ed8, #1e40af);
-            border-color: #1d4ed8;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-        }
-        
-        .btn-outline-secondary {
-            border-color: #6b7280;
-            color: #6b7280;
-        }
-        
-        .btn-outline-secondary:hover {
-            background: #6b7280;
-            border-color: #6b7280;
-            color: white;
-        }
-        
-        /* Tabla moderna con color azul */
-.table-container {
-  border-radius: 18px;
-  overflow: hidden;
-            box-shadow: 0 4px 24px 0 rgba(59, 130, 246, 0.07);
-            border: 1.5px solid #dbeafe;
-  background: #fff;
-}
-        
-.table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  background: #fff;
-  font-size: 1.01rem;
-}
-        
-.table thead th {
-            background: #eff6ff !important;
-            color: #3b82f6;
-  font-weight: 700;
-  font-size: 1.05rem;
-  white-space: nowrap;
-            border-bottom: 2.5px solid #dbeafe;
-  border-top: none;
-            border-right: 1.5px solid #dbeafe;
-  border-left: none;
-  text-align: left;
-  position: relative;
-  z-index: 2;
-}
-        
-.table thead th:last-child {
-  border-right: none;
-}
-        
-.table tbody td {
-  border-bottom: 1.5px solid #e5e7eb;
-            border-right: 1.5px solid #f8fafc;
-  background: #fff;
-  vertical-align: middle;
-  padding: 10px 12px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-        
-.table tbody tr:last-child td {
-  border-bottom: none;
-}
-        
-.table th.sticky-col,
-.table td.sticky-col {
-  position: sticky;
-  left: 0;
-            background: #eff6ff !important;
-  z-index: 10;
-  min-width: 110px;
-  max-width: 110px;
-  width: 110px;
-  box-shadow: 2px 0 8px -2px rgba(0,0,0,0.06);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-            border-right: 2px solid #dbeafe;
-}
-        
-.table th.sticky-col-2,
-.table td.sticky-col-2 {
-  position: sticky;
-  left: 110px;
-            background: #eff6ff !important;
-  z-index: 10;
-  min-width: 240px;
-  max-width: 240px;
-  width: 240px;
-  box-shadow: 2px 0 8px -2px rgba(0,0,0,0.06);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-            border-right: 2px solid #dbeafe;
-}
-        
-.table thead th.sticky-col,
-.table thead th.sticky-col-2 {
-  z-index: 20;
-}
-        
-.table thead th {
-  top: 0;
-  position: sticky;
-}
-        
-.table tbody tr:hover td {
-            background: #f0f9ff;
-  transition: background 0.2s;
-}
-        
-.table tbody tr {
-  transition: background 0.2s;
-}
-        
-.table td, .table th {
-  padding: 10px 12px;
-}
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .main-content {
-                padding: 16px;
-            }
-            
-            .page-title {
-                font-size: 1.75rem;
-            }
-            
-            .d-flex.justify-content-between {
-                flex-direction: column;
-                gap: 1rem;
-            }
-            
-            .d-flex.gap-2 {
-                justify-content: center;
-                width: 100%;
-            }
-            
-            .btn-text {
-                display: none !important;
-            }
-            
-            .btn {
-                min-width: 44px;
-                height: 44px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-            
-            .totals-badges {
-                justify-content: center;
-            }
-            
-            /* Corregir columnas fijas en móvil */
-            .table th.sticky-col,
-            .table td.sticky-col {
-                position: relative !important;
-                left: auto !important;
-                min-width: auto !important;
-                max-width: none !important;
-                width: auto !important;
-                box-shadow: none !important;
-                border-right: 1px solid #e5e7eb !important;
-  background: #fff !important;
-            }
-            
-            .table th.sticky-col-2,
-            .table td.sticky-col-2 {
-                position: relative !important;
-                left: auto !important;
-                min-width: auto !important;
-                max-width: none !important;
-                width: auto !important;
-                box-shadow: none !important;
-                border-right: 1px solid #e5e7eb !important;
-                background: #fff !important;
-            }
-            
-            .table-container {
-                overflow-x: auto;
-            }
-            
-            .table {
-                min-width: 600px;
-            }
-        }
-        
-        @media (max-width: 576px) {
-            .page-header {
-                padding: 16px;
-                margin-bottom: 20px;
-            }
-            
-            .page-title {
-                font-size: 1.5rem;
-            }
-            
-            .stats-grid {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-            
-            .filters-section {
-                padding: 16px;
-            }
-            
-            .filters-section .row > div {
-                margin-bottom: 1rem;
-            }
-            
-            /* Modal de columnas en móvil */
-            .modal-dialog {
-                margin: 1rem;
-                max-width: calc(100% - 2rem);
-            }
-            
-            .columns-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .modal-footer .d-flex {
-                flex-direction: column;
-                gap: 1rem;
-            }
-            
-            .modal-footer .btn-group {
-                width: 100%;
-            }
-            
-            .modal-footer .btn {
-                flex: 1;
-            }
-        }
-        
-        /* Estilos específicos para el modal de columnas */
-        .columns-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 16px;
-        }
-        
-        .column-checkbox-item {
-            background: white;
-            border: 2px solid #e5e7eb;
-            border-radius: 12px;
-            padding: 20px;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .column-checkbox-item:hover {
-            border-color: #3b82f6;
-            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
-            transform: translateY(-2px);
-        }
-        
-        .column-checkbox-item.always-visible {
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-            border-color: #3b82f6;
-        }
-        
-        .column-checkbox-item.always-visible::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #3b82f6, #1d4ed8);
-        }
-        
-        .column-checkbox-item .form-check {
-            margin: 0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        
-        .column-checkbox-item .form-check-input {
-            width: 20px;
-            height: 20px;
-            border: 2px solid #d1d5db;
-            border-radius: 6px;
-            margin-right: 0;
-            margin-left: 0;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        
-        .column-checkbox-item .form-check-input:checked {
-            background-color: #3b82f6;
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-        }
-        
-        .column-checkbox-item .form-check-input:disabled {
-            background-color: #f3f4f6;
-            border-color: #d1d5db;
-            opacity: 0.6;
-        }
-        
-        .column-checkbox-item .form-check-label {
-            font-weight: 500;
-            color: #374151;
-            font-size: 0.95rem;
-            cursor: pointer;
-            flex: 1;
-            margin-left: 12px;
-        }
-        
-        .column-checkbox-item .badge {
-            font-size: 0.7rem;
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-weight: 500;
-        }
-        
-        .column-checkbox-item .badge.bg-secondary {
-            background: linear-gradient(135deg, #6b7280, #4b5563) !important;
-        }
-        
-        .column-checkbox-item .badge.bg-success {
-            background: linear-gradient(135deg, #10b981, #059669) !important;
-        }
-        
-        /* Animaciones del modal */
-        .modal.fade .modal-dialog {
-            transform: scale(0.8);
-            transition: transform 0.3s ease-out;
-        }
-        
-        .modal.show .modal-dialog {
-            transform: scale(1);
-        }
-        
-        /* Modal sin backdrop oscuro */
-        .modal-backdrop {
-            display: none !important;
-        }
-        
-        /* Asegurar que el modal no bloquee la interacción */
-        .modal {
-            background: transparent !important;
-        }
-        
-        .modal.show {
-            background: transparent !important;
-        }
-        
-        /* Mejorar la visibilidad del modal sin backdrop */
-        .modal-content {
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            border: none;
-            border-radius: 18px;
-        }
-</style>
             <div class="table-container">
                 <div id="alertContainer" style="display: none;" class="alert alert-warning">¡Alerta!</div>
                 <div id="loadingSpinner" style="display: none;">Cargando...</div>
@@ -779,10 +208,6 @@ require_once '../templates/sidebar.php';
     </div>
     <!-- MODALES COMPLETOS -->
     <!-- (Aquí van todos los modales originales: visualización, edición, cambio de estado, cropper, documentos, columnas, etc.) -->
-    <!-- ESTILOS EMBEBIDOS -->
-    <style>
-    /* ... (todos los estilos embebidos originales para los modales, tablas, etc.) ... */
-    </style>
     <!-- BLOQUES DE DATOS EMBEBIDOS -->
     <script id="ubigeosData" type="application/json"><?= json_encode($data['ubigeos'], JSON_UNESCAPED_UNICODE) ?></script>
     <script>
@@ -798,11 +223,14 @@ require_once '../templates/sidebar.php';
 <!-- Modal Configuración de Columnas - Diseño Moderno -->
 <div class="modal fade" id="modalConfigColumnas" tabindex="-1" aria-labelledby="modalConfigColumnasLabel" aria-hidden="true" data-bs-backdrop="false" data-bs-keyboard="true">
     <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
-        <div class="modal-content" style="max-height: 90vh;">
-            <div class="modal-header" style="background: linear-gradient(90deg, #3b82f6 60%, #1d4ed8 100%); border-radius: 18px 18px 0 0;">
-                <h5 class="modal-title" style="color: #fff; font-weight: 700;">
-                    <i class="fas fa-columns"></i> Configurar Columnas
-                </h5>
+        <div class="modal-content" style="border:none;border-radius:20px;box-shadow:0 25px 50px rgba(0,0,0,.15);overflow:hidden;">
+            <div class="modal-header modal-info">
+                <div class="d-flex align-items-center">
+                    <div class="me-3" style="width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.2);display:grid;place-items:center;backdrop-filter:blur(10px);">
+                        <i class="fas fa-columns fa-lg" style="color:#fff;"></i>
+                    </div>
+                    <h5 class="modal-title" style="color:#fff;font-weight:700;">Configurar Columnas</h5>
+                </div>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
             <div class="modal-body" style="max-height: 70vh; overflow-y: auto; padding-right: 8px;">
@@ -1000,18 +428,14 @@ require_once '../templates/sidebar.php';
 <!-- MODAL VER DOCUMENTOS - COMPLETAMENTE REDISEÑADO -->
 <div class="modal fade" id="documentsModal" tabindex="-1" aria-labelledby="documentsModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content documents-modal-content" style="border-radius: 18px; box-shadow: 0 8px 32px rgba(34,197,94,0.10); border: 1.5px solid #bbf7d0; background: #fff; max-width: 600px; margin: auto;">
-      <!-- Cabecera -->
-      <div class="documents-modal-header" style="display: flex; align-items: center; gap: 16px; padding: 24px 32px 12px 32px; border-bottom: 1.5px solid #e5e7eb; background: #f8fafc; border-radius: 18px 18px 0 0;">
-        <div style="background: #22c55e; border-radius: 12px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;">
-          <i class="fas fa-folder-open" style="color: #fff; font-size: 2rem;"></i>
-              </div>
-        <div style="flex:1;">
-          <h2 id="documentsModalLabel" style="margin: 0; font-size: 1.18rem; font-weight: 800; color: #16a34a; letter-spacing: 0.5px;">Documentos del Postulante</h2>
-          <div id="documentsModalSub" style="color: #64748b; font-size: 1.01rem; font-weight: 500; margin-top: 2px;"></div>
-              </div>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar" style="font-size: 1.7rem; background: none; border: none; color: #888; margin-left: auto;"></button>
-              </div>
+    <div class="modal-content" style="border-radius: 18px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,.1);">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          <i class="fa-solid fa-folder-open me-2"></i>
+          Documentos del Postulante
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
       <!-- Lista de documentos -->
       <div class="documents-list-container" style="padding: 24px 32px 0 32px; max-height: 60vh; overflow-y: auto;">
         <div id="documentsContent">
@@ -1032,217 +456,6 @@ require_once '../templates/sidebar.php';
     </div>
   </div>
 </div>
-
-<style>
-.documents-modal-content {
-  max-width: 600px;
-  margin: auto;
-}
-.documents-modal-header {
-  border-radius: 18px 18px 0 0;
-  border-bottom: 1.5px solid #e5e7eb;
-  background: #f8fafc;
-}
-.documents-list-container {
-  max-height: 60vh;
-  overflow-y: auto;
-  padding-bottom: 8px;
-}
-.document-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 18px;
-  background: #f8fafc;
-  border: 1.5px solid #e5e7eb;
-  border-radius: 14px;
-  margin-bottom: 18px;
-  padding: 18px 20px;
-  box-shadow: 0 2px 8px rgba(34,197,94,0.04);
-  transition: box-shadow 0.2s, border-color 0.2s;
-}
-.document-card:hover {
-  border-color: #22c55e;
-  box-shadow: 0 4px 16px rgba(34,197,94,0.10);
-}
-.document-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #f0fdf4, #dcfce7);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2rem;
-  color: #22c55e;
-  flex-shrink: 0;
-}
-.document-info {
-  flex: 1;
-  min-width: 0;
-}
-.document-title {
-  font-weight: 700;
-  color: #1e293b;
-  font-size: 1.08rem;
-  margin-bottom: 2px;
-  word-break: break-word;
-}
-.document-date {
-  font-size: 0.92rem;
-  color: #94a3b8;
-  margin-bottom: 4px;
-}
-.document-actions {
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
-  align-items: center;
-  margin-left: 12px;
-}
-.badge-estado-doc {
-  padding: 6px 14px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  border-radius: 20px;
-  margin-bottom: 6px;
-  display: inline-block;
-}
-.badge-aprobado {
-  background: #22c55e;
-  color: #fff;
-}
-.badge-observado {
-  background: #f59e0b;
-  color: #fff;
-}
-.badge-pendiente {
-  background: #6b7280;
-  color: #fff;
-}
-.btn-doc-action {
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 0.97rem;
-  padding: 7px 16px;
-  border: none;
-  transition: background 0.2s, color 0.2s;
-  background: #e0f2fe;
-  color: #2563eb;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.btn-doc-action:hover {
-  background: #2563eb;
-  color: #fff;
-}
-
-/* Estilos para botones con lápiz */
-.btn-lapiz {
-  transition: all 0.3s ease;
-  border-color: #d1d5db;
-  color: #6b7280;
-}
-
-.btn-lapiz:hover {
-  background-color: #f3f4f6;
-  border-color: #9ca3af;
-  color: #374151;
-}
-
-.btn-lapiz.active {
-  background-color: #22c55e;
-  border-color: #22c55e;
-  color: #fff;
-}
-
-.btn-lapiz.active:hover {
-  background-color: #16a34a;
-  border-color: #16a34a;
-}
-
-/* Estilos para campos editables */
-.form-control.editable,
-.form-select.editable {
-  border-color: #22c55e;
-  box-shadow: 0 0 0 0.2rem rgba(34, 197, 94, 0.25);
-}
-
-/* Scroll personalizado para el modal */
-.modal-body::-webkit-scrollbar {
-  width: 8px;
-}
-
-.modal-body::-webkit-scrollbar-track {
-  background: #f1f5f9;
-  border-radius: 4px;
-}
-
-.modal-body::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
-}
-
-.modal-body::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
-
-/* Estilos específicos para el modal de edición */
-#updatePostulanteModal .modal-dialog {
-  max-width: 95vw !important;
-  margin: 1.75rem auto !important;
-  left: 0 !important;
-  right: 0 !important;
-  transform: none !important;
-}
-
-#updatePostulanteModal .modal-content {
-  width: 100% !important;
-  max-width: 1200px !important;
-  margin: 0 auto !important;
-}
-
-/* Responsive para el modal de edición */
-@media (max-width: 1200px) {
-  #updatePostulanteModal .modal-dialog {
-    max-width: 98vw !important;
-    margin: 1rem auto !important;
-  }
-}
-
-@media (max-width: 768px) {
-  #updatePostulanteModal .modal-dialog {
-    max-width: 100vw !important;
-    margin: 0.5rem auto !important;
-  }
-  
-  #updatePostulanteModal .modal-body {
-    padding: 20px !important;
-  }
-}
-
-@media (max-width: 600px) {
-  .documents-modal-content {
-    max-width: 98vw;
-    padding: 0;
-  }
-  .documents-list-container {
-    padding: 12px 6px 0 6px;
-  }
-  .document-card {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 14px 10px;
-    gap: 10px;
-  }
-  .document-actions {
-    margin-left: 0;
-    margin-top: 8px;
-    flex-direction: row;
-    justify-content: flex-start;
-  }
-}
-</style>
 
 <script>
 // Lógica para desbloquear campos clave con el lápiz
@@ -1268,14 +481,14 @@ require_once '../templates/sidebar.php';
 <!-- MODAL CAMBIAR ESTADO -->
 <div class="modal fade" id="changeStatusModal" tabindex="-1" aria-labelledby="changeStatusModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-    <div class="modal-content" style="border-radius: 18px; max-height: 85vh;">
-      <form id="changeStatusForm" autocomplete="off">
-        <div class="modal-header" style="background: linear-gradient(90deg, #22c55e 60%, #16a34a 100%); border-radius: 18px 18px 0 0;">
-          <h5 class="modal-title" id="changeStatusModalLabel" style="color: #fff; font-weight: 700;">
-            <i class="fas fa-exchange-alt"></i> Cambiar Estado del Postulante
-          </h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-        </div>
+    <div class="modal-content" style="border-radius: 18px; overflow: hidden;">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          <i class="fa-solid fa-exchange-alt me-2"></i>
+          Cambiar Estado del Postulante
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
         <div class="modal-body" style="padding: 28px;">
           <!-- Información del estado actual y documentos -->
           <div id="estadoActualInfo" class="mb-3" style="display: none;">
@@ -1341,22 +554,13 @@ require_once '../templates/sidebar.php';
 <!-- MODAL VER POSTULANTE - PANTALLA COMPLETA -->
 <div class="modal fade" id="viewPostulanteModal" tabindex="-1" aria-labelledby="viewPostulanteModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-fullscreen">
-    <div class="modal-content" style="border: none; border-radius: 0; height: 100vh; width: 100vw; overflow: hidden; margin: 0 auto; top: 50%; left: 50%; transform: translate(-50%, -50%); position: fixed;">
-      <div class="modal-header" style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); border: none; padding: 12px 20px; position: relative; height: 60px; min-height: 60px;">
-        <div class="d-flex align-items-center">
-          <div class="modal-icon-wrapper me-3" style="width: 36px; height: 36px; background: rgba(255, 255, 255, 0.2); border-radius: 6px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px);">
-            <i class="fas fa-eye" style="font-size: 1rem; color: #fff;"></i>
-          </div>
-          <div>
-            <h5 class="modal-title" id="viewPostulanteModalLabel" style="color: #fff; font-weight: 700; font-size: 1.1rem; margin: 0; letter-spacing: -0.025em;">
-              Ver Ficha de Inscripción
-            </h5>
-            <p class="text-white-50 mb-0" style="font-size: 0.8rem; opacity: 0.9;">
-              Visualiza el documento de inscripción del postulante
-            </p>
-          </div>
-        </div>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar" style="opacity: 0.8; transition: opacity 0.2s; font-size: 0.9rem;"></button>
+    <div class="modal-content" style="border-radius:18px;overflow:hidden;">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          <i class="fa-solid fa-id-card me-2"></i>
+          Ver Ficha de Inscripción
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
       </div>
       <div class="modal-body" style="padding: 0; height: calc(100vh - 60px); overflow: hidden; background: #f8fafc;">
         <div class="pdf-container" style="position: relative; width: 100%; height: 100%;">
@@ -1380,13 +584,15 @@ require_once '../templates/sidebar.php';
 <div class="modal fade" id="updatePostulanteModal" tabindex="-1" aria-labelledby="updatePostulanteModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-xl modal-dialog-centered" style="max-width: 95vw; margin: 1.75rem auto;">
     <div class="modal-content" style="border-radius: 18px; max-height: 90vh; width: 100%;">
-      <form id="updatePostulanteForm" autocomplete="off">
-        <div class="modal-header" style="background: linear-gradient(90deg, #2563eb 60%, #1d4ed8 100%); border-radius: 18px 18px 0 0;">
-          <h5 class="modal-title" id="updatePostulanteModalLabel" style="color: #fff; font-weight: 700;">
-            <i class="fas fa-edit"></i> Editar Postulante
+      <div class="modal-content" style="border-radius: 18px; overflow: hidden;">
+        <div class="modal-header modal-info">
+          <h5 class="modal-title">
+            <i class="fa-solid fa-user-edit me-2"></i>
+            Editar Postulante
           </h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
+        <form id="updatePostulanteForm" autocomplete="off">
         <div class="modal-body" style="padding: 28px; max-height: 70vh; overflow-y: auto;">
           <!-- Información Personal -->
           <div class="row mb-4">
@@ -1413,7 +619,7 @@ require_once '../templates/sidebar.php';
             </div>
             <div class="col-md-6 mb-3">
               <label for="edit_fecha_nacimiento" class="form-label">Fecha de Nacimiento <span class="text-danger">*</span></label>
-              <input type="date" class="form-control" id="edit_fecha_nacimiento" name="fecha_nacimiento" required>
+              <input type="date" class="form-control" id="edit_fecha_nacimiento" name="fecha_nacimiento" required max="<?php echo date('Y-m-d'); ?>" min="<?php echo date('Y-m-d', strtotime('-80 years')); ?>">
             </div>
             <div class="col-md-6 mb-3">
               <label for="edit_genero_id" class="form-label">Género <span class="text-danger">*</span></label>

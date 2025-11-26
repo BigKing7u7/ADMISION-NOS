@@ -139,7 +139,7 @@ require_once '../templates/sidebar.php';
 <div class="modal fade" id="estadoModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <div class="modal-header bg-primary text-white">
+            <div class="modal-header modal-info">
                 <h5 class="modal-title">
                     <i class="fas fa-tags"></i>
                     <span id="modalTitle">Nuevo Estado</span>
@@ -200,7 +200,7 @@ require_once '../templates/sidebar.php';
 <div class="modal fade" id="confirmModal" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
-            <div class="modal-header bg-danger text-white">
+            <div class="modal-header modal-danger">
                 <h5 class="modal-title">
                     <i class="fas fa-exclamation-triangle"></i>
                     Confirmar Eliminación
@@ -217,53 +217,6 @@ require_once '../templates/sidebar.php';
         </div>
     </div>
 </div>
-
-<style>
-.page-header {
-    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
-}
-
-.btn-primary {
-    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
-}
-
-.modal-header {
-    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
-}
-
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-bottom: 32px;
-}
-
-.stats-card {
-    background: white;
-    padding: 24px;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    border: 1px solid #e5e7eb;
-}
-
-.stats-number {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #1f2937;
-}
-
-.stats-label {
-    font-size: 0.875rem;
-    color: #6b7280;
-}
-
-@media (max-width: 768px) {
-    .stats-grid {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
-
 <script>
 let estadoAEliminar = null;
 
@@ -347,7 +300,7 @@ document.getElementById('estadoForm').addEventListener('submit', function(e) {
 
 $(document).ready(function() {
     $('#estadosTable').DataTable({
-        language: {url: '//cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'},
+        language: {url: 'https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'},
         responsive: true,
         order: [[0, 'asc']]
     });

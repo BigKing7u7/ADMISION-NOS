@@ -1,7 +1,37 @@
 <?php
 // config_optimizada.php – Configuración optimizada para la nueva base de datos
-// Versión: 2.0 Optimizada
+// Versión: 2.1 Optimizada + Seguridad
 // Fecha: 2025-01-27
+
+// =====================================================
+// CARGA DE VARIABLES DE ENTORNO (.env)
+// =====================================================
+
+// Función simple para cargar archivo .env
+function loadEnv($path) {
+    if (!file_exists($path)) {
+        die("ERROR: Archivo .env no encontrado en: $path<br>Por favor copia .env.example como .env y configúralo.");
+    }
+    
+    $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    foreach ($lines as $line) {
+        // Ignorar comentarios y líneas vacías
+        if (strpos(trim($line), '#') === 0 || empty(trim($line))) {
+            continue;
+        }
+        
+        // Parsear la línea KEY=VALUE
+        list($key, $value) = explode('=', $line, 2);
+        $key = trim($key);
+        $value = trim($value);
+        
+        // Guardar SOLO en $_ENV (NO definir constantes aquí)
+        $_ENV[$key] = $value;
+    }
+}
+
+// Cargar variables de entorno
+loadEnv(__DIR__ . '/.env');
 
 // Base URL de la app (ajústalo si cambias la carpeta "PPP")
 if (!defined('BASE_URL')) {
@@ -9,15 +39,15 @@ if (!defined('BASE_URL')) {
 }
 
 // =====================================================
-// CONFIGURACIÓN DE BASE DE DATOS OPTIMIZADA
+// CONFIGURACIÓN DE BASE DE DATOS (desde .env)
 // =====================================================
 
-// Base de datos optimizada
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'admisionnos'); // Nueva base de datos optimizada
-define('DB_USER', 'root');
-define('DB_PASS', ''); // Si tienes una contraseña, reemplázala aquí
-define('DB_CHARSET', 'utf8mb4');
+// Base de datos desde variables de entorno
+if (!defined('DB_HOST')) define('DB_HOST', $_ENV['DB_HOST'] ?? 'localhost');
+if (!defined('DB_NAME')) define('DB_NAME', $_ENV['DB_NAME'] ?? 'admisionnos');
+if (!defined('DB_USER')) define('DB_USER', $_ENV['DB_USER'] ?? 'root');
+if (!defined('DB_PASS')) define('DB_PASS', $_ENV['DB_PASS'] ?? '');
+if (!defined('DB_CHARSET')) define('DB_CHARSET', 'utf8mb4');
 
 // Configuración de conexión PDO optimizada
 define('DB_OPTIONS', [
@@ -72,21 +102,50 @@ define('LOG_RETENTION_DAYS', 90); // Retener logs por 90 días
 // CONFIGURACIÓN DE SEGURIDAD
 // =====================================================
 
-// Configuración de sesiones
-define('SESSION_TIMEOUT', 3600); // 1 hora en segundos
-define('MAX_LOGIN_ATTEMPTS', 5);
-define('LOCKOUT_DURATION', 900); // 15 minutos en segundos
+// Configuración de sesiones (desde .env con fallback)
+define('SESSION_TIMEOUT', $_ENV['SESSION_TIMEOUT'] ?? 3600); // 1 hora en segundos
+define('MAX_LOGIN_ATTEMPTS', $_ENV['MAX_LOGIN_ATTEMPTS'] ?? 5);
+define('LOCKOUT_DURATION', $_ENV['LOCKOUT_DURATION'] ?? 900); // 15 minutos en segundos
 
 // Configuración de contraseñas
 define('PASSWORD_MIN_LENGTH', 8);
 define('PASSWORD_REQUIRE_SPECIAL', true);
 
 // =====================================================
+// HEADERS DE SEGURIDAD HTTP
+// =====================================================
+
+// Configurar headers de seguridad (protección contra ataques)
+if (!headers_sent()) {
+    // Prevenir clickjacking
+    header("X-Frame-Options: DENY");
+    
+    // Prevenir MIME type sniffing
+    header("X-Content-Type-Options: nosniff");
+    
+    // Activar protección XSS del navegador
+    header("X-XSS-Protection: 1; mode=block");
+    
+    // Control de referrer
+    header("Referrer-Policy: strict-origin-when-cross-origin");
+    
+    // Content Security Policy (CSP) - ACTUALIZADO para permitir CDNs del proyecto
+    header("Content-Security-Policy: " .
+        "default-src 'self'; " .
+        "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://code.jquery.com https://cdn.datatables.net https://cdnjs.cloudflare.com https://fonts.googleapis.com; " .
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdn.datatables.net https://cdnjs.cloudflare.com; " .
+        "font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; " .
+        "img-src 'self' data: https:; " .
+        "connect-src 'self' https://cdn.jsdelivr.net https://code.jquery.com https://cdn.datatables.net https://cdnjs.cloudflare.com;"
+    );
+}
+
+// =====================================================
 // CONFIGURACIÓN DE API EXTERNA
 // =====================================================
 
-// Token externo (API DNI)
-define('API_TOKEN_DNI', 'caff2796d3d73145cca19c805f60067a24d9dc8d4390bc2d2688b4d7bf213c18');
+// Token externo (API DNI) - Desde .env
+define('API_TOKEN_DNI', $_ENV['API_TOKEN_DNI'] ?? '');
 
 // Configuración de API
 define('API_TIMEOUT', 30); // 30 segundos
@@ -172,6 +231,19 @@ foreach ($directories as $dir) {
 
 // Configurar zona horaria
 date_default_timezone_set('America/Lima');
+
+// =====================================================
+// SISTEMA DE LOGGING DE ACCIONES CRÍTICAS
+// =====================================================
+
+// Incluir sistema de logging para auditoría y trazabilidad
+require_once __DIR__ . '/includes/logger.php';
+
+// Incluir helper para auditoría automática vía triggers
+require_once __DIR__ . '/includes/audit_helper.php';
+
+// Incluir helper para protección CSRF
+require_once __DIR__ . '/includes/csrf_helper.php';
 
 // =====================================================
 // CONSTANTES DE ESTADOS Y VALORES
