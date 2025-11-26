@@ -1,0 +1,145 @@
+/* ========= Matriculados UI (sólo estilos, no rompe tu JS) ========= */
+:root{
+    --brand:#10b981;            /* verde principal */
+    --brand-2:#059669;          /* verde oscuro */
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --card:#ffffff;
+    --card-border:#e5e7eb;
+    --bg:#f8fafc;
+    --table-head:#f8fafc;
+    --shadow-md:0 10px 25px rgba(16,185,129,.15);
+  }
+  
+  body{background:var(--bg); color:var(--ink);}
+  
+  /* ====== HERO / CABECERA ====== */
+  .page-hero{
+    background:linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+    color:#fff;
+    padding:28px;
+    border-radius:16px;
+    margin-bottom:24px;
+    box-shadow:var(--shadow-md);
+  }
+  .page-hero .title{
+    font-size:2rem; font-weight:800; letter-spacing:-.02em; margin:0 0 6px 0;
+    display:flex; align-items:center; gap:.6rem;
+  }
+  .page-hero .subtitle{opacity:.92; margin:0; font-size:1rem;}
+  .page-hero .actions{display:flex; gap:.5rem; align-items:center;}
+  
+  /* ====== TARJETAS DE ESTADÍSTICAS ====== */
+  .stats-grid{
+    display:grid; gap:16px; grid-template-columns:repeat(4,1fr);
+    margin-bottom:24px;
+  }
+  .stats-card{
+    background:var(--card); border:1px solid var(--card-border);
+    border-radius:12px; padding:18px; position:relative; overflow:hidden;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .stats-card::before{
+    content:""; position:absolute; inset:0 0 auto 0; height:4px;
+    background:linear-gradient(90deg, var(--brand), var(--brand-2));
+  }
+  .stats-card:hover{ transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,.06);}
+  .stats-number{font-size:1.75rem; font-weight:800; color:var(--ink); margin:.2rem 0 .25rem;}
+  .stats-label{font-size:.85rem; color:var(--muted);}
+  
+  /* ====== BLOQUES / CARDS ====== */
+  .block{
+    background:var(--card); border:1px solid var(--card-border);
+    border-radius:12px; overflow:hidden; margin-bottom:24px;
+  }
+  .block-head{
+    padding:16px 20px; background:linear-gradient(135deg,#f8fafc 0%,#f1f5f9 100%);
+    border-bottom:1px solid var(--card-border); display:flex; gap:12px; align-items:center; justify-content:space-between;
+  }
+  .block-title{display:flex; align-items:center; gap:.6rem; font-weight:700; color:var(--ink); margin:0;}
+  .block-body{padding:18px;}
+  
+  /* ====== FILTROS ====== */
+  .filters-section{ background:var(--card); border:1px solid var(--card-border); border-radius:12px; padding:18px; margin-bottom:18px; }
+  .filters-section .form-label{ font-weight:700; color:#374151; font-size:.875rem; margin-bottom:6px;}
+  .filters-section .form-control, .filters-section .form-select{
+    border:2px solid var(--card-border); border-radius:10px; padding:10px 12px; font-size:.9rem;
+  }
+  .filters-section .form-control:focus, .filters-section .form-select:focus{
+    border-color:var(--brand); box-shadow:0 0 0 3px rgba(16,185,129,.12);
+  }
+  
+  /* ====== TABLAS ====== */
+  .table-wrap{
+    border:1px solid var(--card-border); border-radius:12px; overflow:hidden; background:#fff;
+  }
+  .table-responsive{
+    max-height:60vh; overflow:auto; /* permite sticky thead */
+  }
+  .table thead th{
+    position:sticky; top:0; z-index:2; background:var(--table-head);
+    font-weight:700; color:#374151; font-size:.9rem; border-bottom:2px solid var(--card-border);
+  }
+  .table td, .table th{ vertical-align:middle; }
+  .table tbody tr:hover{ background:#f9fafb; }
+  
+  .table thead th:first-child,
+  .table tbody td:first-child{
+    position:sticky; left:0; z-index:3; background:#fff;
+  }
+  .table thead th:first-child{ background:var(--table-head); z-index:4; }
+  
+  /* densidad compacta en móvil */
+  @media (max-width: 576px){
+    .table td, .table th{ padding:.55rem .5rem; font-size:.9rem; }
+    .table .btn-group>.btn, .table .btn{ padding:.35rem .5rem; }
+  }
+  
+  /* ====== BADGES / STATUS ====== */
+  .badge{border-radius:20px; font-weight:700; text-transform:uppercase; letter-spacing:.02em; font-size:.72rem; padding:.4rem .55rem;}
+  .badge-primary{ background:linear-gradient(135deg,#3b82f6,#2563eb); }
+  .badge-success{ background:linear-gradient(135deg,#10b981,#059669); }
+  .badge-warning{ background:linear-gradient(135deg,#f59e0b,#d97706); }
+  .badge-info{ background:linear-gradient(135deg,#06b6d4,#0891b2); }
+  .badge-purple{ background:linear-gradient(135deg,#8b5cf6,#7c3aed); }
+  
+  /* status chips que ya usa tu JS (estado_clase) */
+  .status{ padding:.35rem .65rem; border-radius:999px; font-size:.72rem; font-weight:800; color:#fff; }
+  .status.matriculado{ background:linear-gradient(135deg,#10b981,#059669); }
+  .status.observado{ background:linear-gradient(135deg,#f59e0b,#d97706); }
+  .status.matriculado-observado{ background:linear-gradient(135deg,#f59e0b,#d97706); box-shadow:0 2px 4px rgba(245,158,11,.2); }
+  .status.inscrito{ background:linear-gradient(135deg,#3b82f6,#2563eb); }
+  
+  /* ====== BOTONES ====== */
+  .btn-gradient{
+    background:linear-gradient(135deg, var(--brand), var(--brand-2));
+    color:#fff; border:none; font-weight:600;
+  }
+  .btn-gradient:hover{ filter:brightness(.95); }
+  .btn-outline-brand{ border:2px solid var(--brand); color:var(--brand); background:transparent; }
+  .btn-outline-brand:hover{ background:var(--brand); color:#fff; }
+  .btn-icon{ width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center; }
+  
+  /* ====== VACANTES: resaltados por estado ====== */
+  tr.table-success td{ background:linear-gradient(135deg,#ecfdf5,#f0fdf4); }
+  tr.table-warning td{ background:linear-gradient(135deg,#fff7ed,#fffbeb); }
+  
+  /* ====== MODAL columnas (compatibilidad con tu JS) ====== */
+  .modal-icon-wrapper{ width:44px;height:44px; display:flex; align-items:center; justify-content:center; border-radius:12px; background:rgba(255,255,255,.2); }
+  .columns-grid{ display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+  .column-checkbox-item{ background:#fff; border:2px solid var(--card-border); border-radius:12px; padding:16px; transition:.2s; }
+  .column-checkbox-item:hover{ border-color:var(--brand); box-shadow:0 8px 20px rgba(16,185,129,.15); transform:translateY(-1px); }
+  .column-checkbox-item.always-visible{ background:linear-gradient(135deg,#f0fdf4 0%, #ecfdf5 100%); border-color:var(--brand); }
+  .column-checkbox-item.always-visible::before{ content:""; display:block; height:3px; margin:-16px -16px 12px; background:linear-gradient(90deg,var(--brand),var(--brand-2)); }
+  
+  /* ====== RESPONSIVE ====== */
+  @media (max-width: 992px){
+    .stats-grid{ grid-template-columns:repeat(2,1fr); }
+  }
+  @media (max-width: 576px){
+    .stats-grid{ grid-template-columns:1fr; }
+    .page-hero{ padding:20px; border-radius:14px; }
+    .page-hero .title{ font-size:1.4rem; }
+    .page-hero .actions{ gap:.35rem; }
+  }
+  
