@@ -2,63 +2,23 @@
 require_once '../config.php';
 require_once '../includes/check_roles.php';
 require_once '../auth/check_session.php';
+require_once '../includes/view_helpers.php';
 
 // Cargar la conexión a la base de datos
 if (!isset($dbh)) {
     require_once '../includes/dbconnection.php';
 }
 
-// Obtener datos del usuario actual
-$rol = $_SESSION['rol'];
-$user_id = $_SESSION['user_id'];
-$username = $_SESSION['username'];
-$nombre_completo = $_SESSION['nombre'] ?? 'Usuario';
+// Obtener datos del usuario usando helper
+$userData = getUserData($dbh);
+extract($userData); // Extrae: $rol, $user_id, $username, $nombre_completo, $iniciales
 
-// Obtener datos adicionales del usuario desde la base de datos
-try {
-    $stmt = $dbh->prepare("SELECT * FROM usuarios WHERE id_usuario = :user_id");
-    $stmt->execute([':user_id' => $user_id]);
-    $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
-    if ($usuario) {
-        $nombre_completo = $usuario['nombre_completo'] ?: $username;
-    }
-} catch (Exception $e) {
-    $nombre_completo = $_SESSION['nombre'] ?? $username;
-}
+// Obtener datos para los selects usando helpers
+$data = [];
+$data['ubigeos'] = getUbigeos($dbh);
+$data['programas'] = getProgramas($dbh);
+$data['modalidades'] = getModalidades($dbh);
 
-// Generar iniciales del usuario para el avatar
-$iniciales = '';
-if ($nombre_completo) {
-    $nombres = explode(' ', $nombre_completo);
-    $iniciales = strtoupper(substr($nombres[0], 0, 1));
-    if (count($nombres) > 1) {
-        $iniciales .= strtoupper(substr($nombres[1], 0, 1));
-    }
-} else {
-    $iniciales = strtoupper(substr($username, 0, 2));
-}
-
-// Obtener datos de ubigeos para los selects del modal de edición
-try {
-    $stmt = $dbh->query("SELECT id AS ubigeo_id, departamento, provincia, distrito FROM ubigeo ORDER BY departamento, provincia, distrito");
-    $data['ubigeos'] = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} catch (Exception $e) {
-    $data['ubigeos'] = [];
-}
-// Obtener datos de programas
-try {
-    $stmt = $dbh->query("SELECT id, nombre_programa as nombre FROM programa ORDER BY nombre_programa");
-    $data['programas'] = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} catch (Exception $e) {
-    $data['programas'] = [];
-}
-// Obtener datos de modalidades
-try {
-    $stmt = $dbh->query("SELECT id, nombre FROM modalidad ORDER BY nombre");
-    $data['modalidades'] = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} catch (Exception $e) {
-    $data['modalidades'] = [];
-}
 // Obtener procesos de admisión (solo activos)
 try {
     $stmt = $dbh->query("SELECT id, nombre FROM proceso_admision WHERE estado = 1 ORDER BY fecha_inicio DESC, nombre DESC");
