@@ -23,6 +23,8 @@ require_once '../templates/sidebar.php';
 
 <!-- CSS Consolidado para Vistas de Datos -->
 <link rel="stylesheet" href="<?= BASE_URL ?>css/data-views.css">
+<!-- CSS Premium para Ver Matriculados -->
+<link rel="stylesheet" href="<?= BASE_URL ?>css/ver_matriculados_premium.css">
 
 <main class="main-content" id="mainContent">
   <div class="content-wrapper">
