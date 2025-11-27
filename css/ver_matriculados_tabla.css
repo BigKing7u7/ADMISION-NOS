@@ -1,168 +1,240 @@
 /* ============================================
-   TABLA VACANTES POR PROGRAMA - ESPACIADO REAL
+   TABLA VACANTES - DISEÑO MINIMALISTA PREMIUM
    ============================================ */
 
-/* TABLA CONTAINER */
+/* CONTENEDOR CON SOMBRA SUAVE */
+.programas-section {
+    background: var(--surface-primary);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.04);
+    margin-bottom: 32px;
+    transition: box-shadow 0.3s ease;
+}
+
+.programas-section:hover {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 12px 32px rgba(0, 0, 0, 0.06);
+}
+
+/* HEADER MINIMALISTA CON GRADIENTE SUAVE */
+.programas-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.programas-title {
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: -0.2px;
+}
+
+.programas-title i {
+    font-size: 20px;
+    opacity: 0.9;
+}
+
+/* TABLA LIMPIA Y ESPACIADA */
 .programas-table-container {
     overflow-x: auto;
+    background: var(--surface-primary);
 }
 
 .programas-table {
     width: 100%;
-    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
 }
 
-/* FILAS DE TABLA CON MÁS ESPACIO */
+/* HEADERS DE TABLA ELEGANTES */
+.programas-table thead th {
+    background: linear-gradient(180deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+    color: var(--text-primary);
+    padding: 16px 20px !important;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    border-bottom: 2px solid rgba(102, 126, 234, 0.15);
+    text-align: left;
+}
+
+.programas-table thead th:first-child {
+    padding-left: 32px !important;
+    border-radius: 0;
+}
+
+/* FILAS CON HOVER SUAVE */
 .programas-table tbody tr {
-    border-bottom: 1px solid var(--border-primary);
-    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
 }
 
 .programas-table tbody tr:hover {
-    background: var(--surface-hover);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    background: linear-gradient(90deg, rgba(102, 126, 234, 0.03) 0%, rgba(118, 75, 162, 0.03) 100%);
+    transform: translateX(2px);
+    border-left: 3px solid rgba(102, 126, 234, 0.4);
 }
 
-/* CEL DAS CON PADDING GRANDE */
+.programas-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+/* CELDAS ESPACIADAS */
 .programas-table td {
-    padding: 24px 20px !important;
-    /* MUCHO PADDING */
+    padding: 20px 20px !important;
     vertical-align: middle;
-    font-size: 15px;
+    font-size: 14px;
 }
 
-/* NOMBRES DE PROGRAMA */
 .programas-table td:first-child {
     padding-left: 32px !important;
 }
 
+/* NOMBRES DE PROGRAMA */
 .programas-table td strong {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.2px;
+}
+
+.programas-table td small {
+    font-size: 12px;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.8;
+}
+
+/* BADGES MINIMALISTAS CON SOMBRAS SUTILES */
+.programas-table .badge {
+    padding: 10px 18px !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    border-radius: 10px !important;
+    white-space: nowrap;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 90px !important;
+    margin: 2px !important;
+    border: none !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.3px;
+}
+
+.programas-table .badge:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* COLORES MODERNOS Y SUAVES */
+.programas-table .bg-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+    color: white !important;
+}
+
+.programas-table .bg-secondary {
+    background: linear-gradient(135deg, #71717a 0%, #52525b 100%) !important;
+    color: white !important;
+}
+
+.programas-table .bg-warning {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%) !important;
+    color: #78350f !important;
+    font-weight: 800 !important;
+}
+
+.programas-table .bg-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    color: white !important;
+}
+
+.programas-table .bg-purple {
+    background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%) !important;
+    color: white !important;
+}
+
+.programas-table .bg-primary {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+    color: white !important;
+}
+
+.programas-table .bg-info {
+    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%) !important;
+    color: white !important;
+}
+
+/* COLUMNA TOTAL MÁS DESTACADA */
+.programas-table td:nth-child(5) strong {
     font-size: 16px;
     font-weight: 700;
     color: var(--text-primary);
 }
 
-.programas-table td small {
-    font-size: 13px;
-    margin-top: 4px;
-    display: block;
-}
-
-/* BADGES CON ESPACIADO GRANDE */
-.programas-table .badge {
-    padding: 12px 20px !important;
-    /* PADDING ENORME */
-    font-size: 15px !important;
-    /* TEXTO GRANDE */
-    font-weight: 800 !important;
-    border-radius: 12px !important;
-    white-space: nowrap;
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    min-width: 100px !important;
-    /* ANCHO MÍNIMO */
-    margin: 4px !important;
-    /* ESPACIO ENTRE BADGES */
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-}
-
-.programas-table .badge:hover {
-    transform: translateY(-2px) scale(1.05);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-/* COLUMNAS DE BADGES - FLEXBOX PARA ESPACIAR */
-.programas-table td .d-flex {
-    gap: 12px !important;
-}
-
-/* COLORES ESPECÍFICOS CON GRADIENTES */
-.programas-table .bg-danger {
-    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%) !important;
-    border: 2px solid #ff4444 !important;
-}
-
-.programas-table .bg-secondary {
-    background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%) !important;
-    border: 2px solid #545b62 !important;
-}
-
-.programas-table .bg-warning {
-    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%) !important;
-    border: 2px solid #ffb300 !important;
-    color: #000 !important;
-}
-
-.programas-table .bg-success {
-    background: linear-gradient(135deg, #00e676 0%, #00c853 100%) !important;
-    border: 2px solid #00b248 !important;
-}
-
-.programas-table .bg-purple {
-    background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%) !important;
-    border: 2px solid #6a1b9a !important;
-}
-
-.programas-table .bg-primary {
-    background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%) !important;
-    border: 2px solid #1565c0 !important;
-}
-
-.programas-table .bg-info {
-    background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%) !important;
-    border: 2px solid #00838f !important;
-}
-
-/* HEADERS DE TABLA */
-.programas-table thead th {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    padding: 18px 20px !important;
-    font-size: 14px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    border: none !important;
-}
-
-.programas-table thead th:first-child {
-    padding-left: 32px !important;
-}
-
-/* ANIMACIÓN SUAVE EN HOVER DE FILA */
-.programas-table tbody tr {
-    cursor: pointer;
-}
-
+/* FILA SELECCIONADA */
 .programas-table tbody tr.table-active {
-    background: rgba(102, 126, 234, 0.1) !important;
-    border-left: 4px solid #667eea;
+    background: linear-gradient(90deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%) !important;
+    border-left: 4px solid #667eea !important;
 }
 
-/* RESPONSIVE */
-@media (max-width: 1200px) {
-    .programasSection {
-        overflow-x: auto;
-    }
+.programas-table tbody tr.table-success {
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.05) 0%, rgba(5, 150, 105, 0.05) 100%) !important;
+}
 
+.programas-table tbody tr.table-warning {
+    background: linear-gradient(90deg, rgba(251, 191, 36, 0.05) 0%, rgba(245, 158, 11, 0.05) 100%) !important;
+}
+
+/* RESPONSIVE - MANTENER LEGIBILIDAD */
+@media (max-width: 1200px) {
     .programas-table td {
         padding: 16px 12px !important;
     }
 
     .programas-table .badge {
-        padding: 10px 16px !important;
-        font-size: 14px !important;
-        min-width: 85px !important;
+        padding: 8px 14px !important;
+        font-size: 13px !important;
+        min-width: 75px !important;
+    }
+
+    .programas-header {
+        padding: 16px 20px;
+    }
+
+    .programas-title {
+        font-size: 16px;
     }
 }
 
-/* DARK MODE */
-[data-theme="dark"] .programas-table tbody tr:hover {
-    background: rgba(255, 255, 255, 0.05);
+/* DARK MODE REFINADO */
+[data-theme="dark"] .programas-section {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="dark"] .programas-table thead th {
+    background: linear-gradient(180deg, rgba(102, 126, 234, 0.12) 0%, rgba(118, 75, 162, 0.12) 100%);
+    border-bottom-color: rgba(102, 126, 234, 0.25);
 }
 
 [data-theme="dark"] .programas-table tbody tr {
-    border-bottom-color: rgba(255, 255, 255, 0.1);
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .programas-table tbody tr:hover {
+    background: linear-gradient(90deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+}
+
+[data-theme="dark"] .programas-table .badge {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.2);
 }
