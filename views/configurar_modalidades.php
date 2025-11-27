@@ -47,8 +47,51 @@ if ($rol !== 'admin') {
 // Obtener datos de modalidades
 try {
     $stmt = $dbh->query("SELECT * FROM modalidad ORDER BY nombre");
+    $modalidades = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    $modalidades = [];
+    error_log("Error al obtener modalidades: " . $e->getMessage());
+}
+
+// Obtener estadísticas de inscripciones por modalidad
+$statsModalidades = [];
+try {
+    $stmt = $dbh->query("
+        SELECT modalidad_id, COUNT(*) as total 
+        FROM inscripcion 
+        GROUP BY modalidad_id
+    ");
+    $stats = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    foreach ($stats as $stat) {
+        $statsModalidades[$stat['modalidad_id']] = $stat['total'];
+    }
+} catch (PDOException $e) {
+    error_log("Error al obtener estadísticas: " . $e->getMessage());
+}
+
+$activePage = 'configurar_modalidades';
+require_once '../templates/header.php';
+require_once '../templates/sidebar.php';
+?>
+
+<!-- CSS Consolidado para Vistas de Datos -->
+<link rel="stylesheet" href="<?= BASE_URL ?>css/data-views.css">
+
+    <main class="main-content">
+        <div class="content-wrapper">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="page-title">
+                            <i class="fas fa-layer-group"></i> 
+                            Configurar Modalidades
+                        </h1>
+                        <p class="page-subtitle">Gestiona las modalidades de admisión del sistema</p>
+                    </div>
                 </div>
             </div>
+            
             <!-- Cards de Estadísticas Minimalistas -->
             <div class="stats-grid">
                 <div class="stats-card">

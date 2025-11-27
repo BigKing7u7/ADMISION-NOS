@@ -1,9 +1,12 @@
 /* ========================================
-   Ver Postulantes - Estilos Específicos (Dark Mode Compatible)
-   Solo sticky columns, modales y tablas
+   DATA VIEWS - Estilos Consolidados
+   Componentes reutilizables para vistas de datos
+   Ver Postulantes | Ver Matriculados | Configurar Modalidades
    ======================================== */
 
-/* === TABLA CON STICKY COLUMNS === */
+/* ==================== TABLAS PREMIUM CON STICKY COLUMNS ==================== */
+
+/* === Contenedor de Tabla === */
 .table-container {
     border-radius: 18px;
     overflow: hidden;
@@ -12,6 +15,7 @@
     background: var(--surface-primary);
 }
 
+/* === Tabla Base === */
 .table {
     width: 100%;
     border-collapse: separate;
@@ -21,6 +25,7 @@
     color: var(--text-primary);
 }
 
+/* === Headers  === */
 .table thead th {
     background: var(--primary-50) !important;
     color: var(--primary-700);
@@ -28,11 +33,10 @@
     font-size: 1.05rem;
     white-space: nowrap;
     border-bottom: 2.5px solid var(--primary-200);
-    border-top: none;
     border-right: 1.5px solid var(--primary-200);
-    border-left: none;
     text-align: left;
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 2;
 }
 
@@ -47,6 +51,7 @@
     border-right: none;
 }
 
+/* === Body Cells === */
 .table tbody td {
     border-bottom: 1.5px solid var(--border-primary);
     border-right: 1.5px solid var(--surface-secondary);
@@ -67,74 +72,6 @@
     border-bottom: none;
 }
 
-/* Columna 1 Sticky (DNI) */
-.table th.sticky-col,
-.table td.sticky-col {
-    position: sticky;
-    left: 0;
-    background: var(--primary-50) !important;
-    z-index: 10;
-    min-width: 110px;
-    max-width: 110px;
-    width: 110px;
-    box-shadow: 2px 0 8px -2px rgba(0, 0, 0, 0.06);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    border-right: 2px solid var(--primary-200);
-}
-
-[data-theme="dark"] .table th.sticky-col,
-[data-theme="dark"] .table td.sticky-col {
-    background: var(--surface-primary) !important;
-    border-right-color: var(--border-primary);
-    box-shadow: 2px 0 8px -2px rgba(0, 0, 0, 0.4);
-}
-
-[data-theme="dark"] .table thead th.sticky-col {
-    background: var(--primary-900) !important;
-    border-right-color: var(--primary-800);
-}
-
-/* Columna 2 Sticky (Nombre) */
-.table th.sticky-col-2,
-.table td.sticky-col-2 {
-    position: sticky;
-    left: 110px;
-    background: var(--primary-50) !important;
-    z-index: 10;
-    min-width: 240px;
-    max-width: 240px;
-    width: 240px;
-    box-shadow: 2px 0 8px -2px rgba(0, 0, 0, 0.06);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    border-right: 2px solid var(--primary-200);
-}
-
-[data-theme="dark"] .table th.sticky-col-2,
-[data-theme="dark"] .table td.sticky-col-2 {
-    background: var(--surface-primary) !important;
-    border-right-color: var(--border-primary);
-    box-shadow: 2px 0 8px -2px rgba(0, 0, 0, 0.4);
-}
-
-[data-theme="dark"] .table thead th.sticky-col-2 {
-    background: var(--primary-900) !important;
-    border-right-color: var(--primary-800);
-}
-
-.table thead th.sticky-col,
-.table thead th.sticky-col-2 {
-    z-index: 20;
-}
-
-.table thead th {
-    top: 0;
-    position: sticky;
-}
-
 .table tbody tr:hover td {
     background: var(--primary-50);
     transition: background 0.2s;
@@ -144,11 +81,177 @@
     background: var(--primary-900);
 }
 
-.table tbody tr {
-    transition: background 0.2s;
+/* === Columna Sticky #1 (DNI / Código) === */
+.table th.sticky-col,
+.table td.sticky-col,
+.table thead th:nth-child(1).sticky-enabled,
+.table tbody td:nth-child(1).sticky-enabled {
+    position: sticky;
+    left: 0;
+    background: var(--primary-50) !important;
+    z-index: 10;
+    min-width: 110px;
+    max-width: 110px;
+    width: 110px;
+    box-shadow: 2px 0 8px -2px rgba(0, 0, 0, 0.06);
+    border-right: 2px solid var(--primary-200);
 }
 
-/* === MODAL FULLSCREEN (Ver Ficha) === */
+[data-theme="dark"] .table th.sticky-col,
+[data-theme="dark"] .table td.sticky-col,
+[data-theme="dark"] .table thead th:nth-child(1).sticky-enabled,
+[data-theme="dark"] .table tbody td:nth-child(1).sticky-enabled {
+    background: var(--surface-primary) !important;
+    border-right-color: var(--border-primary);
+    box-shadow: 2px 0 8px -2px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .table thead th.sticky-col,
+[data-theme="dark"] .table thead th:nth-child(1).sticky-enabled {
+    background: var(--primary-900) !important;
+    border-right-color: var(--primary-800);
+}
+
+/* === Columna Sticky #2 (Nombre) === */
+.table th.sticky-col-2,
+.table td.sticky-col-2,
+.table thead th:nth-child(2).sticky-enabled,
+.table tbody td:nth-child(2).sticky-enabled {
+    position: sticky;
+    left: 110px;
+    background: var(--primary-50) !important;
+    z-index: 10;
+    min-width: 240px;
+    max-width: 240px;
+    width: 240px;
+    box-shadow: 2px 0 8px -2px rgba(0, 0, 0, 0.06);
+    border-right: 2px solid var(--primary-200);
+}
+
+[data-theme="dark"] .table th.sticky-col-2,
+[data-theme="dark"] .table td.sticky-col-2,
+[data-theme="dark"] .table thead th:nth-child(2).sticky-enabled,
+[data-theme="dark"] .table tbody td:nth-child(2).sticky-enabled {
+    background: var(--surface-primary) !important;
+    border-right-color: var(--border-primary);
+    box-shadow: 2px 0 8px -2px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .table thead th.sticky-col-2,
+[data-theme="dark"] .table thead th:nth-child(2).sticky-enabled {
+    background: var(--primary-900) !important;
+    border-right-color: var(--primary-800);
+}
+
+/* Headers sticky tienen mayor z-index */
+.table thead th.sticky-col,
+.table thead th.sticky-col-2 {
+    z-index: 20;
+}
+
+/* ==================== SECCIONES DE DATOS (Programas, Vacantes) ==================== */
+
+.programas-section,
+.matriculados-section {
+    background: var(--surface-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.programas-header,
+.matriculados-header {
+    padding: 16px 18px;
+    background: linear-gradient(135deg, var(--surface-secondary) 0%, var(--surface-elevated) 100%);
+    border-bottom: 1px solid var(--border-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.programas-title,
+.matriculados-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ==================== CHIPS Y BADGES ==================== */
+
+.chip {
+    display: inline-block;
+    min-width: 64px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
+}
+
+.chip--danger {
+    background: var(--error);
+    color: white;
+}
+
+.chip--muted {
+    background: var(--gray-500);
+    color: white;
+}
+
+.chip--info {
+    background: var(--info);
+    color: white;
+}
+
+.chip--outline {
+    background: var(--primary-50);
+    color: var(--primary-700);
+    border: 1px solid var(--primary-200);
+}
+
+[data-theme="dark"] .chip--outline {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--primary-400);
+    border-color: var(--primary-800);
+}
+
+/* Status Pills */
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.status.matriculado {
+    background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+    color: white;
+}
+
+.status.observado {
+    background: linear-gradient(135deg, var(--warning), #d97706);
+    color: white;
+}
+
+.status.inscrito {
+    background: linear-gradient(135deg, var(--info), #2563eb);
+    color: white;
+}
+
+[data-theme="dark"] .status {
+    filter: brightness(1.1);
+}
+
+/* ==================== MODALES FULLSCREEN ==================== */
+
 #viewPostulanteModal.modal.fade .modal-dialog.modal-fullscreen {
     transform: scale(0.95);
     transition: transform 0.3s ease-out;
@@ -160,10 +263,6 @@
 
 #viewPostulanteModal.modal.show .modal-dialog.modal-fullscreen {
     transform: scale(1);
-}
-
-#viewPostulanteModal .modal-backdrop.show {
-    opacity: 0.8;
 }
 
 #viewPostulanteModal .modal-content {
@@ -194,31 +293,8 @@
     background: var(--surface-primary);
 }
 
-#viewPostulanteModal.modal-fullscreen {
-    z-index: 9999 !important;
-}
+/* ==================== MODAL CONFIGURACIÓN COLUMNAS ==================== */
 
-#viewPostulanteModal.modal-fullscreen .modal-content {
-    z-index: 10000 !important;
-}
-
-@keyframes modalFullscreenSlideIn {
-    from {
-        opacity: 0;
-        transform: scale(0.95);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-#viewPostulanteModal.modal.show .modal-content {
-    animation: modalFullscreenSlideIn 0.3s ease-out;
-}
-
-/* === MODAL CONFIGURACIÓN COLUMNAS === */
 .columns-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -272,8 +348,6 @@
     height: 20px;
     border: 2px solid var(--border-secondary);
     border-radius: 6px;
-    margin-right: 0;
-    margin-left: 0;
     cursor: pointer;
     transition: all 0.2s ease;
 }
@@ -282,12 +356,6 @@
     background-color: var(--primary-500);
     border-color: var(--primary-500);
     box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
-}
-
-.column-checkbox-item .form-check-input:disabled {
-    background-color: var(--surface-secondary);
-    border-color: var(--border-secondary);
-    opacity: 0.6;
 }
 
 .column-checkbox-item .form-check-label {
@@ -299,54 +367,7 @@
     margin-left: 12px;
 }
 
-.column-checkbox-item .badge.bg-secondary {
-    background: linear-gradient(135deg, var(--gray-500), var(--gray-600)) !important;
-}
-
-.column-checkbox-item .badge.bg-success {
-    background: linear-gradient(135deg, var(--primary-500), var(--primary-600)) !important;
-}
-
-/* === MODAL SIN BACKDROP === */
-.modal-backdrop {
-    display: none !important;
-}
-
-.modal {
-    background: transparent !important;
-}
-
-.modal.show {
-    background: transparent !important;
-}
-
-.modal-content {
-    box-shadow: var(--shadow-2xl);
-    border: none;
-    border-radius: 18px;
-    background: var(--surface-primary);
-}
-
-.modal.fade .modal-dialog {
-    transform: scale(0.8);
-    transition: transform 0.3s ease-out;
-}
-
-.modal.show .modal-dialog {
-    transform: scale(1);
-}
-
-/* === MODAL DOCUMENTOS === */
-.documents-modal-content {
-    max-width: 600px;
-    margin: auto;
-}
-
-.documents-modal-header {
-    border-radius: 18px 18px 0 0;
-    border-bottom: 1.5px solid var(--border-primary);
-    background: var(--surface-secondary);
-}
+/* ==================== MODAL DOCUMENTOS ==================== */
 
 .documents-list-container {
     max-height: 60vh;
@@ -389,31 +410,12 @@
     background: linear-gradient(135deg, var(--primary-900), var(--primary-800));
 }
 
-.document-info {
-    flex: 1;
-    min-width: 0;
-}
-
 .document-title {
     font-weight: 700;
     color: var(--text-primary);
     font-size: 1.08rem;
     margin-bottom: 2px;
     word-break: break-word;
-}
-
-.document-date {
-    font-size: 0.92rem;
-    color: var(--text-tertiary);
-    margin-bottom: 4px;
-}
-
-.document-actions {
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-    align-items: center;
-    margin-left: 12px;
 }
 
 .badge-estado-doc {
@@ -440,111 +442,36 @@
     color: white;
 }
 
-.btn-doc-action {
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 0.97rem;
-    padding: 7px 16px;
-    border: none;
-    transition: background 0.2s, color 0.2s;
-    background: var(--accent-100);
-    color: var(--accent-600);
-    display: flex;
-    align-items: center;
-    gap: 6px;
+/* ==================== STATS CARDS (Modalidades) ==================== */
+
+[data-theme="dark"] .stats-card {
+    background: var(--surface-primary) !important;
+    border: 1px solid var(--border-primary) !important;
+    padding: 28px 24px !important;
+    box-shadow: var(--shadow-md) !important;
 }
 
-[data-theme="dark"] .btn-doc-action {
-    background: var(--accent-900);
-    color: var(--accent-300);
+[data-theme="dark"] .stats-number {
+    color: #ffffff !important;
+    font-size: 2.5rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 12px !important;
 }
 
-.btn-doc-action:hover {
-    background: var(--accent-600);
-    color: white;
+[data-theme="dark"] .stats-label {
+    color: var(--text-secondary) !important;
+    font-size: 0.95rem !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
 }
 
-/* === BOTONES CON LÁPIZ (Edición) === */
-.btn-lapiz {
-    transition: all 0.3s ease;
-    border-color: var(--border-secondary);
-    color: var(--text-secondary);
-}
+/* ==================== RESPONSIVE ==================== */
 
-.btn-lapiz:hover {
-    background-color: var(--surface-secondary);
-    border-color: var(--text-tertiary);
-    color: var(--text-primary);
-}
-
-.btn-lapiz.active {
-    background-color: var(--primary-500);
-    border-color: var(--primary-500);
-    color: white;
-}
-
-.btn-lapiz.active:hover {
-    background-color: var(--primary-600);
-    border-color: var(--primary-600);
-}
-
-/* === CAMPOS EDITABLES === */
-.form-control.editable,
-.form-select.editable {
-    border-color: var(--primary-500);
-    box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.25);
-}
-
-/* === SCROLL PERSONALIZADO === */
-.modal-body::-webkit-scrollbar {
-    width: 8px;
-}
-
-.modal-body::-webkit-scrollbar-track {
-    background: var(--surface-secondary);
-    border-radius: 4px;
-}
-
-.modal-body::-webkit-scrollbar-thumb {
-    background: var(--border-secondary);
-    border-radius: 4px;
-}
-
-.modal-body::-webkit-scrollbar-thumb:hover {
-    background: var(--text-tertiary);
-}
-
-/* === MODAL EDICIÓN === */
-#updatePostulanteModal .modal-dialog {
-    max-width: 95vw !important;
-    margin: 1.75rem auto !important;
-    left: 0 !important;
-    right: 0 !important;
-    transform: none !important;
-}
-
-#updatePostulanteModal .modal-content {
-    width: 100% !important;
-    max-width: 1200px !important;
-    margin: 0 auto !important;
-}
-
-/* === RESPONSIVE === */
 @media (max-width: 768px) {
 
-    /* Sticky columns en móvil */
+    /* Desactivar sticky columns en móvil */
     .table th.sticky-col,
-    .table td.sticky-col {
-        position: relative !important;
-        left: auto !important;
-        min-width: auto !important;
-        max-width: none !important;
-        width: auto !important;
-        box-shadow: none !important;
-        border-right: 1px solid var(--border-primary) !important;
-        background: var(--surface-primary) !important;
-    }
-
+    .table td.sticky-col,
     .table th.sticky-col-2,
     .table td.sticky-col-2 {
         position: relative !important;
@@ -567,13 +494,6 @@
 }
 
 @media (max-width: 576px) {
-
-    /* Modal columnas en móvil */
-    .modal-dialog {
-        margin: 1rem;
-        max-width: calc(100% - 2rem);
-    }
-
     .columns-grid {
         grid-template-columns: 1fr;
     }
@@ -581,13 +501,5 @@
     .modal-footer .d-flex {
         flex-direction: column;
         gap: 1rem;
-    }
-
-    .modal-footer .btn-group {
-        width: 100%;
-    }
-
-    .modal-footer .btn {
-        flex: 1;
     }
 }

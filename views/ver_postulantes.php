@@ -72,8 +72,8 @@ require_once '../templates/header.php';
 require_once '../templates/sidebar.php';
 ?>
 
-<!-- Cargar CSS específico para esta página -->
-<link rel="stylesheet" href="<?= BASE_URL ?>css/ver_postulantes_specific.css">
+<!-- CSS Consolidado para Vistas de Datos -->
+<link rel="stylesheet" href="<?= BASE_URL ?>css/data-views.css">
 
     <main class="main-content">
         <div class="content-wrapper">
