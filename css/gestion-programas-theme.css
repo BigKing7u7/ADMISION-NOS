@@ -1,0 +1,13 @@
+/* TEMA PROGRAMAS - AZUL */
+.page-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-close-white {
+    filter: brightness(0) invert(1);
+}

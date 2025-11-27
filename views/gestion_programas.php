@@ -47,24 +47,6 @@ if ($rol !== 'admin') {
 // Obtener datos de programas
 try {
     $stmt = $dbh->query("SELECT * FROM programa ORDER BY nombre_programa");
-    $programas = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} catch (PDOException $e) {
-    $programas = [];
-    error_log("Error al obtener programas: " . $e->getMessage());
-}
-
-$activePage = 'gestion_programas';
-require_once '../templates/header.php';
-require_once '../templates/sidebar.php';
-?>
-
-    <main class="main-content">
-        <div class="content-wrapper">
-            <!-- Page Header - Diseño Moderno Azul -->
-            <div class="page-header">
-                <div class="d-flex justify-content-between align-items-center flex-wrap">
-                    <div class="flex-grow-1">
-                        <h1 class="page-title">
                             <i class="fas fa-graduation-cap"></i> 
                             Gestión de Programas
                         </h1>

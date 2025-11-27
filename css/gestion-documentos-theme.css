@@ -1,0 +1,13 @@
+/* TEMA DOCUMENTOS - MORADO */
+.page-header {
+    background: linear-gradient(135deg, #6f42c1 0%, #5a32a3 100%);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #6f42c1 0%, #5a32a3 100%);
+    color: white;
+}
+
+.btn-close-white {
+    filter: brightness(0) invert(1);
+}

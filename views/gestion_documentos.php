@@ -41,6 +41,10 @@ require_once '../templates/header.php';
 require_once '../templates/sidebar.php';
 ?>
 
+<!-- CSS Premium para Gestión -->
+<link rel="stylesheet" href="<?= BASE_URL ?>css/gestion-premium.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>css/gestion-documentos-theme.css">
+
 <main class="main-content">
     <div class="content-wrapper">
         <div class="page-header" style="background: linear-gradient(135deg, #6f42c1 0%, #5a32a3 100%);">

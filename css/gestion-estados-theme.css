@@ -1,0 +1,18 @@
+/* TEMA ESTADOS - VERDE */
+.page-header {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+}
+
+.btn-close-white {
+    filter: brightness(0) invert(1);
+}
+
+.modal-info {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+}

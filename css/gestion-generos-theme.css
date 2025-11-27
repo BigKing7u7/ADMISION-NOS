@@ -1,0 +1,13 @@
+/* TEMA GÉNEROS - ROSA */
+.page-header {
+    background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+    color: white;
+}
+
+.btn-close-white {
+    filter: brightness(0) invert(1);
+}
