@@ -25,6 +25,8 @@ require_once '../templates/sidebar.php';
 <link rel="stylesheet" href="<?= BASE_URL ?>css/data-views.css">
 <!-- CSS Premium para Ver Matriculados -->
 <link rel="stylesheet" href="<?= BASE_URL ?>css/ver_matriculados_premium.css">
+<!-- CSS REAL para TABLA Vacantes -->
+<link rel="stylesheet" href="<?= BASE_URL ?>css/ver_matriculados_tabla.css">
 
 <main class="main-content" id="mainContent">
   <div class="content-wrapper">

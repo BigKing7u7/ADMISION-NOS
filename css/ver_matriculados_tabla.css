@@ -1,0 +1,168 @@
+/* ============================================
+   TABLA VACANTES POR PROGRAMA - ESPACIADO REAL
+   ============================================ */
+
+/* TABLA CONTAINER */
+.programas-table-container {
+    overflow-x: auto;
+}
+
+.programas-table {
+    width: 100%;
+    margin: 0;
+}
+
+/* FILAS DE TABLA CON MÁS ESPACIO */
+.programas-table tbody tr {
+    border-bottom: 1px solid var(--border-primary);
+    transition: all 0.3s ease;
+}
+
+.programas-table tbody tr:hover {
+    background: var(--surface-hover);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* CEL DAS CON PADDING GRANDE */
+.programas-table td {
+    padding: 24px 20px !important;
+    /* MUCHO PADDING */
+    vertical-align: middle;
+    font-size: 15px;
+}
+
+/* NOMBRES DE PROGRAMA */
+.programas-table td:first-child {
+    padding-left: 32px !important;
+}
+
+.programas-table td strong {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.programas-table td small {
+    font-size: 13px;
+    margin-top: 4px;
+    display: block;
+}
+
+/* BADGES CON ESPACIADO GRANDE */
+.programas-table .badge {
+    padding: 12px 20px !important;
+    /* PADDING ENORME */
+    font-size: 15px !important;
+    /* TEXTO GRANDE */
+    font-weight: 800 !important;
+    border-radius: 12px !important;
+    white-space: nowrap;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 100px !important;
+    /* ANCHO MÍNIMO */
+    margin: 4px !important;
+    /* ESPACIO ENTRE BADGES */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.programas-table .badge:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* COLUMNAS DE BADGES - FLEXBOX PARA ESPACIAR */
+.programas-table td .d-flex {
+    gap: 12px !important;
+}
+
+/* COLORES ESPECÍFICOS CON GRADIENTES */
+.programas-table .bg-danger {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%) !important;
+    border: 2px solid #ff4444 !important;
+}
+
+.programas-table .bg-secondary {
+    background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%) !important;
+    border: 2px solid #545b62 !important;
+}
+
+.programas-table .bg-warning {
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%) !important;
+    border: 2px solid #ffb300 !important;
+    color: #000 !important;
+}
+
+.programas-table .bg-success {
+    background: linear-gradient(135deg, #00e676 0%, #00c853 100%) !important;
+    border: 2px solid #00b248 !important;
+}
+
+.programas-table .bg-purple {
+    background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%) !important;
+    border: 2px solid #6a1b9a !important;
+}
+
+.programas-table .bg-primary {
+    background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%) !important;
+    border: 2px solid #1565c0 !important;
+}
+
+.programas-table .bg-info {
+    background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%) !important;
+    border: 2px solid #00838f !important;
+}
+
+/* HEADERS DE TABLA */
+.programas-table thead th {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 18px 20px !important;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none !important;
+}
+
+.programas-table thead th:first-child {
+    padding-left: 32px !important;
+}
+
+/* ANIMACIÓN SUAVE EN HOVER DE FILA */
+.programas-table tbody tr {
+    cursor: pointer;
+}
+
+.programas-table tbody tr.table-active {
+    background: rgba(102, 126, 234, 0.1) !important;
+    border-left: 4px solid #667eea;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+    .programasSection {
+        overflow-x: auto;
+    }
+
+    .programas-table td {
+        padding: 16px 12px !important;
+    }
+
+    .programas-table .badge {
+        padding: 10px 16px !important;
+        font-size: 14px !important;
+        min-width: 85px !important;
+    }
+}
+
+/* DARK MODE */
+[data-theme="dark"] .programas-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .programas-table tbody tr {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
