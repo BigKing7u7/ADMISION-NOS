@@ -1,4 +1,84 @@
-    <main class="main-content">
+<?php
+require_once '../config.php';
+require_once '../includes/check_roles.php';
+require_once '../auth/check_session.php';
+
+// Cargar la conexión a la base de datos
+if (!isset($dbh)) {
+    require_once '../includes/dbconnection.php';
+}
+
+// Obtener datos del usuario actual
+$rol = $_SESSION['rol'];
+$user_id = $_SESSION['user_id'];
+$username = $_SESSION['username'];
+$nombre_completo = $_SESSION['nombre'] ?? 'Usuario';
+
+// Obtener datos adicionales del usuario
+try {
+    $stmt = $dbh->prepare("SELECT * FROM usuarios WHERE id_usuario = :user_id");
+    $stmt->execute([':user_id' => $user_id]);
+    $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
+    if ($usuario) {
+        $nombre_completo = $usuario['nombre_completo'] ?: $username;
+    }
+} catch (Exception $e) {
+    $nombre_completo = $_SESSION['nombre'] ?? $username;
+}
+
+// Generar iniciales
+$iniciales = '';
+if ($nombre_completo) {
+    $nombres = explode(' ', $nombre_completo);
+    $iniciales = strtoupper(substr($nombres[0], 0, 1));
+    if (count($nombres) > 1) {
+        $iniciales .= strtoupper(substr($nombres[1], 0, 1));
+    }
+} else {
+    $iniciales = strtoupper(substr($username, 0, 2));
+}
+
+// Verificar permisos
+if ($rol !== 'admin') {
+    header('Location: ../auth/error.php');
+    exit;
+}
+
+// Obtener datos de modalidades
+try {
+    $stmt = $dbh->query("SELECT * FROM modalidad ORDER BY nombre");
+    $modalidades = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    $modalidades = [];
+    error_log("Error al obtener modalidades: " . $e->getMessage());
+}
+
+// Contar inscripciones por modalidad
+try {
+    $stmt = $dbh->query("
+        SELECT m.id, COUNT(i.id) as total 
+        FROM modalidad m 
+        LEFT JOIN inscripcion i ON i.modalidad_id = m.id AND i.activo = 1
+        GROUP BY m.id
+    ");
+    $statsModalidades = [];
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $statsModalidades[$row['id']] = $row['total'];
+    }
+} catch (PDOException $e) {
+    $statsModalidades = [];
+}
+
+$activePage = 'configurar_modalidades';
+require_once '../templates/header.php';
+require_once '../templates/sidebar.php';
+?>
+
+<!-- CSS Premium -->
+<link rel="stylesheet" href="<?= BASE_URL ?>css/gestion-premium.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>css/configurar_modalidades_dark.css">
+
+<main class="main-content">
         <div class="content-wrapper">
             <!-- Page Header -->
             <div class="page-header">

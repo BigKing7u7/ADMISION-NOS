@@ -47,48 +47,70 @@ if ($rol !== 'admin') {
 // Obtener datos de programas
 try {
     $stmt = $dbh->query("SELECT * FROM programa ORDER BY nombre_programa");
-                            <i class="fas fa-graduation-cap"></i> 
-                            Gestión de Programas
-                        </h1>
-                        <p class="page-subtitle">Administra los programas académicos de la institución</p>
-                    </div>
-                    <div class="d-flex gap-2 flex-shrink-0">
-                        <button class="btn btn-light" id="btnExportar" title="Exportar">
-                            <i class="fas fa-download"></i>
-                            <span class="btn-text d-none d-sm-inline">Exportar</span>
-                        </button>
-                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#programaModal" onclick="limpiarFormulario()" title="Nuevo Programa">
-                            <i class="fas fa-plus"></i>
-                            <span class="btn-text d-none d-sm-inline">Nuevo Programa</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <!-- Cards de Estadísticas Minimalistas -->
-            <div class="stats-grid">
-                <div class="stats-card">
-                    <div class="stats-number"><?php echo count($programas); ?></div>
-                    <div class="stats-label">Total de Programas</div>
-                </div>
-                <div class="stats-card">
-                    <div class="stats-number"><?php echo count(array_filter($programas, function($p) { return isset($p['estado']) && $p['estado'] == 1; })); ?></div>
-                    <div class="stats-label">Programas Activos</div>
-                </div>
-                <div class="stats-card">
-                    <div class="stats-number"><?php echo count(array_filter($programas, function($p) { return !isset($p['estado']) || $p['estado'] == 0; })); ?></div>
-                    <div class="stats-label">Programas Inactivos</div>
-                </div>
-                <div class="stats-card">
-                    <div class="stats-number">0</div>
-                    <div class="stats-label">Estudiantes Matriculados</div>
-                </div>
-            </div>
+    $programas = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    $programas = [];
+    error_log("Error al obtener programas: " . $e->getMessage());
+}
 
-            <!-- Tabla de Programas -->
-            <div class="card">
-                <div class="card-header">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <h3 class="card-title">
+$activePage = 'gestion_programas';
+require_once '../templates/header.php';
+require_once '../templates/sidebar.php';
+?>
+
+<!-- CSS Premium -->
+<link rel="stylesheet" href="<?= BASE_URL ?>css/gestion-premium.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>css/gestion-programas-theme.css">
+
+<main class="main-content">
+    <div class="content-wrapper">
+        <!-- Page Header - Diseño Moderno Azul -->
+        <div class="page-header">
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+                <div class="flex-grow-1">
+                    <h1 class="page-title">
+                        <i class="fas fa-graduation-cap"></i> 
+                        Gestión de Programas
+                    </h1>
+                    <p class="page-subtitle">Administra los programas académicos de la institución</p>
+                </div>
+                <div class="d-flex gap-2 flex-shrink-0">
+                    <button class="btn btn-light" id="btnExportar" title="Exportar">
+                        <i class="fas fa-download"></i>
+                        <span class="btn-text d-none d-sm-inline">Exportar</span>
+                    </button>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#programaModal" onclick="limpiarFormulario()" title="Nuevo Programa">
+                        <i class="fas fa-plus"></i>
+                        <span class="btn-text d-none d-sm-inline">Nuevo Programa</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Cards de Estadísticas Minimalistas -->
+        <div class="stats-grid">
+            <div class="stats-card">
+                <div class="stats-number"><?php echo count($programas); ?></div>
+                <div class="stats-label">Total de Programas</div>
+            </div>
+            <div class="stats-card">
+                <div class="stats-number"><?php echo count(array_filter($programas, function($p) { return isset($p['estado']) && $p['estado'] == 1; })); ?></div>
+                <div class="stats-label">Programas Activos</div>
+            </div>
+            <div class="stats-card">
+                <div class="stats-number"><?php echo count(array_filter($programas, function($p) { return !isset($p['estado']) || $p['estado'] == 0; })); ?></div>
+                <div class="stats-label">Programas Inactivos</div>
+            </div>
+            <div class="stats-card">
+                <div class="stats-number">0</div>
+                <div class="stats-label">Estudiantes Matriculados</div>
+            </div>
+        </div>
+
+        <!-- Tabla de Programas -->
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h3 class="card-title">
                             <i class="fas fa-list"></i>
                             Lista de Programas
                         </h3>
@@ -175,8 +197,6 @@ try {
                             </div>
                         </div>
                     </div>
-                    
-
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
@@ -189,14 +209,11 @@ try {
                     </button>
                 </div>
             </form>
-    border: none;
-}
+        </div>
+    </div>
+</div>
 
-.table th {
-    border-top: none;
-    font-weight: 600;
-}
-
+<style>
 .btn-group .btn {
     margin-right: 2px;
 }
@@ -674,6 +691,8 @@ try {
     </div>
 </div>
 
+<?php include '../templates/footer.php'; ?>
+
 <script>
 let programaAEliminar = null;
 
@@ -795,4 +814,4 @@ $(document).ready(function() {
 });
 </script>
 
-<?php include '../templates/footer.php'; ?> 
+ 
