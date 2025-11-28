@@ -116,7 +116,7 @@
 }
 
 /* ========== TABLAS PREMIUM CON DARK MODE ========== */
-.table-container {
+.table-responsive {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     border-radius: 0 0 20px 20px;
@@ -452,37 +452,6 @@
         font-size: 0.75rem;
     }
 
-    .table tbody td {
-        padding: 14px 16px;
-        font-size: 0.875rem;
-    }
-
-    .table thead th:first-child,
-    .table tbody td:first-child {
-        position: sticky;
-        left: 0;
-        z-index: 5;
-        box-shadow: 2px 0 4px rgba(0, 0, 0, 0.1);
-        background: var(--table-header-bg);
-    }
-
-    .table tbody td:first-child {
-        background: var(--table-bg);
-    }
-
-    .table tbody tr:hover td:first-child {
-        background: var(--table-row-hover);
-    }
-
-    [data-theme="dark"] .table thead th:first-child,
-    [data-theme="dark"] .table tbody td:first-child {
-        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3);
-    }
-
-    .card-header {
-        padding: 20px 24px;
-    }
-
     .btn-group .btn {
         padding: 6px 10px;
         font-size: 0.875rem;
@@ -525,28 +494,28 @@
 }
 
 /* ========== SCROLLBAR PERSONALIZADO ========== */
-.table-container::-webkit-scrollbar {
+.table-responsive::-webkit-scrollbar {
     height: 10px;
 }
 
-.table-container::-webkit-scrollbar-track {
+.table-responsive::-webkit-scrollbar-track {
     background: var(--surface-secondary);
     border-radius: 10px;
 }
 
-.table-container::-webkit-scrollbar-thumb {
+.table-responsive::-webkit-scrollbar-thumb {
     background: #10b981;
     border-radius: 10px;
     border: 2px solid var(--surface-secondary);
 }
 
-.table-container::-webkit-scrollbar-thumb:hover {
+.table-responsive::-webkit-scrollbar-thumb:hover {
     background: #059669;
 }
 
 /* Sombra indicadora de scroll */
 @media (max-width: 768px) {
-    .table-container::after {
+    .table-responsive::after {
         content: '';
         position: absolute;
         top: 0;
@@ -557,7 +526,7 @@
         pointer-events: none;
     }
 
-    [data-theme="dark"] .table-container::after {
+    [data-theme="dark"] .table-responsive::after {
         background: linear-gradient(to left, rgba(0, 0, 0, 0.3), transparent);
     }
 }

@@ -87,7 +87,7 @@ require_once '../templates/sidebar.php';
                 </h3>
             </div>
             <div class="card-body">
-                <div class="table-container">
+                <div class="table-responsive">
                     <table class="table table-hover" id="documentosTable">
                         <thead class="table-dark">
                             <tr>
