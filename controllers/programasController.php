@@ -19,14 +19,14 @@ try {
     switch ($action) {
         case 'create':
             $nombre = $_POST['nombre'] ?? '';
-            $estado = $_POST['estado'] ?? 1;
+            $activo = $_POST['activo'] ?? 1;
             
             if (empty($nombre)) {
                 throw new Exception('El nombre del programa es requerido');
             }
             
-            $stmt = $dbh->prepare("INSERT INTO programa (nombre_programa, estado) VALUES (?, ?)");
-            $stmt->execute([$nombre, $estado]);
+            $stmt = $dbh->prepare("INSERT INTO programa (nombre_programa, activo) VALUES (?, ?)");
+            $stmt->execute([$nombre, $activo]);
             
             echo json_encode(['success' => true, 'message' => 'Programa creado exitosamente']);
             break;
@@ -52,14 +52,14 @@ try {
         case 'update':
             $id = $_POST['programa_id'] ?? 0;
             $nombre = $_POST['nombre'] ?? '';
-            $estado = $_POST['estado'] ?? 1;
+            $activo = $_POST['activo'] ?? 1;
             
             if (!$id || empty($nombre)) {
                 throw new Exception('ID y nombre del programa son requeridos');
             }
             
-            $stmt = $dbh->prepare("UPDATE programa SET nombre_programa = ?, estado = ? WHERE id = ?");
-            $stmt->execute([$nombre, $estado, $id]);
+            $stmt = $dbh->prepare("UPDATE programa SET nombre_programa = ?, activo = ? WHERE id = ?");
+            $stmt->execute([$nombre, $activo, $id]);
             
             echo json_encode(['success' => true, 'message' => 'Programa actualizado exitosamente']);
             break;
