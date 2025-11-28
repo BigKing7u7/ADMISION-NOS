@@ -93,11 +93,11 @@ require_once '../templates/sidebar.php';
                 <div class="stats-label">Total de Programas</div>
             </div>
             <div class="stats-card">
-                <div class="stats-number"><?php echo count(array_filter($programas, function($p) { return isset($p['estado']) && $p['estado'] == 1; })); ?></div>
+                <div class="stats-number"><?php echo count(array_filter($programas, function($p) { return isset($p['activo']) && $p['activo'] == 1; })); ?></div>
                 <div class="stats-label">Programas Activos</div>
             </div>
             <div class="stats-card">
-                <div class="stats-number"><?php echo count(array_filter($programas, function($p) { return !isset($p['estado']) || $p['estado'] == 0; })); ?></div>
+                <div class="stats-number"><?php echo count(array_filter($programas, function($p) { return !isset($p['activo']) || $p['activo'] == 0; })); ?></div>
                 <div class="stats-label">Programas Inactivos</div>
             </div>
             <div class="stats-card">
@@ -123,7 +123,7 @@ require_once '../templates/sidebar.php';
                 <div class="card-body">
                     <div class="table-container">
                         <table class="table table-hover" id="programasTable">
-                            <thead class="table-dark">
+                            <thead>
                                 <tr>
                                     <th>Nombre</th>
                                     <th>Estado</th>
@@ -137,7 +137,7 @@ require_once '../templates/sidebar.php';
                                         <strong><?php echo htmlspecialchars($programa['nombre_programa']); ?></strong>
                                     </td>
                                     <td>
-                                        <?php if (isset($programa['estado']) && $programa['estado'] == 1): ?>
+                                        <?php if (isset($programa['activo']) && $programa['activo'] == 1): ?>
                                             <span class="badge bg-success">Activo</span>
                                         <?php else: ?>
                                             <span class="badge bg-secondary">Inactivo</span>
@@ -189,8 +189,8 @@ require_once '../templates/sidebar.php';
                         </div>
                         <div class="col-md-4">
                             <div class="mb-3">
-                                <label for="estado" class="form-label">Estado</label>
-                                <select class="form-select" id="estado" name="estado">
+                                <label for="activo" class="form-label">Estado</label>
+<select class="form-select" id="activo" name="activo">
                                     <option value="1">Activo</option>
                                     <option value="0">Inactivo</option>
                                 </select>
@@ -712,7 +712,7 @@ function editarPrograma(id) {
                 const programa = data.programa;
                 document.getElementById('programa_id').value = programa.id;
                 document.getElementById('nombre').value = programa.nombre_programa;
-                document.getElementById('estado').value = programa.estado || 1;
+                document.getElementById('activo').value = programa.activo || 1;
                 
                 document.getElementById('modalTitle').textContent = 'Editar Programa';
                 document.getElementById('btnText').textContent = 'Actualizar Programa';
@@ -813,5 +813,4 @@ $(document).ready(function() {
     });
 });
 </script>
-
- 
+<script src="<?= BASE_URL ?>js/exportar-programas.js"></script>
