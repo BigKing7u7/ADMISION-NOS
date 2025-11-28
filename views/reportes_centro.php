@@ -14,27 +14,29 @@ require_once '../templates/header.php';
 require_once '../templates/sidebar.php';
 ?>
 
+<link rel="stylesheet" href="../css/reportes-premium.css">
+
 <main class="main-content">
     <div class="content-wrapper">
         <!-- Hero Header -->
-        <div class="page-header-advanced" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 48px; border-radius: 20px; margin-bottom: 40px; box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4); position: relative; overflow: hidden;">
-            <div class="position-absolute top-0 end-0 opacity-25" style="width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%); transform: translate(30%, -30%);"></div>
+        <div class="page-header-advanced">
+            <div class="header-decoration"></div>
             
             <div class="row align-items-center position-relative">
                 <div class="col-lg-8">
                     <div class="d-flex align-items-center gap-3 mb-3">
-                        <div class="icon-wrapper" style="width: 70px; height: 70px; background: rgba(255,255,255,0.2); border-radius: 16px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px);">
+                        <div class="icon-wrapper">
                             <i class="fas fa-chart-line fa-2x"></i>
                         </div>
                         <div>
-                            <h1 class="mb-1" style="font-size: 2.5rem; font-weight: 800; letter-spacing: -0.5px;">Centro de Reportes</h1>
-                            <p class="mb-0 opacity-90" style="font-size: 1.15rem;">Análisis estadístico completo del sistema de admisión</p>
+                            <h1 class="mb-1">Centro de Reportes</h1>
+                            <p class="mb-0 opacity-90">Análisis estadístico completo del sistema de admisión</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-4 text-end">
                     <div class="d-flex gap-2 justify-content-end">
-                        <button class="btn btn-light btn-lg" onclick="exportarCompleto()" style="backdrop-filter: blur(10px);">
+                        <button class="btn btn-light btn-lg" onclick="exportarCompleto()">
                             <i class="fas fa-file-download"></i>
                             Exportar
                         </button>
@@ -46,69 +48,69 @@ require_once '../templates/sidebar.php';
         <!-- Estadísticas Principales con Animaciones -->
         <div class="stats-grid-advanced row g-4 mb-4">
             <div class="col-lg-3 col-md-6">
-                <div class="stat-card gradient-1 text-white shadow-lg h-100" style="border-radius: 16px; overflow: hidden; transition: all 0.3s;">
+                <div class="stat-card gradient-1 text-white shadow-lg h-100">
                     <div class="p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div class="stat-icon-wrapper" style="width: 60px; height: 60px; background: rgba(255,255,255,0.25); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <div class="stat-icon-wrapper">
                                 <i class="fas fa-users fa-2x"></i>
                             </div>
-                            <div class="trend-indicator" style="font-size: 0.875rem;">
+                            <div class="trend-indicator">
                                 <i class="fas fa-arrow-up"></i>
                             </div>
                         </div>
-                        <div class="stat-number-wrapper" style="font-size: 2.5rem; font-weight: 800;" id="statPostulantes" data-count="0">0</div>
-                        <div class="stat-label" style="opacity: 0.9; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.5px;">Total Postulantes</div>
+                        <div class="stat-number-wrapper" id="statPostulantes" data-count="0">0</div>
+                        <div class="stat-label">Total Postulantes</div>
                     </div>
                 </div>
             </div>
             
             <div class="col-lg-3 col-md-6">
-                <div class="stat-card gradient-2 text-white shadow-lg h-100" style="border-radius: 16px; overflow: hidden; transition: all 0.3s;">
+                <div class="stat-card gradient-2 text-white shadow-lg h-100">
                     <div class="p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div class="stat-icon-wrapper" style="width: 60px; height: 60px; background: rgba(255,255,255,0.25); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <div class="stat-icon-wrapper">
                                 <i class="fas fa-file-contract fa-2x"></i>
                             </div>
-                            <div class="trend-indicator" style="font-size: 0.875rem;">
+                            <div class="trend-indicator">
                                 <i class="fas fa-arrow-up"></i>
                             </div>
                         </div>
-                        <div class="stat-number-wrapper" style="font-size: 2.5rem; font-weight: 800;" id="statInscripciones" data-count="0">0</div>
-                        <div class="stat-label" style="opacity: 0.9; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.5px;">Inscripciones Activas</div>
+                        <div class="stat-number-wrapper" id="statInscripciones" data-count="0">0</div>
+                        <div class="stat-label">Inscripciones Activas</div>
                     </div>
                 </div>
             </div>
             
             <div class="col-lg-3 col-md-6">
-                <div class="stat-card gradient-3 text-white shadow-lg h-100" style="border-radius: 16px; overflow: hidden; transition: all 0.3s;">
+                <div class="stat-card gradient-3 text-white shadow-lg h-100">
                     <div class="p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div class="stat-icon-wrapper" style="width: 60px; height: 60px; background: rgba(255,255,255,0.25); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <div class="stat-icon-wrapper">
                                 <i class="fas fa-user-graduate fa-2x"></i>
                             </div>
-                            <div class="trend-indicator" style="font-size: 0.875rem;">
+                            <div class="trend-indicator">
                                 <i class="fas fa-arrow-up"></i>
                             </div>
                         </div>
-                        <div class="stat-number-wrapper" style="font-size: 2.5rem; font-weight: 800;" id="statMatriculados" data-count="0">0</div>
-                        <div class="stat-label" style="opacity: 0.9; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.5px;">Matriculados</div>
+                        <div class="stat-number-wrapper" id="statMatriculados" data-count="0">0</div>
+                        <div class="stat-label">Matriculados</div>
                     </div>
                 </div>
             </div>
             
             <div class="col-lg-3 col-md-6">
-                <div class="stat-card gradient-4 text-white shadow-lg h-100" style="border-radius: 16px; overflow: hidden; transition: all 0.3s;">
+                <div class="stat-card gradient-4 text-white shadow-lg h-100">
                     <div class="p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div class="stat-icon-wrapper" style="width: 60px; height: 60px; background: rgba(255,255,255,0.25); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <div class="stat-icon-wrapper">
                                 <i class="fas fa-graduation-cap fa-2x"></i>
                             </div>
-                            <div class="trend-indicator" style="font-size: 0.875rem;">
+                            <div class="trend-indicator">
                                 <i class="fas fa-arrow-up"></i>
                             </div>
                         </div>
-                        <div class="stat-number-wrapper" style="font-size: 2.5rem; font-weight: 800;" id="statProgramas" data-count="0">0</div>
-                        <div class="stat-label" style="opacity: 0.9; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.5px;">Programas Activos</div>
+                        <div class="stat-number-wrapper" id="statProgramas" data-count="0">0</div>
+                        <div class="stat-label">Programas Activos</div>
                     </div>
                 </div>
             </div>
@@ -118,10 +120,10 @@ require_once '../templates/sidebar.php';
         <div class="row g-4 mb-4">
             <!-- Estado de Inscripciones -->
             <div class="col-lg-6">
-                <div class="card-advanced shadow-lg h-100" style="border: none; border-radius: 16px; overflow: hidden; transition: all 0.3s;">
-                    <div class="card-header-advanced" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%); color: white; padding: 20px; border: none;">
+                <div class="card-advanced shadow-lg h-100">
+                    <div class="card-header-advanced header-estado">
                         <div class="d-flex justify-content-between align-items-center">
-                            <h3 class="mb-0" style="font-weight: 600; display: flex; align-items: center; gap: 10px;">
+                            <h3 class="mb-0">
                                 <i class="fas fa-tags"></i>
                                 Estado de Inscripciones
                             </h3>
@@ -131,17 +133,17 @@ require_once '../templates/sidebar.php';
                         </div>
                     </div>
                     <div class="card-body p-4">
-                        <canvas id="chartEstado" style="max-height: 300px;"></canvas>
+                        <canvas id="chartEstado"></canvas>
                     </div>
                 </div>
             </div>
 
             <!-- Distribución por Género -->
             <div class="col-lg-6">
-                <div class="card-advanced shadow-lg h-100" style="border: none; border-radius: 16px; overflow: hidden; transition: all 0.3s;">
-                    <div class="card-header-advanced" style="background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%); color: white; padding: 20px; border: none;">
+                <div class="card-advanced shadow-lg h-100">
+                    <div class="card-header-advanced header-genero">
                         <div class="d-flex justify-content-between align-items-center">
-                            <h3 class="mb-0" style="font-weight: 600; display: flex; align-items: center; gap: 10px;">
+                            <h3 class="mb-0">
                                 <i class="fas fa-venus-mars"></i>
                                 Distribución por Género
                             </h3>
@@ -151,17 +153,17 @@ require_once '../templates/sidebar.php';
                         </div>
                     </div>
                     <div class="card-body p-4">
-                        <canvas id="chartGenero" style="max-height: 300px;"></canvas>
+                        <canvas id="chartGenero"></canvas>
                     </div>
                 </div>
             </div>
 
             <!-- Tipos de Exoneración -->
             <div class="col-lg-6">
-                <div class="card-advanced shadow-lg h-100" style="border: none; border-radius: 16px; overflow: hidden; transition: all 0.3s;">
-                    <div class="card-header-advanced" style="background: linear-gradient(135deg, #feca57 0%, #ff9ff3 100%); color: white; padding: 20px; border: none;">
+                <div class="card-advanced shadow-lg h-100">
+                    <div class="card-header-advanced header-exonerados">
                         <div class="d-flex justify-content-between align-items-center">
-                            <h3 class="mb-0" style="font-weight: 600; display: flex; align-items: center; gap: 10px;">
+                            <h3 class="mb-0">
                                 <i class="fas fa-medal"></i>
                                 Tipos de Exoneración
                             </h3>
@@ -171,17 +173,17 @@ require_once '../templates/sidebar.php';
                         </div>
                     </div>
                     <div class="card-body p-4">
-                        <canvas id="chartExonerados" style="max-height: 300px;"></canvas>
+                        <canvas id="chartExonerados"></canvas>
                     </div>
                 </div>
             </div>
 
             <!-- Estado de Documentos -->
             <div class="col-lg-6">
-                <div class="card-advanced shadow-lg h-100" style="border: none; border-radius: 16px; overflow: hidden; transition: all 0.3s;">
-                    <div class="card-header-advanced" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; padding: 20px; border: none;">
+                <div class="card-advanced shadow-lg h-100">
+                    <div class="card-header-advanced header-documentos">
                         <div class="d-flex justify-content-between align-items-center">
-                            <h3 class="mb-0" style="font-weight: 600; display: flex; align-items: center; gap: 10px;">
+                            <h3 class="mb-0">
                                 <i class="fas fa-file-alt"></i>
                                 Estado de Documentos
                             </h3>
@@ -191,7 +193,7 @@ require_once '../templates/sidebar.php';
                         </div>
                     </div>
                     <div class="card-body p-4">
-                        <canvas id="chartDocumentos" style="max-height: 300px;"></canvas>
+                        <canvas id="chartDocumentos"></canvas>
                     </div>
                 </div>
             </div>
@@ -200,7 +202,7 @@ require_once '../templates/sidebar.php';
         <!-- Accesos Rápidos -->
         <div class="row g-4">
             <div class="col-12">
-                <div class="card-advanced shadow-sm" style="border: none; border-radius: 16px; overflow: hidden;">
+                <div class="card-advanced shadow-sm">
                     <div class="card-header bg-light" style="padding: 20px; border: none;">
                         <h4 class="mb-0" style="font-weight: 600;">
                             <i class="fas fa-bolt text-warning"></i>
@@ -210,34 +212,34 @@ require_once '../templates/sidebar.php';
                     <div class="card-body p-4">
                         <div class="row g-3">
                             <div class="col-md-4">
-                                <a href="reportes_listado_postulantes.php" class="report-link-card" style="display: block; padding: 20px; background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%); border-radius: 12px; text-decoration: none; color: #333; transition: all 0.3s;">
+                                <a href="reportes_listado_postulantes.php" class="report-link-card link-postulantes">
                                     <div class="d-flex align-items-center gap-3">
                                         <i class="fas fa-file-alt fa-2x"></i>
                                         <div>
-                                            <strong style="display: block; font-size: 1.1rem;">Listado de Postulantes</strong>
-                                            <small style="opacity: 0.8;">Padrón completo</small>
+                                            <strong>Listado de Postulantes</strong>
+                                            <small>Padrón completo</small>
                                         </div>
                                     </div>
                                 </a>
                             </div>
                             <div class="col-md-4">
-                                <a href="reportes_inscripciones_programa.php" class="report-link-card" style="display: block; padding: 20px; background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%); border-radius: 12px; text-decoration: none; color: white; transition: all 0.3s;">
+                                <a href="reportes_inscripciones_programa.php" class="report-link-card link-programa">
                                     <div class="d-flex align-items-center gap-3">
                                         <i class="fas fa-chart-bar fa-2x"></i>
                                         <div>
-                                            <strong style="display: block; font-size: 1.1rem;">Por Programa</strong>
-                                            <small style="opacity: 0.9;">Análisis detallado</small>
+                                            <strong>Por Programa</strong>
+                                            <small>Análisis detallado</small>
                                         </div>
                                     </div>
                                 </a>
                             </div>
                             <div class="col-md-4">
-                                <a href="reportes_inscripciones_modalidad.php" class="report-link-card" style="display: block; padding: 20px; background: linear-gradient(135deg, #55efc4 0%, #00b894 100%); border-radius: 12px; text-decoration: none; color: white; transition: all 0.3s;">
+                                <a href="reportes_inscripciones_modalidad.php" class="report-link-card link-modalidad">
                                     <div class="d-flex align-items-center gap-3">
                                         <i class="fas fa-chart-pie fa-2x"></i>
                                         <div>
-                                            <strong style="display: block; font-size: 1.1rem;">Por Modalidad</strong>
-                                            <small style="opacity: 0.9;">Comparativas</small>
+                                            <strong>Por Modalidad</strong>
+                                            <small>Comparativas</small>
                                         </div>
                                     </div>
                                 </a>
@@ -251,8 +253,35 @@ require_once '../templates/sidebar.php';
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 let charts = {};
+
+// Mapeo de estadísticas
+const statsMapping = {
+    statPostulantes: 'Postulantes',
+    statInscripciones: 'Inscripciones',
+    statMatriculados: 'Matriculados',
+    statProgramas: 'Programas'
+};
+
+// Función de error visual
+function showError(message) {
+    if (typeof Swal !== 'undefined') {
+        Swal.fire({
+            icon: 'error',
+            title: 'Error al cargar datos',
+            text: message,
+            toast: true,
+            position: 'top-end',
+            timer: 3000,
+            showConfirmButton: false
+        });
+    } else {
+        console.error('Error:', message);
+    }
+}
 
 // Animación de números
 function animateValue(element, start, end, duration) {
@@ -294,8 +323,14 @@ async function loadEstados() {
     try {
         const res = await fetch('../controllers/reportesController.php', {
             method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
             body: 'action=inscripciones_por_estado'
         });
+        
+        if (!res.ok) throw new Error('Error en la respuesta del servidor');
+        
         const json = await res.json();
         
         if (json.data && json.data.length > 0) {
@@ -323,6 +358,7 @@ async function loadEstados() {
         }
     } catch (error) {
         console.error('Error loading estados:', error);
+        showError('No se pudieron cargar los estados de inscripción');
     }
 }
 
@@ -330,8 +366,14 @@ async function loadGeneros() {
     try {
         const res = await fetch('../controllers/reportesController.php', {
             method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
             body: 'action=inscripciones_por_genero'
         });
+        
+        if (!res.ok) throw new Error('Error en la respuesta del servidor');
+        
         const json = await res.json();
         
         if (json.data && json.data.length > 0) {
@@ -361,6 +403,7 @@ async function loadGeneros() {
         }
     } catch (error) {
         console.error('Error loading generos:', error);
+        showError('No se pudo cargar la distribución por género');
     }
 }
 
@@ -368,8 +411,14 @@ async function loadExonerados() {
     try {
         const res = await fetch('../controllers/reportesController.php', {
             method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
             body: 'action=exonerados_por_tipo'
         });
+        
+        if (!res.ok) throw new Error('Error en la respuesta del servidor');
+        
         const json = await res.json();
         
         if (json.data && json.data.length > 0) {
@@ -396,6 +445,7 @@ async function loadExonerados() {
         }
     } catch (error) {
         console.error('Error loading exonerados:', error);
+        showError('No se pudo cargar el reporte de exoneraciones');
     }
 }
 
@@ -403,8 +453,14 @@ async function loadDocumentos() {
     try {
         const res = await fetch('../controllers/reportesController.php', {
             method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
             body: 'action=documentos_estado'
         });
+        
+        if (!res.ok) throw new Error('Error en la respuesta del servidor');
+        
         const json = await res.json();
         
         if (json.data && json.data.length > 0) {
@@ -438,6 +494,7 @@ async function loadDocumentos() {
         }
     } catch (error) {
         console.error('Error loading documentos:', error);
+        showError('No se pudo cargar el estado de documentos');
     }
 }
 
@@ -445,22 +502,32 @@ async function loadEstadisticas() {
     try {
         const res = await fetch('../controllers/reportesController.php', {
             method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
             body: 'action=estadisticas_generales'
         });
+        
+        if (!res.ok) throw new Error('Error en la respuesta del servidor');
+        
         const json = await res.json();
         
         if (json.data) {
-            // Animar números
-            ['statPostulantes', 'statInscripciones', 'statMatriculados', 'statProgramas'].forEach((id, index) => {
+            // Animar números con mapeo explícito
+            Object.keys(statsMapping).forEach((id, index) => {
                 const element = document.getElementById(id);
-                const value = json.data[id.replace('stat', '')] || 0;
-                setTimeout(() => {
-                    animateValue(element, 0, value, 1500);
-                }, index * 200);
+                if (element) {
+                    const key = statsMapping[id];
+                    const value = json.data[key] || json.data[key.toLowerCase()] || 0;
+                    setTimeout(() => {
+                        animateValue(element, 0, value, 1500);
+                    }, index * 200);
+                }
             });
         }
     } catch (error) {
         console.error('Error loading estadisticas:', error);
+        showError('No se pudieron cargar las estadísticas generales');
     }
 }
 
@@ -474,8 +541,107 @@ function exportChart(type) {
     }
 }
 
-function exportarCompleto() {
-    alert('Función de exportación completa en desarrollo');
+async function exportarCompleto() {
+    // Mostrar loading
+    Swal.fire({
+        title: 'Generando PDF...',
+        html: 'Por favor espera mientras se genera el reporte completo',
+        allowOutsideClick: false,
+        didOpen: () => {
+            Swal.showLoading();
+        }
+    });
+    
+    try {
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF('p', 'mm', 'a4');
+        let yOffset = 20;
+        
+        // Título del reporte
+        pdf.setFontSize(20);
+        pdf.setTextColor(102, 126, 234);
+        pdf.text('Centro de Reportes - Análisis Completo', 105, yOffset, { align: 'center' });
+        
+        yOffset += 10;
+        pdf.setFontSize(10);
+        pdf.setTextColor(100);
+        pdf.text(`Generado: ${new Date().toLocaleString('es-ES')}`, 105, yOffset, { align: 'center' });
+        
+        yOffset += 15;
+        
+        // Capturar estadísticas como imágenes
+        const statsSection = document.querySelector('.stats-grid-advanced');
+        if (statsSection) {
+            const canvas = await html2canvas(statsSection, {
+                scale: 2,
+                backgroundColor: '#ffffff'
+            });
+            const imgData = canvas.toDataURL('image/png');
+            const imgWidth = 170;
+            const imgHeight = (canvas.height * imgWidth) / canvas.width;
+            pdf.addImage(imgData, 'PNG', 20, yOffset, imgWidth, imgHeight);
+            yOffset += imgHeight + 10;
+        }
+        
+        // Agregar gráficas como imágenes
+        const chartIds = ['chartEstado', 'chartGenero', 'chartExonerados', 'chartDocumentos'];
+        const chartTitles = [
+            'Estado de Inscripciones',
+            'Distribución por Género',
+            'Tipos de Exoneración',
+            'Estado de Documentos'
+        ];
+        
+        for (let i = 0; i < chartIds.length; i++) {
+            const chartCanvas = document.getElementById(chartIds[i]);
+            if (chartCanvas) {
+                // Agregar nueva página si es necesario
+                if (i > 0 && i % 2 === 0) {
+                    pdf.addPage();
+                    yOffset = 20;
+                }
+                
+                // Título del gráfico
+                pdf.setFontSize(12);
+                pdf.setTextColor(50);
+                pdf.text(chartTitles[i], 105, yOffset, { align: 'center' });
+                yOffset += 10;
+                
+                // Imagen del gráfico
+                const imgData = chartCanvas.toDataURL('image/png');
+                const imgWidth = 80;
+                const imgHeight = 60;
+                const xPos = (i % 2 === 0) ? 20 : 110;
+                pdf.addImage(imgData, 'PNG', xPos, yOffset, imgWidth, imgHeight);
+                
+                if (i % 2 === 1) {
+                    yOffset += imgHeight + 20;
+                }
+            }
+        }
+        
+        // Guardar PDF
+        const fileName = `reporte-completo-${new Date().toISOString().split('T')[0]}.pdf`;
+        pdf.save(fileName);
+        
+        // Cerrar loading y mostrar éxito
+        Swal.fire({
+            icon: 'success',
+            title: '¡PDF Generado!',
+            text: `El reporte se ha descargado como: ${fileName}`,
+            timer: 3000,
+            showConfirmButton: false
+        });
+        
+    } catch (error) {
+        console.error('Error generando PDF:', error);
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: 'No se pudo generar el PDF. Por favor inténtalo nuevamente.',
+            confirmButtonText: 'Entendido'
+        });
+    }
 }
 
 loadAllData();
@@ -504,36 +670,6 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<style>
-.gradient-1 {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-}
 
-.gradient-2 {
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-}
-
-.gradient-3 {
-    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-}
-
-.gradient-4 {
-    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
-}
-
-.card-advanced:hover {
-    transform: translateY(-5px);
-}
-
-@media (max-width: 768px) {
-    .page-header-advanced h1 {
-        font-size: 1.75rem !important;
-    }
-    
-    .stat-number-wrapper {
-        font-size: 2rem !important;
-    }
-}
-</style>
 
 <?php include '../templates/footer.php'; ?>
