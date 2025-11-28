@@ -1,0 +1,43 @@
+/* ============================================
+   MODALIDADES - ESTILOS ESPECÍFICOS
+   Extraído de configurar_modalidades.php
+   ============================================ */
+
+/* Cards básicos */
+.card {
+    border: none;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    border-radius: 0.5rem;
+}
+
+.card-header {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+    color: white;
+    border-radius: 0.5rem 0.5rem 0 0 !important;
+    border: none;
+}
+
+.table th {
+    border-top: none;
+    font-weight: 600;
+}
+
+.btn-group .btn {
+    margin-right: 2px;
+}
+
+.modal-header {
+    border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.small-box {
+    border-radius: 0.5rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.small-box .icon {
+    opacity: 0.3;
+}
+
+/* NOTA: Los estilos de layout, botones, stats, tablas ya están en gestion-premium.css */
+/* Solo mantenemos estilos específicos de modalidades aquí */

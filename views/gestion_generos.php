@@ -43,11 +43,10 @@ require_once '../templates/sidebar.php';
 
 <!-- CSS Premium para Gestión -->
 <link rel="stylesheet" href="<?= BASE_URL ?>css/gestion-premium.css">
-<link rel="stylesheet" href="<?= BASE_URL ?>css/gestion-generos-theme.css">
 
 <main class="main-content">
     <div class="content-wrapper">
-        <div class="page-header" style="background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);">
+        <div class="page-header">
             <div class="d-flex justify-content-between align-items-center flex-wrap">
                 <div class="flex-grow-1">
                     <h1 class="page-title">
@@ -199,93 +198,57 @@ require_once '../templates/sidebar.php';
     </div>
 </div>
 
-<script>
-let generoAEliminar = null;
-
-function limpiarFormulario() {
-    document.getElementById('generoForm').reset();
-    document.getElementById('genero_id').value = '';
-    document.getElementById('modalTitle').textContent = 'Nuevo Género';
-    document.getElementById('btnText').textContent = 'Guardar';
-}
-
-function editarGenero(id) {
-    fetch(`../controllers/generoController.php?action=get&id=${id}`)
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                const genero = data.genero;
-                document.getElementById('genero_id').value = genero.id;
-                document.getElementById('nombre').value = genero.nombre;
-                document.getElementById('descripcion').value = genero.descripcion || '';
-                document.getElementById('activo').value = genero.activo;
-                
-                document.getElementById('modalTitle').textContent = 'Editar Género';
-                document.getElementById('btnText').textContent = 'Actualizar';
-                
-                new bootstrap.Modal(document.getElementById('generoModal')).show();
-            } else {
-                alert('Error al cargar el género');
-            }
-        });
-}
-
-function eliminarGenero(id, nombre) {
-    generoAEliminar = id;
-    document.getElementById('generoNombre').textContent = nombre;
-    new bootstrap.Modal(document.getElementById('confirmModal')).show();
-}
-
-document.getElementById('confirmarEliminar').addEventListener('click', function() {
-    if (generoAEliminar) {
-        fetch('../controllers/generoController.php', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-            body: `action=delete&id=${generoAEliminar}`
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                alert('✅ ' + data.message);
-                location.reload();
-            } else {
-                alert('❌ ' + data.message);
-            }
-        });
-    }
-    bootstrap.Modal.getInstance(document.getElementById('confirmModal')).hide();
-});
-
-document.getElementById('generoForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    const formData = new FormData(this);
-    formData.append('action', document.getElementById('genero_id').value ? 'update' : 'create');
-    
-    fetch('../controllers/generoController.php', {
-        method: 'POST',
-        body: formData
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            alert('✅ ' + data.message);
-            bootstrap.Modal.getInstance(document.getElementById('generoModal')).hide();
-            setTimeout(() => location.reload(), 500);
-        } else {
-            alert('❌ ' + data.message);
-        }
-    });
-});
-
-$(document).ready(function() {
-    $('#generosTable').DataTable({
-        language: {url: 'https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'},
-        responsive: true,
-        order: [[0, 'asc']]
-    });
-});
-</script>
+<!-- Modal de Confirmación -->
+<div class="modal fade" id="confirmModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header modal-danger">
+                <h5 class="modal-title">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Confirmar Eliminación
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>¿Estás seguro de que deseas eliminar el género <strong id="generoNombre"></strong>?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-danger" id="confirmarEliminar">Eliminar</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <?php include '../templates/footer.php'; ?>
+
+<script src="<?= BASE_URL ?>js/gestion_crud.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    GestionCRUD.init({
+        tableId: 'generosTable',
+        modalId: 'generoModal',
+        formId: 'generoForm',
+        confirmModalId: 'confirmModal',
+        deleteNameSpanId: 'generoNombre',
+        controllerUrl: '../controllers/generoController.php',
+        idFieldId: 'genero_id',
+        titles: {
+            new: 'Nuevo Género',
+            edit: 'Editar Género'
+        },
+        mapDataToForm: function(data) {
+            document.getElementById('genero_id').value = data.id;
+            document.getElementById('nombre').value = data.nombre;
+            document.getElementById('descripcion').value = data.descripcion || '';
+            document.getElementById('activo').value = data.activo;
+        }
+    });
+
+    // Exponer funciones globalmente
+    window.limpiarFormulario = () => GestionCRUD.limpiarFormulario();
+    window.editarGenero = (id) => GestionCRUD.editar(id);
+    window.eliminarGenero = (id, nombre) => GestionCRUD.eliminar(id, nombre);
+});
+</script>
 

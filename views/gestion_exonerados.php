@@ -74,125 +74,128 @@ require_once '../templates/header.php';
 require_once '../templates/sidebar.php';
 ?>
 
-    <main class="main-content">
-        <div class="content-wrapper">
-            <!-- Page Header - Diseño Moderno Verde -->
-            <div class="page-header">
-                <div class="d-flex justify-content-between align-items-center flex-wrap">
-                    <div class="flex-grow-1">
-                        <h1 class="page-title">
-                            <i class="fas fa-medal"></i> 
-                            Gestión de Tipos de Exoneración
-                        </h1>
-                        <p class="page-subtitle">Administra los tipos de exoneración de pago disponibles</p>
-                    </div>
-                    <div class="d-flex gap-2 flex-shrink-0">
-                        <button class="btn btn-light" id="btnExportar" title="Exportar">
-                            <i class="fas fa-download"></i>
-                            <span class="btn-text d-none d-sm-inline">Exportar</span>
-                        </button>
-                        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exoneradoModal" onclick="limpiarFormulario()" title="Nuevo Tipo de Exoneración">
-                            <i class="fas fa-plus"></i>
-                            <span class="btn-text d-none d-sm-inline">Nuevo Tipo</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Cards de Estadísticas -->
-            <div class="stats-grid">
-                <div class="stats-card">
-                    <div class="stats-number"><?php echo count($exonerados); ?></div>
-                    <div class="stats-label">Total de Tipos</div>
-                </div>
-                <div class="stats-card">
-                    <div class="stats-number"><?php echo count(array_filter($exonerados, function($e) { return $e['activo'] == 1; })); ?></div>
-                    <div class="stats-label">Tipos Activos</div>
-                </div>
-                <div class="stats-card">
-                    <div class="stats-number"><?php echo array_sum($statsExonerados); ?></div>
-                    <div class="stats-label">Inscripciones Exoneradas</div>
-                </div>
-                <div class="stats-card">
-                    <div class="stats-number"><?php echo count(array_filter($exonerados, function($e) { return $e['descuento_porcentaje'] > 0; })); ?></div>
-                    <div class="stats-label">Con Descuento</div>
-                </div>
-            </div>
+<!-- CSS Premium para Gestión -->
+<link rel="stylesheet" href="<?= BASE_URL ?>css/gestion-premium.css">
 
-            <!-- Tabla de Tipos de Exoneración -->
-            <div class="card">
-                <div class="card-header">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <h3 class="card-title">
-                            <i class="fas fa-list"></i>
-                            Lista de Tipos de Exoneración
-                        </h3>
-                        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exoneradoModal" onclick="limpiarFormulario()">
-                            <i class="fas fa-plus"></i>
-                            Nuevo Tipo
-                        </button>
-                    </div>
+<main class="main-content">
+    <div class="content-wrapper">
+        <!-- Page Header - Diseño Moderno Verde -->
+        <div class="page-header">
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+                <div class="flex-grow-1">
+                    <h1 class="page-title">
+                        <i class="fas fa-medal"></i> 
+                        Gestión de Tipos de Exoneración
+                    </h1>
+                    <p class="page-subtitle">Administra los tipos de exoneración de pago disponibles</p>
                 </div>
-                <div class="card-body">
-                    <div class="table-container">
-                        <table class="table table-hover" id="exoneradosTable">
-                            <thead class="table-dark">
-                                <tr>
-                                    <th>Nombre</th>
-                                    <th>Descripción</th>
-                                    <th>Descuento (%)</th>
-                                    <th>Estado</th>
-                                    <th>Inscripciones</th>
-                                    <th>Acciones</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <?php foreach ($exonerados as $exonerado): ?>
-                                <tr>
-                                    <td>
-                                        <strong><?php echo htmlspecialchars($exonerado['nombre']); ?></strong>
-                                    </td>
-                                    <td>
-                                        <small class="text-muted"><?php echo htmlspecialchars($exonerado['descripcion'] ?? ''); ?></small>
-                                    </td>
-                                    <td>
-                                        <?php if ($exonerado['descuento_porcentaje'] > 0): ?>
-                                            <span class="badge bg-warning"><?php echo number_format($exonerado['descuento_porcentaje'], 2); ?>%</span>
-                                        <?php else: ?>
-                                            <span class="badge bg-info">100%</span>
-                                        <?php endif; ?>
-                                    </td>
-                                    <td>
-                                        <?php if (isset($exonerado['activo']) && $exonerado['activo'] == 1): ?>
-                                            <span class="badge bg-success">Activo</span>
-                                        <?php else: ?>
-                                            <span class="badge bg-secondary">Inactivo</span>
-                                        <?php endif; ?>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-primary"><?php echo isset($statsExonerados[$exonerado['id']]) ? $statsExonerados[$exonerado['id']] : 0; ?> inscripciones</span>
-                                    </td>
-                                    <td>
-                                        <div class="btn-group" role="group">
-                                            <button type="button" class="btn btn-sm btn-outline-info" 
-                                                    onclick="editarExonerado(<?php echo $exonerado['id']; ?>)">
-                                                <i class="fas fa-edit"></i>
-                                            </button>
-                                            <button type="button" class="btn btn-sm btn-outline-danger" 
-                                                    onclick="eliminarExonerado(<?php echo $exonerado['id']; ?>, '<?php echo htmlspecialchars($exonerado['nombre']); ?>')">
-                                                <i class="fas fa-trash"></i>
-                                            </button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <?php endforeach; ?>
-                            </tbody>
-                        </table>
-                    </div>
+                <div class="d-flex gap-2 flex-shrink-0">
+                    <button class="btn btn-light" id="btnExportar" title="Exportar">
+                        <i class="fas fa-download"></i>
+                        <span class="btn-text d-none d-sm-inline">Exportar</span>
+                    </button>
+                    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exoneradoModal" onclick="limpiarFormulario()" title="Nuevo Tipo de Exoneración">
+                        <i class="fas fa-plus"></i>
+                        <span class="btn-text d-none d-sm-inline">Nuevo Tipo</span>
+                    </button>
                 </div>
             </div>
         </div>
-    </main>
+        
+        <!-- Cards de Estadísticas -->
+        <div class="stats-grid">
+            <div class="stats-card">
+                <div class="stats-number"><?php echo count($exonerados); ?></div>
+                <div class="stats-label">Total de Tipos</div>
+            </div>
+            <div class="stats-card">
+                <div class="stats-number"><?php echo count(array_filter($exonerados, function($e) { return $e['activo'] == 1; })); ?></div>
+                <div class="stats-label">Tipos Activos</div>
+            </div>
+            <div class="stats-card">
+                <div class="stats-number"><?php echo array_sum($statsExonerados); ?></div>
+                <div class="stats-label">Inscripciones Exoneradas</div>
+            </div>
+            <div class="stats-card">
+                <div class="stats-number"><?php echo count(array_filter($exonerados, function($e) { return $e['descuento_porcentaje'] > 0; })); ?></div>
+                <div class="stats-label">Con Descuento</div>
+            </div>
+        </div>
+
+        <!-- Tabla de Tipos de Exoneración -->
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h3 class="card-title">
+                        <i class="fas fa-list"></i>
+                        Lista de Tipos de Exoneración
+                    </h3>
+                    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exoneradoModal" onclick="limpiarFormulario()">
+                        <i class="fas fa-plus"></i>
+                        Nuevo Tipo
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-container">
+                    <table class="table table-hover" id="exoneradosTable">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th>Descuento (%)</th>
+                                <th>Estado</th>
+                                <th>Inscripciones</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($exonerados as $exonerado): ?>
+                            <tr>
+                                <td>
+                                    <strong><?php echo htmlspecialchars($exonerado['nombre']); ?></strong>
+                                </td>
+                                <td>
+                                    <small class="text-muted"><?php echo htmlspecialchars($exonerado['descripcion'] ?? ''); ?></small>
+                                </td>
+                                <td>
+                                    <?php if ($exonerado['descuento_porcentaje'] > 0): ?>
+                                        <span class="badge bg-warning"><?php echo number_format($exonerado['descuento_porcentaje'], 2); ?>%</span>
+                                    <?php else: ?>
+                                        <span class="badge bg-info">100%</span>
+                                    <?php endif; ?>
+                                </td>
+                                <td>
+                                    <?php if (isset($exonerado['activo']) && $exonerado['activo'] == 1): ?>
+                                        <span class="badge bg-success">Activo</span>
+                                    <?php else: ?>
+                                        <span class="badge bg-secondary">Inactivo</span>
+                                    <?php endif; ?>
+                                </td>
+                                <td>
+                                    <span class="badge bg-primary"><?php echo isset($statsExonerados[$exonerado['id']]) ? $statsExonerados[$exonerado['id']] : 0; ?> inscripciones</span>
+                                </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <button type="button" class="btn btn-sm btn-outline-info" 
+                                                onclick="editarExonerado(<?php echo $exonerado['id']; ?>)">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger" 
+                                                onclick="eliminarExonerado(<?php echo $exonerado['id']; ?>, '<?php echo htmlspecialchars($exonerado['nombre']); ?>')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
 
 <!-- Modal para Agregar/Editar Tipo de Exoneración -->
 <div class="modal fade" id="exoneradoModal" tabindex="-1" aria-labelledby="exoneradoModalLabel" aria-hidden="true">
@@ -285,122 +288,36 @@ require_once '../templates/sidebar.php';
         </div>
     </div>
 </div>
-<script>
-let tipoAEliminar = null;
-
-function limpiarFormulario() {
-    document.getElementById('exoneradoForm').reset();
-    document.getElementById('tipo_id').value = '';
-    document.getElementById('modalTitle').textContent = 'Nuevo Tipo de Exoneración';
-    document.getElementById('btnText').textContent = 'Guardar Tipo';
-}
-
-function editarExonerado(id) {
-    fetch(`../controllers/tipoExoneracionController.php?action=get&id=${id}`)
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                const tipo = data.tipo;
-                document.getElementById('tipo_id').value = tipo.id;
-                document.getElementById('nombre').value = tipo.nombre;
-                document.getElementById('descripcion').value = tipo.descripcion || '';
-                document.getElementById('descuento_porcentaje').value = tipo.descuento_porcentaje || 0;
-                document.getElementById('activo').value = tipo.activo !== undefined ? tipo.activo : 1;
-                
-                document.getElementById('modalTitle').textContent = 'Editar Tipo de Exoneración';
-                document.getElementById('btnText').textContent = 'Actualizar Tipo';
-                
-                new bootstrap.Modal(document.getElementById('exoneradoModal')).show();
-            } else {
-                alert('Error al cargar el tipo de exoneración');
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            alert('Error al cargar el tipo de exoneración');
-        });
-}
-
-function eliminarExonerado(id, nombre) {
-    tipoAEliminar = id;
-    document.getElementById('exoneradoNombre').textContent = nombre;
-    new bootstrap.Modal(document.getElementById('confirmModal')).show();
-}
-
-document.getElementById('confirmarEliminar').addEventListener('click', function() {
-    if (tipoAEliminar) {
-        fetch('../controllers/tipoExoneracionController.php', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-            },
-            body: `action=delete&id=${tipoAEliminar}`
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                alert('✅ ' + data.message);
-                location.reload();
-            } else {
-                alert('❌ Error: ' + data.message);
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            alert('❌ Error al eliminar el tipo de exoneración');
-        });
-    }
-    bootstrap.Modal.getInstance(document.getElementById('confirmModal')).hide();
-});
-
-document.getElementById('exoneradoForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    const formData = new FormData(this);
-    const isUpdate = document.getElementById('tipo_id').value ? true : false;
-    formData.append('action', isUpdate ? 'update' : 'create');
-    
-    const submitBtn = this.querySelector('button[type="submit"]');
-    const originalText = submitBtn.innerHTML;
-    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Guardando...';
-    submitBtn.disabled = true;
-    
-    fetch('../controllers/tipoExoneracionController.php', {
-        method: 'POST',
-        body: formData
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            alert('✅ ' + data.message);
-            bootstrap.Modal.getInstance(document.getElementById('exoneradoModal')).hide();
-            setTimeout(() => {
-                window.location.reload();
-            }, 500);
-        } else {
-            alert('❌ Error: ' + (data.message || 'Error al guardar el tipo de exoneración'));
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        alert('❌ Error de conexión al guardar el tipo de exoneración');
-    })
-    .finally(() => {
-        submitBtn.innerHTML = originalText;
-        submitBtn.disabled = false;
-    });
-});
-
-// Inicializar DataTable
-$(document).ready(function() {
-    $('#exoneradosTable').DataTable({
-        language: {
-            url: 'https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'
-        },
-        responsive: true,
-        order: [[0, 'asc']]
-    });
-});
-</script>
 
 <?php include '../templates/footer.php'; ?>
+
+<script src="<?= BASE_URL ?>js/gestion_crud.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    GestionCRUD.init({
+        tableId: 'exoneradosTable',
+        modalId: 'exoneradoModal',
+        formId: 'exoneradoForm',
+        confirmModalId: 'confirmModal',
+        deleteNameSpanId: 'exoneradoNombre',
+        controllerUrl: '../controllers/tipoExoneracionController.php',
+        idFieldId: 'tipo_id',
+        titles: {
+            new: 'Nuevo Tipo de Exoneración',
+            edit: 'Editar Tipo de Exoneración'
+        },
+        mapDataToForm: function(data) {
+            document.getElementById('tipo_id').value = data.id;
+            document.getElementById('nombre').value = data.nombre;
+            document.getElementById('descripcion').value = data.descripcion || '';
+            document.getElementById('descuento_porcentaje').value = data.descuento_porcentaje || 0;
+            document.getElementById('activo').value = data.activo !== undefined ? data.activo : 1;
+        }
+    });
+
+    // Exponer funciones globalmente
+    window.limpiarFormulario = () => GestionCRUD.limpiarFormulario();
+    window.editarExonerado = (id) => GestionCRUD.editar(id);
+    window.eliminarExonerado = (id, nombre) => GestionCRUD.eliminar(id, nombre);
+});
+</script>

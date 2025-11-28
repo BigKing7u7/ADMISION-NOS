@@ -43,11 +43,10 @@ require_once '../templates/sidebar.php';
 
 <!-- CSS Premium para Gestión -->
 <link rel="stylesheet" href="<?= BASE_URL ?>css/gestion-premium.css">
-<link rel="stylesheet" href="<?= BASE_URL ?>css/gestion-documentos-theme.css">
 
 <main class="main-content">
     <div class="content-wrapper">
-        <div class="page-header" style="background: linear-gradient(135deg, #6f42c1 0%, #5a32a3 100%);">
+        <div class="page-header">
             <div class="d-flex justify-content-between align-items-center flex-wrap">
                 <div class="flex-grow-1">
                     <h1 class="page-title">
@@ -232,95 +231,36 @@ require_once '../templates/sidebar.php';
     </div>
 </div>
 
-<script>
-let documentoAEliminar = null;
-
-function limpiarFormulario() {
-    document.getElementById('documentoForm').reset();
-    document.getElementById('documento_id').value = '';
-    document.getElementById('modalTitle').textContent = 'Nuevo Documento';
-    document.getElementById('btnText').textContent = 'Guardar';
-}
-
-function editarDocumento(id) {
-    fetch(`../controllers/documentoController.php?action=get&id=${id}`)
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                const doc = data.documento;
-                document.getElementById('documento_id').value = doc.id;
-                document.getElementById('nombre_doc').value = doc.nombre_doc;
-                document.getElementById('descripcion').value = doc.descripcion || '';
-                document.getElementById('obligatorio').value = doc.obligatorio;
-                document.getElementById('orden').value = doc.orden;
-                document.getElementById('activo').value = doc.activo;
-                
-                document.getElementById('modalTitle').textContent = 'Editar Documento';
-                document.getElementById('btnText').textContent = 'Actualizar';
-                
-                new bootstrap.Modal(document.getElementById('documentoModal')).show();
-            } else {
-                alert('Error al cargar el documento');
-            }
-        });
-}
-
-function eliminarDocumento(id, nombre) {
-    documentoAEliminar = id;
-    document.getElementById('documentoNombre').textContent = nombre;
-    new bootstrap.Modal(document.getElementById('confirmModal')).show();
-}
-
-document.getElementById('confirmarEliminar').addEventListener('click', function() {
-    if (documentoAEliminar) {
-        fetch('../controllers/documentoController.php', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-            body: `action=delete&id=${documentoAEliminar}`
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                alert('✅ ' + data.message);
-                location.reload();
-            } else {
-                alert('❌ ' + data.message);
-            }
-        });
-    }
-    bootstrap.Modal.getInstance(document.getElementById('confirmModal')).hide();
-});
-
-document.getElementById('documentoForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    const formData = new FormData(this);
-    formData.append('action', document.getElementById('documento_id').value ? 'update' : 'create');
-    
-    fetch('../controllers/documentoController.php', {
-        method: 'POST',
-        body: formData
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            alert('✅ ' + data.message);
-            bootstrap.Modal.getInstance(document.getElementById('documentoModal')).hide();
-            setTimeout(() => location.reload(), 500);
-        } else {
-            alert('❌ ' + data.message);
-        }
-    });
-});
-
-$(document).ready(function() {
-    $('#documentosTable').DataTable({
-        language: {url: 'https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'},
-        responsive: true,
-        order: [[0, 'asc']]
-    });
-});
-</script>
-
 <?php include '../templates/footer.php'; ?>
 
+<script src="<?= BASE_URL ?>js/gestion_crud.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    GestionCRUD.init({
+        tableId: 'documentosTable',
+        modalId: 'documentoModal',
+        formId: 'documentoForm',
+        confirmModalId: 'confirmModal',
+        deleteNameSpanId: 'documentoNombre',
+        controllerUrl: '../controllers/documentoController.php',
+        idFieldId: 'documento_id',
+        titles: {
+            new: 'Nuevo Documento',
+            edit: 'Editar Documento'
+        },
+        mapDataToForm: function(data) {
+            document.getElementById('documento_id').value = data.id;
+            document.getElementById('nombre_doc').value = data.nombre_doc;
+            document.getElementById('descripcion').value = data.descripcion || '';
+            document.getElementById('obligatorio').value = data.obligatorio;
+            document.getElementById('orden').value = data.orden;
+            document.getElementById('activo').value = data.activo;
+        }
+    });
+
+    // Exponer funciones globalmente
+    window.limpiarFormulario = () => GestionCRUD.limpiarFormulario();
+    window.editarDocumento = (id) => GestionCRUD.editar(id);
+    window.eliminarDocumento = (id, nombre) => GestionCRUD.eliminar(id, nombre);
+});
+</script>

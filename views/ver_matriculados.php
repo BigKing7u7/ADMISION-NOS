@@ -2,11 +2,13 @@
 require_once '../config.php';
 require_once '../includes/check_roles.php';
 require_once '../auth/check_session.php';
+require_once '../includes/view_helpers.php';
 
 if (!isset($dbh)) {
   require_once '../includes/dbconnection.php';
 }
 
+// Validación de roles (centralizada en check_roles.php, pero mantenemos doble check por seguridad si se requiere)
 $rol = $_SESSION['rol'] ?? null;
 if (!$rol || !in_array($rol, ['admin', 'secretaria', 'verificador'])) {
   header('Location: ../auth/login.php');
@@ -21,12 +23,12 @@ require_once '../templates/header.php';
 require_once '../templates/sidebar.php';
 ?>
 
-<!-- CSS Consolidado para Vistas de Datos -->
+<!-- CSS Consolidado -->
 <link rel="stylesheet" href="<?= BASE_URL ?>css/data-views.css">
-<!-- CSS Premium para Ver Matriculados -->
+<!-- CSS Premium Específico (si aún es necesario) y Overrides -->
 <link rel="stylesheet" href="<?= BASE_URL ?>css/ver_matriculados_premium.css">
-<!-- CSS REAL para TABLA Vacantes -->
 <link rel="stylesheet" href="<?= BASE_URL ?>css/ver_matriculados_tabla.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>css/optimization_overrides.css">
 
 <main class="main-content" id="mainContent">
   <div class="content-wrapper">
@@ -189,17 +191,18 @@ require_once '../templates/sidebar.php';
 </main>
 
 <!-- ====== MODALES ====== -->
+
 <!-- Ver Matriculado -->
 <div class="modal fade" id="viewMatriculadoModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">
+    <div class="modal-content modal-premium-content">
+      <div class="modal-header modal-premium-header">
+        <h5 class="modal-title modal-premium-title">
           <i class="fas fa-user-graduate me-2"></i> Detalles del Matriculado
         </h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
       </div>
-      <div class="modal-body" id="viewMatriculadoModalBody"></div>
+      <div class="modal-body modal-premium-body" id="viewMatriculadoModalBody"></div>
     </div>
   </div>
 </div>
@@ -207,14 +210,14 @@ require_once '../templates/sidebar.php';
 <!-- Documentos -->
 <div class="modal fade" id="documentsModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-xl modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">
+    <div class="modal-content modal-premium-content">
+      <div class="modal-header modal-premium-header">
+        <h5 class="modal-title modal-premium-title">
           <i class="fas fa-folder-open me-2"></i> Documentos del Matriculado
         </h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
       </div>
-      <div class="modal-body" id="documentsModalBody"></div>
+      <div class="modal-body modal-premium-body" id="documentsModalBody"></div>
     </div>
   </div>
 </div>
@@ -222,22 +225,22 @@ require_once '../templates/sidebar.php';
 <!-- Columnas -->
 <div class="modal fade" id="columnasModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content" style="border:none;border-radius:20px;box-shadow:0 25px 50px rgba(0,0,0,.15);overflow:hidden;">
-      <div class="modal-header modal-info">
-        <h5 class="modal-title">
+    <div class="modal-content modal-premium-content">
+      <div class="modal-header modal-premium-header modal-info">
+        <h5 class="modal-title modal-premium-title">
           <i class="fas fa-columns me-2"></i>
           Configurar Columnas
         </h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
       </div>
 
-      <div class="modal-body" style="padding:28px;background:linear-gradient(135deg,#f8fafc 0%,#f1f5f9 100%);">
+      <div class="modal-body modal-premium-body">
         <h6 class="fw-bold text-dark mb-2"><i class="fas fa-eye me-2"></i>Columnas visibles</h6>
         <p class="text-muted mb-3">Las columnas marcadas como <b>Siempre visible</b> no se pueden ocultar por seguridad.</p>
         <div id="columnasCheckboxes" class="row g-3"><!-- generado por JS --></div>
       </div>
 
-      <div class="modal-footer" style="background:#fff;border-top:1px solid #e5e7eb;padding:18px 24px;">
+      <div class="modal-footer modal-premium-footer">
         <div class="d-flex justify-content-between align-items-center w-100">
           <small class="text-muted">
             <i class="fas fa-info-circle me-1"></i> Los cambios se aplican inmediatamente
@@ -259,17 +262,15 @@ require_once '../templates/sidebar.php';
 
 <?php include '../templates/footer.php'; ?>
 
-<!-- JS propio -->
+<!-- JS -->
+<script src="../js/view_helpers.js"></script>
 <script src="../js/ver_matriculadosAJAX.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  // Tooltips
-  if (window.bootstrap && typeof bootstrap.Tooltip === 'function') {
-    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
-  }
   // Inicializar lógica de la página
   if (window.matriculadosManager && typeof matriculadosManager.init === 'function') {
     matriculadosManager.init();
+    
     // Decorado opcional de chips una vez renderizado
     document.addEventListener('vacantes:render', () => {
       document.querySelectorAll('#programasTable td:nth-child(2) span,'+
