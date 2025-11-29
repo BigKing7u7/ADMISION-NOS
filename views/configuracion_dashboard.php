@@ -37,21 +37,23 @@ require_once '../templates/header.php';
 require_once '../templates/sidebar.php';
 ?>
 
+<link rel="stylesheet" href="../css/configuracion-premium.css">
+
 <main class="main-content">
     <div class="content-wrapper">
         <!-- Hero Header -->
-        <div class="page-header-advanced" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); color: white; padding: 48px; border-radius: 20px; margin-bottom: 40px; box-shadow: 0 20px 60px rgba(139, 92, 246, 0.4); position: relative; overflow: hidden;">
-            <div class="position-absolute top-0 end-0 opacity-25" style="width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%); transform: translate(30%, -30%);"></div>
+        <div class="page-header-advanced gradient-purple">
+            <div class="header-decoration"></div>
             
             <div class="row align-items-center position-relative">
                 <div class="col-lg-8">
                     <div class="d-flex align-items-center gap-3 mb-3">
-                        <div class="icon-wrapper" style="width: 70px; height: 70px; background: rgba(255,255,255,0.2); border-radius: 16px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px);">
+                        <div class="icon-wrapper">
                             <i class="fas fa-cogs fa-2x"></i>
                         </div>
                         <div>
-                            <h1 class="mb-1" style="font-size: 2.5rem; font-weight: 800;">Centro de Configuración</h1>
-                            <p class="mb-0 opacity-90" style="font-size: 1.15rem;">Administración y control del sistema</p>
+                            <h1 class="mb-1">Centro de Configuración</h1>
+                            <p class="mb-0 opacity-90">Administración y  control del sistema</p>
                         </div>
                     </div>
                 </div>
@@ -67,57 +69,57 @@ require_once '../templates/sidebar.php';
         <!-- Estadísticas Principales -->
         <div class="row g-4 mb-4">
             <div class="col-lg-3 col-md-6">
-                <div class="stat-card text-white shadow-lg h-100" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed); border-radius: 16px; overflow: hidden;">
+                <div class="stat-card gradient-purple text-white shadow-lg h-100">
                     <div class="p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div style="width: 60px; height: 60px; background: rgba(255,255,255,0.25); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <div class="stat-icon-wrapper">
                                 <i class="fas fa-users fa-2x"></i>
                             </div>
                         </div>
-                        <div style="font-size: 2.5rem; font-weight: 800;" id="statUsuarios"><?php echo $stats['usuarios_activos'] ?? 0; ?> / <?php echo $stats['total_usuarios'] ?? 0; ?></div>
-                        <div style="opacity: 0.9; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.5px;">Usuarios Activos</div>
+                        <div class="stat-number" id="statUsuarios"><?php echo $stats['usuarios_activos'] ?? 0; ?> / <?php echo $stats['total_usuarios'] ?? 0; ?></div>
+                        <div class="stat-label">Usuarios Activos</div>
                     </div>
                 </div>
             </div>
             
             <div class="col-lg-3 col-md-6">
-                <div class="stat-card text-white shadow-lg h-100" style="background: linear-gradient(135deg, #3b82f6, #2563eb); border-radius: 16px; overflow: hidden;">
+                <div class="stat-card gradient-blue text-white shadow-lg h-100">
                     <div class="p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div style="width: 60px; height: 60px; background: rgba(255,255,255,0.25); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <div class="stat-icon-wrapper">
                                 <i class="fas fa-graduation-cap fa-2x"></i>
                             </div>
                         </div>
-                        <div style="font-size: 2.5rem; font-weight: 800;" id="statProgramas"><?php echo $stats['programas_activos'] ?? 0; ?> / <?php echo $stats['total_programas'] ?? 0; ?></div>
-                        <div style="opacity: 0.9; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.5px;">Programas Activos</div>
+                        <div class="stat-number" id="statProgramas"><?php echo $stats['programas_activos'] ?? 0; ?> / <?php echo $stats['total_programas'] ?? 0; ?></div>
+                        <div class="stat-label">Programas Activos</div>
                     </div>
                 </div>
             </div>
             
             <div class="col-lg-3 col-md-6">
-                <div class="stat-card text-white shadow-lg h-100" style="background: linear-gradient(135deg, #22c55e, #16a34a); border-radius: 16px; overflow: hidden;">
+                <div class="stat-card gradient-green text-white shadow-lg h-100">
                     <div class="p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div style="width: 60px; height: 60px; background: rgba(255,255,255,0.25); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <div class="stat-icon-wrapper">
                                 <i class="fas fa-file-contract fa-2x"></i>
                             </div>
                         </div>
-                        <div style="font-size: 2.5rem; font-weight: 800;" id="statInscripciones"><?php echo $stats['total_inscripciones'] ?? 0; ?></div>
-                        <div style="opacity: 0.9; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.5px;">Total Inscripciones</div>
+                        <div class="stat-number" id="statInscripciones"><?php echo $stats['total_inscripciones'] ?? 0; ?></div>
+                        <div class="stat-label">Total Inscripciones</div>
                     </div>
                 </div>
             </div>
             
             <div class="col-lg-3 col-md-6">
-                <div class="stat-card text-white shadow-lg h-100" style="background: linear-gradient(135deg, #f59e0b, #d97706); border-radius: 16px; overflow: hidden;">
+                <div class="stat-card gradient-orange text-white shadow-lg h-100">
                     <div class="p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div style="width: 60px; height: 60px; background: rgba(255,255,255,0.25); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <div class="stat-icon-wrapper">
                                 <i class="fas fa-user-graduate fa-2x"></i>
                             </div>
                         </div>
-                        <div style="font-size: 2.5rem; font-weight: 800;" id="statMatriculados"><?php echo $stats['matriculados'] ?? 0; ?></div>
-                        <div style="opacity: 0.9; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.5px;">Matriculados</div>
+                        <div class="stat-number" id="statMatriculados"><?php echo $stats['matriculados'] ?? 0; ?></div>
+                        <div class="stat-label">Matriculados</div>
                     </div>
                 </div>
             </div>
@@ -126,8 +128,8 @@ require_once '../templates/sidebar.php';
         <!-- Información del Sistema -->
         <div class="row g-4 mb-4">
             <div class="col-lg-6">
-                <div class="card-advanced shadow-lg h-100" style="border: none; border-radius: 16px; overflow: hidden;">
-                    <div class="card-header" style="background: linear-gradient(135deg, #06b6d4, #0891b2); color: white; padding: 20px; border: none;">
+                <div class="card-advanced shadow-lg h-100">
+                    <div class="card-header gradient-cyan">
                         <h3 class="mb-0">
                             <i class="fas fa-server"></i>
                             Información del Servidor
@@ -165,8 +167,8 @@ require_once '../templates/sidebar.php';
             </div>
 
             <div class="col-lg-6">
-                <div class="card-advanced shadow-lg h-100" style="border: none; border-radius: 16px; overflow: hidden;">
-                    <div class="card-header" style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 20px; border: none;">
+                <div class="card-advanced shadow-lg h-100">
+                    <div class="card-header gradient-green">
                         <h3 class="mb-0">
                             <i class="fas fa-check-circle"></i>
                             Estado del Sistema
@@ -217,7 +219,7 @@ require_once '../templates/sidebar.php';
         <!-- Accesos Rápidos -->
         <div class="row g-4">
             <div class="col-12">
-                <div class="card-advanced shadow-sm" style="border: none; border-radius: 16px; overflow: hidden;">
+                <div class="card-advanced shadow-sm">
                     <div class="card-header bg-light" style="padding: 20px; border: none;">
                         <h4 class="mb-0" style="font-weight: 600;">
                             <i class="fas fa-bolt text-primary"></i>
@@ -302,33 +304,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<style>
-.stat-card {
-    transition: transform 0.3s;
-}
 
-.card-advanced:hover {
-    transform: translateY(-5px);
-}
-
-@media (max-width: 768px) {
-    .page-header-advanced h1 {
-        font-size: 1.75rem !important;
-    }
-    
-    .stat-card {
-        font-size: 2rem !important;
-    }
-}
-
-.page-header-advanced {
-    position: relative;
-}
-
-.icon-wrapper {
-    backdrop-filter: blur(10px);
-}
-</style>
 
 <?php include '../templates/footer.php'; ?>
 

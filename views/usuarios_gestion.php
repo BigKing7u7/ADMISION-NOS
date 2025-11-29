@@ -13,21 +13,23 @@ require_once '../templates/header.php';
 require_once '../templates/sidebar.php';
 ?>
 
+<link rel="stylesheet" href="../css/configuracion-premium.css">
+
 <main class="main-content">
     <div class="content-wrapper">
         <!-- Header -->
-        <div class="page-header-advanced" style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); color: white; padding: 48px; border-radius: 20px; margin-bottom: 40px; box-shadow: 0 20px 60px rgba(6, 182, 212, 0.4); position: relative; overflow: hidden;">
-            <div class="position-absolute top-0 end-0 opacity-25" style="width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%); transform: translate(30%, -30%);"></div>
+        <div class="page-header-advanced gradient-cyan">
+            <div class="header-decoration"></div>
             
             <div class="row align-items-center position-relative">
                 <div class="col-lg-8">
                     <div class="d-flex align-items-center gap-3">
-                        <div class="icon-wrapper" style="width: 70px; height: 70px; background: rgba(255,255,255,0.2); border-radius: 16px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px);">
+                        <div class="icon-wrapper">
                             <i class="fas fa-users-cog fa-2x"></i>
                         </div>
                         <div>
-                            <h1 class="mb-1" style="font-size: 2.5rem; font-weight: 800;">Gestión de Usuarios</h1>
-                            <p class="mb-0 opacity-90" style="font-size: 1.15rem;">Administrar cuentas del sistema</p>
+                            <h1 class="mb-1">Gestión de Usuarios</h1>
+                            <p class="mb-0 opacity-90">Administrar cuentas del sistema</p>
                         </div>
                     </div>
                 </div>
@@ -43,7 +45,7 @@ require_once '../templates/sidebar.php';
         <!-- Estadísticas -->
         <div class="row g-3 mb-4">
             <div class="col-md-3">
-                <div class="card shadow-sm text-white" style="background: linear-gradient(135deg, #06b6d4, #0891b2); border-radius: 12px;">
+                <div class="stat-card gradient-cyan text-white shadow-sm">
                     <div class="card-body text-center">
                         <i class="fas fa-users fa-2x mb-2 opacity-50"></i>
                         <div class="h4 mb-0" id="statTotal">0</div>
@@ -52,7 +54,7 @@ require_once '../templates/sidebar.php';
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card shadow-sm text-white" style="background: linear-gradient(135deg, #10b981, #059669); border-radius: 12px;">
+                <div class="stat-card gradient-green text-white shadow-sm">
                     <div class="card-body text-center">
                         <i class="fas fa-user-check fa-2x mb-2 opacity-50"></i>
                         <div class="h4 mb-0" id="statActivos">0</div>
@@ -61,7 +63,7 @@ require_once '../templates/sidebar.php';
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card shadow-sm text-white" style="background: linear-gradient(135deg, #f59e0b, #d97706); border-radius: 12px;">
+                <div class="stat-card gradient-orange text-white shadow-sm">
                     <div class="card-body text-center">
                         <i class="fas fa-toggle-on fa-2x mb-2 opacity-50"></i>
                         <div class="h4 mb-0" id="statHabilitados">0</div>
@@ -70,7 +72,7 @@ require_once '../templates/sidebar.php';
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card shadow-sm text-white" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed); border-radius: 12px;">
+                <div class="stat-card gradient-purple text-white shadow-sm">
                     <div class="card-body text-center">
                         <i class="fas fa-user-shield fa-2x mb-2 opacity-50"></i>
                         <div class="h4 mb-0" id="statAdmins">0</div>
@@ -81,8 +83,8 @@ require_once '../templates/sidebar.php';
         </div>
 
         <!-- Tabla -->
-        <div class="card shadow-sm" style="border: none; border-radius: 16px;">
-            <div class="card-header" style="background: #343a40; color: white; padding: 20px; border-radius: 16px 16px 0 0;">
+        <div class="card-advanced shadow-sm">
+            <div class="card-header bg-dark text-white">
                 <h3 class="mb-0">
                     <i class="fas fa-table"></i>
                     Lista de Usuarios
@@ -355,14 +357,6 @@ function resetPassword(id) {
 }
 </script>
 
-<style>
-.page-header-advanced {
-    position: relative;
-}
 
-.icon-wrapper {
-    backdrop-filter: blur(10px);
-}
-</style>
 
 <?php include '../templates/footer.php'; ?>

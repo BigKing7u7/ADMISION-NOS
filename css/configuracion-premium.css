@@ -1,0 +1,442 @@
+/* ============================================
+   DISEÑO PREMIUM - MÓDULO CONFIGURACIÓN
+   Dark Mode Completo + Responsive Optimizado
+   ============================================ */
+
+/* ========== VARIABLES CSS ========== */
+:root {
+    /* Configuración - Light Mode */
+    --config-bg-primary: #ffffff;
+    --config-text-primary: #1f2937;
+    --config-text-secondary: #6b7280;
+    --config-border: rgba(0, 0, 0, 0.1);
+    --config-shadow: rgba(0, 0, 0, 0.1);
+    --config-card-bg: #ffffff;
+}
+
+[data-theme="dark"] {
+    /* Configuración - Dark Mode */
+    --config-bg-primary: #0f172a;
+    --config-text-primary: #f1f5f9;
+    --config-text-secondary: #94a3b8;
+    --config-border: rgba(255, 255, 255, 0.1);
+    --config-shadow: rgba(0, 0, 0, 0.3);
+    --config-card-bg: #1e293b;
+}
+
+/* ========== PAGE HEADER ADVANCED ========== */
+.page-header-advanced {
+    color: white;
+    padding: 48px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.page-header-advanced.gradient-purple {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    box-shadow: 0 20px 60px rgba(139, 92, 246, 0.4);
+}
+
+.page-header-advanced.gradient-cyan {
+    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+    box-shadow: 0 20px 60px rgba(6, 182, 212, 0.4);
+}
+
+.page-header-advanced .header-decoration {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    transform: translate(30%, -30%);
+    opacity: 0.25;
+}
+
+.page-header-advanced .icon-wrapper {
+    width: 70px;
+    height: 70px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+}
+
+.page-header-advanced h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.page-header-advanced p {
+    font-size: 1.15rem;
+    margin-bottom: 0;
+    opacity: 0.9;
+}
+
+/* ========== STAT CARDS ========== */
+.stat-card {
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.stat-label {
+    opacity: 0.9;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Gradientes para stat cards */
+.gradient-purple {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+.gradient-cyan {
+    background: linear-gradient(135deg, #06b6d4, #0891b2);
+}
+
+.gradient-blue {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+}
+
+.gradient-green {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+.gradient-orange {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+/* ========== CARD ADVANCED ========== */
+.card-advanced {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--config-card-bg);
+}
+
+.card-advanced .card-header {
+    color: white;
+    padding: 20px;
+    border: none;
+}
+
+.card-advanced .card-header.gradient-cyan {
+    background: linear-gradient(135deg, #06b6d4, #0891b2);
+}
+
+.card-advanced .card-header h3 {
+    margin-bottom: 0;
+}
+
+/* ========== SYSTEM STATUS GRID ========== */
+.system-status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.status-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--config-card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--config-border);
+    transition: all 0.3s ease;
+}
+
+.status-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--config-shadow);
+}
+
+.status-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.status-icon.success {
+    background: rgba(34, 197, 94, 0.1);
+    color: #22c55e;
+}
+
+.status-icon.warning {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+}
+
+.status-icon.info {
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+}
+
+.status-info {
+    flex: 1;
+}
+
+.status-title {
+    font-size: 0.875rem;
+    color: var(--config-text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.status-value {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--config-text-primary);
+}
+
+/* ========== CONFIG TABS ========== */
+.config-tabs {
+    margin-bottom: 2rem;
+}
+
+.config-tabs .nav-tabs {
+    border-bottom: 2px solid var(--config-border);
+    margin-bottom: 2rem;
+}
+
+.config-tabs .nav-link {
+    border: none;
+    color: var(--config-text-secondary);
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.config-tabs .nav-link:hover {
+    color: var(--config-text-primary);
+    background: rgba(139, 92, 246, 0.05);
+}
+
+.config-tabs .nav-link.active {
+    color: #8b5cf6;
+    background: transparent;
+    border-bottom-color: #8b5cf6;
+}
+
+.config-tabs .nav-link i {
+    margin-right: 0.5rem;
+}
+
+/* ========== CONFIG SECTIONS ========== */
+.config-section {
+    background: var(--config-card-bg);
+    padding: 2rem;
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--config-border);
+}
+
+.config-section h3 {
+    color: var(--config-text-primary);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.config-section h3 i {
+    color: #8b5cf6;
+}
+
+.config-form .form-label {
+    color: var(--config-text-primary);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.config-form .form-control,
+.config-form .form-select {
+    background: var(--config-bg-primary);
+    border: 2px solid var(--config-border);
+    color: var(--config-text-primary);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+}
+
+.config-form .form-control:focus,
+.config-form .form-select:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+}
+
+/* ========== LOADING OVERLAY ========== */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.loading-message {
+    margin-top: 1rem;
+    color: white;
+    font-size: 1.125rem;
+}
+
+/* ========== PAGE HEADER (configuracion_general.php) ========== */
+.page-header {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+.page-header .page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.page-header .page-title i {
+    font-size: 2rem;
+}
+
+.page-header .page-subtitle {
+    margin-top: 0.5rem;
+    opacity: 0.9;
+}
+
+/* ========== DARK MODE OVERRIDES ========== */
+[data-theme="dark"] .page-header-advanced.gradient-purple {
+    box-shadow: 0 20px 60px rgba(139, 92, 246, 0.2);
+}
+
+[data-theme="dark"] .page-header-advanced.gradient-cyan {
+    box-shadow: 0 20px 60px rgba(6, 182, 212, 0.2);
+}
+
+[data-theme="dark"] .card-advanced {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .stat-card {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .page-header-advanced {
+        padding: 32px 24px;
+    }
+
+    .page-header-advanced h1 {
+        font-size: 1.75rem !important;
+    }
+
+    .page-header-advanced .icon-wrapper {
+        width: 56px;
+        height: 56px;
+    }
+
+    .stat-number {
+        font-size: 1.75rem !important;
+    }
+
+    .system-status-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .config-tabs .nav-link {
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+    }
+
+    .config-section {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .page-header-advanced {
+        padding: 24px 16px;
+    }
+
+    .page-header-advanced h1 {
+        font-size: 1.5rem !important;
+    }
+
+    .stat-number {
+        font-size: 1.5rem !important;
+    }
+
+    .page-header {
+        padding: 1.5rem;
+    }
+
+    .config-tabs .nav-link {
+        padding: 0.5rem 0.75rem;
+    }
+}
+
+/* ========== UTILITIES ========== */
+.shadow-lg {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+}
+
+[data-theme="dark"] .shadow-lg {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2) !important;
+}
+
+.shadow-sm {
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+}
+
+[data-theme="dark"] .shadow-sm {
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.2) !important;
+}
