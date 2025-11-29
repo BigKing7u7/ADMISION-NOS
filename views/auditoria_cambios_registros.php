@@ -176,7 +176,7 @@ function cargarDatos() {
         responsive: true,
         pageLength: 25,
         order: [[0, 'desc']],
-        dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f>>rtip'
+        dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f><rtip'
     });
 }
 
@@ -197,6 +197,12 @@ function aplicarFiltros() {
 
 function exportarExcel() {
     ExportUtils.toExcel('cambiosTable', 'cambios-registros');
+}
+</script>
+
+<style>
+.page-header-advanced {
+    position: relative;
 }
 
 .icon-wrapper {
@@ -234,5 +240,3 @@ code {
 </style>
 
 <?php include '../templates/footer.php'; ?>
-
-<link rel="stylesheet" href="../css/auditoria-premium.css">

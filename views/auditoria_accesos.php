@@ -158,6 +158,36 @@ function calculateStats(data) {
     
     const hoy = new Date().toISOString().split('T')[0];
     const hoyCount = data.filter(d => d.fecha === hoy).length;
+    
+    const semanaAtras = new Date();
+    semanaAtras.setDate(semanaAtras.getDate() - 7);
+    const semanaCount = data.filter(d => new Date(d.fecha) >= semanaAtras).length;
+    
+    const mesAtras = new Date();
+    mesAtras.setMonth(mesAtras.getMonth() - 1);
+    const mesCount = data.filter(d => new Date(d.fecha) >= mesAtras).length;
+    
+    document.getElementById('statHoy').textContent = hoyCount;
+    document.getElementById('statSemana').textContent = semanaCount;
+    document.getElementById('statMes').textContent = mesCount;
+}
+
+function exportarDatos() {
+    ExportUtils.toExcel('accesosTable', 'accesos-sistema');
+}
+</script>
+
+<style>
+.page-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.card {
+    transition: transform 0.2s;
+}
+
 .card:hover {
     transform: translateY(-2px);
 }
@@ -170,5 +200,3 @@ function calculateStats(data) {
 </style>
 
 <?php include '../templates/footer.php'; ?>
-
-<link rel="stylesheet" href="../css/auditoria-premium.css">
