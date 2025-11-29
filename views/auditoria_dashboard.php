@@ -373,8 +373,14 @@ function verDetalle(id) {
     alert('Ver detalle del registro: ' + id);
 }
 
-function exportarAuditoria() {
-    alert('Función de exportación en desarrollo');
+async function exportarAuditoria() {
+    await ExportUtils.dashboardToPDF({
+        title: 'Centro de Auditoría - Reporte Completo',
+        statsSelector: '.row.g-4.mb-4', // Stats cards section
+        chartsIds: ['chartTablas', 'chartUsuarios'],
+        tableId: 'timelineTable',
+        filename: 'auditoria-dashboard'
+    });
 }
 
 loadAllData();

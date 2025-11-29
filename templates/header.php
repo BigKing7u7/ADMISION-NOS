@@ -44,6 +44,12 @@ $iniciales = strtoupper(substr(preg_replace('/\s+/', ' ', trim($nombre)), 0, 2))
   <!-- jQuery (único lugar) -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
+  <!-- SheetJS for Excel Export -->
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+
+  <!-- Export Utilities -->
+  <script src="<?= BASE_URL ?>js/export-utils.js"></script>
+
   <!-- Paleta + Topbar + Reset de fondo indeseado -->
   <style>
     /* ========= PALETA VIA VARIABLES (coherencia global) ========= */
