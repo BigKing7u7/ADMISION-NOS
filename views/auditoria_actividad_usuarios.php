@@ -165,15 +165,8 @@ $('#buscarInput').on('keyup', function() {
 });
 
 function exportarDatos() {
-    alert('Función de exportación en desarrollo');
+    ExportUtils.toExcel('actividadTable', 'actividad-usuarios');
 }
-</script>
-
-<style>
-.page-title {
-    display: flex;
-    align-items: center;
-    gap: 12px;
 }
 
 .card {

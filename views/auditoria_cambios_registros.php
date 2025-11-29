@@ -190,19 +190,13 @@ function aplicarFiltros() {
     };
     
     table.ajax.url('../controllers/auditoriaController.php').load(function() {
-        table.ajax.data(filtros);
+        table.ajax.params(filtros);
         table.ajax.reload();
     });
 }
 
 function exportarExcel() {
-    alert('Función de exportación en desarrollo');
-}
-</script>
-
-<style>
-.page-header-advanced {
-    position: relative;
+    ExportUtils.toExcel('cambiosTable', 'cambios-registros');
 }
 
 .icon-wrapper {
