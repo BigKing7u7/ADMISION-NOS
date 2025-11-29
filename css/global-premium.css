@@ -1,0 +1,249 @@
+/* ============================================
+   DISEÑO PREMIUM - ESTILOS GLOBALES
+   Estilos Comunes para Todos los Módulos
+   ============================================ */
+
+/* ========== VARIABLES CSS GLOBALES ========== */
+:root {
+    /* Colores Base - Light Mode */
+    --global-bg-primary: #ffffff;
+    --global-text-primary: #1f2937;
+    --global-text-secondary: #6b7280;
+    --global-border: rgba(0, 0, 0, 0.1);
+    --global-shadow: rgba(0, 0, 0, 0.1);
+    --global-card-bg: #ffffff;
+}
+
+[data-theme="dark"] {
+    /* Colores Base - Dark Mode */
+    --global-bg-primary: #0f172a;
+    --global-text-primary: #f1f5f9;
+    --global-text-secondary: #94a3b8;
+    --global-border: rgba(255, 255, 255, 0.1);
+    --global-shadow: rgba(0, 0, 0, 0.3);
+    --global-card-bg: #1e293b;
+}
+
+/* ========== PAGE HEADER ADVANCED (BASE) ========== */
+.page-header-advanced {
+    color: white;
+    padding: 48px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.page-header-advanced .header-decoration {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    transform: translate(30%, -30%);
+    opacity: 0.25;
+}
+
+.page-header-advanced .icon-wrapper {
+    width: 70px;
+    height: 70px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+}
+
+.page-header-advanced h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.page-header-advanced p {
+    font-size: 1.15rem;
+    margin-bottom: 0;
+    opacity: 0.9;
+}
+
+/* ========== STAT CARDS (BASE) ========== */
+.stat-card {
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.stat-number-wrapper {
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+.stat-label {
+    opacity: 0.9;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ========== GRADIENTES COMUNES ========== */
+.gradient-purple {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+.gradient-cyan {
+    background: linear-gradient(135deg, #06b6d4, #0891b2);
+}
+
+.gradient-blue {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+}
+
+.gradient-green {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+.gradient-orange {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.gradient-red {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+}
+
+.gradient-indigo {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+}
+
+/* Gradientes para Reportes */
+.gradient-1 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.gradient-2 {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.gradient-3 {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.gradient-4 {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+/* ========== CARD ADVANCED (BASE) ========== */
+.card-advanced {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--global-card-bg);
+}
+
+.card-advanced:hover {
+    transform: translateY(-5px);
+}
+
+.card-advanced .card-header {
+    color: white;
+    padding: 20px;
+    border: none;
+}
+
+.card-advanced .card-header h3 {
+    margin-bottom: 0;
+    font-weight: 600;
+}
+
+/* ========== DARK MODE OVERRIDES ========== */
+[data-theme="dark"] .page-header-advanced {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .card-advanced {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .stat-card {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .stat-card:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4), 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* ========== RESPONSIVE COMÚN ========== */
+@media (max-width: 768px) {
+    .page-header-advanced {
+        padding: 32px 24px;
+    }
+
+    .page-header-advanced h1 {
+        font-size: 1.75rem !important;
+    }
+
+    .page-header-advanced .icon-wrapper {
+        width: 56px;
+        height: 56px;
+    }
+
+    .stat-number,
+    .stat-number-wrapper {
+        font-size: 1.75rem !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .page-header-advanced {
+        padding: 24px 16px;
+    }
+
+    .page-header-advanced h1 {
+        font-size: 1.5rem !important;
+    }
+
+    .stat-number,
+    .stat-number-wrapper {
+        font-size: 1.5rem !important;
+    }
+}
+
+/* ========== UTILITIES COMUNES ========== */
+.shadow-lg {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+}
+
+[data-theme="dark"] .shadow-lg {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2) !important;
+}
+
+.shadow-sm {
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+}
+
+[data-theme="dark"] .shadow-sm {
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.2) !important;
+}

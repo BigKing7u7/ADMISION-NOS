@@ -18,7 +18,10 @@ $iniciales = strtoupper(substr(preg_replace('/\s+/', ' ', trim($nombre)), 0, 2))
   <title><?= htmlspecialchars($title) ?></title>
   <link rel="icon" type="image/png" href="<?= BASE_URL ?>images/logo-mejor.jpg">
 
-  <!-- ========= SISTEMA DE DISEÑO - DEBE IR PRIMERO ========= -->
+  <!-- ========= ESTILOS GLOBALES PREMIUM - DEBE IR PRIMERO ========= -->
+  <link rel="stylesheet" href="<?= BASE_URL ?>css/global-premium.css">
+
+  <!-- ========= SISTEMA DE DISEÑO ========= -->
   <link rel="stylesheet" href="<?= BASE_URL ?>css/design-system.css">
   <link rel="stylesheet" href="<?= BASE_URL ?>css/components.css">
 
