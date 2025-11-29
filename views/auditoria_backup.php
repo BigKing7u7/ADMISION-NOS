@@ -21,6 +21,8 @@ require_once '../templates/header.php';
 require_once '../templates/sidebar.php';
 ?>
 
+<link rel="stylesheet" href="../css/auditoria-premium.css">
+
 <main class="main-content">
     <div class="content-wrapper">
         <div class="page-header" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); color: white; padding: 32px; border-radius: 16px; margin-bottom: 32px; box-shadow: 0 10px 25px rgba(5, 150, 105, 0.3);">
@@ -109,6 +111,8 @@ require_once '../templates/sidebar.php';
                         </thead>
                         <tbody>
                             <?php foreach ($backups as $backup): ?>
+
+<link rel="stylesheet" href="../css/auditoria-premium.css">
                             <tr>
                                 <td><strong><?php echo htmlspecialchars($backup['nombre_archivo']); ?></strong></td>
                                 <td>
@@ -120,6 +124,8 @@ require_once '../templates/sidebar.php';
                                     $size = $backup['tamaño_bytes'] ?? 0;
                                     echo $size > 0 ? number_format($size / 1024 / 1024, 2) . ' MB' : '-';
                                     ?>
+
+<link rel="stylesheet" href="../css/auditoria-premium.css">
                                 </td>
                                 <td><small><?php echo htmlspecialchars($backup['usuario_id']); ?></small></td>
                                 <td>
@@ -131,6 +137,8 @@ require_once '../templates/sidebar.php';
                                     ];
                                     $color = $estadoColor[$backup['estado']] ?? 'secondary';
                                     ?>
+
+<link rel="stylesheet" href="../css/auditoria-premium.css">
                                     <span class="badge bg-<?php echo $color; ?>"><?php echo ucfirst($backup['estado']); ?></span>
                                 </td>
                                 <td>
@@ -145,6 +153,8 @@ require_once '../templates/sidebar.php';
                                 </td>
                             </tr>
                             <?php endforeach; ?>
+
+<link rel="stylesheet" href="../css/auditoria-premium.css">
                         </tbody>
                     </table>
                 </div>
@@ -208,3 +218,5 @@ function eliminarBackup(id) {
 </style>
 
 <?php include '../templates/footer.php'; ?>
+
+<link rel="stylesheet" href="../css/auditoria-premium.css">

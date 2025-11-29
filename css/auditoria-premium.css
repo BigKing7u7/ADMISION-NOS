@@ -1,0 +1,278 @@
+/* ============================================
+   DISEÑO PREMIUM - MÓDULO AUDITORÍA
+   Dark Mode Completo + Responsive Optimizado
+   ============================================ */
+
+/* ========== VARIABLES CSS ========== */
+:root {
+    /* Auditoría - Light Mode */
+    --audit-bg-primary: #ffffff;
+    --audit-text-primary: #1f2937;
+    --audit-text-secondary: #6b7280;
+    --audit-border: rgba(0, 0, 0, 0.1);
+    --audit-shadow: rgba(0, 0, 0, 0.1);
+    --audit-card-bg: #ffffff;
+}
+
+[data-theme="dark"] {
+    /* Auditoría - Dark Mode */
+    --audit-bg-primary: #0f172a;
+    --audit-text-primary: #f1f5f9;
+    --audit-text-secondary: #94a3b8;
+    --audit-border: rgba(255, 255, 255, 0.1);
+    --audit-shadow: rgba(0, 0, 0, 0.3);
+    --audit-card-bg: #1e293b;
+}
+
+/* ========== PAGE HEADER ADVANCED (AUDIT) ========== */
+.page-header-advanced.gradient-red {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    box-shadow: 0 20px 60px rgba(220, 38, 38, 0.4);
+}
+
+.page-header-advanced.gradient-indigo {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    box-shadow: 0 20px 60px rgba(99, 102, 241, 0.4);
+}
+
+/* ========== GRADIENTES ESPECÍFICOS DE AUDITORÍA ========== */
+.gradient-emerald {
+    background: linear-gradient(135deg, #059669, #047857);
+}
+
+/* ========== TIMELINE (ESPECÍFICO AUDITORÍA) ========== */
+.timeline-wrapper {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.timeline-item {
+    padding: 1rem;
+    border-left: 3px solid #e5e7eb;
+    margin-left: 1rem;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.timeline-item:hover {
+    background: rgba(139, 92, 246, 0.05);
+    border-left-color: #8b5cf6;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 1.5rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #8b5cf6;
+    border: 2px solid white;
+}
+
+.timeline-time {
+    font-size: 0.875rem;
+    color: var(--audit-text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.timeline-user {
+    font-weight: 600;
+    color: var(--audit-text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.timeline-action {
+    color: var(--audit-text-secondary);
+    font-size: 0.875rem;
+}
+
+/* ========== CHARTS (AUDITORÍA) ========== */
+.chart-wrapper {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+.chart-wrapper canvas {
+    max-height: 300px;
+}
+
+/* ========== QUICK ACCESS CARDS ========== */
+.quick-access-card {
+    display: block;
+    padding: 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.quick-access-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    color: white;
+}
+
+.quick-access-card .icon-large {
+    font-size: 2rem;
+}
+
+.quick-access-card strong {
+    display: block;
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+}
+
+.quick-access-card small {
+    opacity: 0.9;
+    display: block;
+    margin-top: 0.25rem;
+}
+
+/* ========== TABLE STYLES (AUDITORÍA) ========== */
+.table-audit {
+    background: var(--audit-card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table-audit thead {
+    background: #343a40;
+    color: white;
+}
+
+.table-audit tbody tr {
+    transition: background 0.2s ease;
+}
+
+.table-audit tbody tr:hover {
+    background: rgba(139, 92, 246, 0.05);
+}
+
+/* ========== FILTERS (AUDITORÍA) ========== */
+.filter-bar {
+    background: var(--audit-card-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--audit-border);
+}
+
+.filter-bar .form-label {
+    font-weight: 600;
+    color: var(--audit-text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.filter-bar .form-control,
+.filter-bar .form-select {
+    background: var(--audit-bg-primary);
+    border: 2px solid var(--audit-border);
+    color: var(--audit-text-primary);
+    border-radius: 8px;
+}
+
+.filter-bar .form-control:focus,
+.filter-bar .form-select:focus {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+/* ========== BADGES (AUDITORÍA) ========== */
+.badge-audit-success {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+}
+
+.badge-audit-warning {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+}
+
+.badge-audit-danger {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    color: white;
+}
+
+.badge-audit-info {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+}
+
+/* ========== DARK MODE OVERRIDES ========== */
+[data-theme="dark"] .page-header-advanced.gradient-red {
+    box-shadow: 0 20px 60px rgba(220, 38, 38, 0.2);
+}
+
+[data-theme="dark"] .page-header-advanced.gradient-indigo {
+    box-shadow: 0 20px 60px rgba(99, 102, 241, 0.2);
+}
+
+[data-theme="dark"] .timeline-item {
+    border-left-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .timeline-item:hover {
+    background: rgba(139, 92, 246, 0.1);
+    border-left-color: #8b5cf6;
+}
+
+[data-theme="dark"] .timeline-item::before {
+    border-color: var(--audit-card-bg);
+}
+
+[data-theme="dark"] .table-audit {
+    background: var(--audit-card-bg);
+}
+
+[data-theme="dark"] .table-audit tbody tr:hover {
+    background: rgba(139, 92, 246, 0.1);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .quick-access-card {
+        padding: 16px;
+    }
+
+    .quick-access-card .icon-large {
+        font-size: 1.5rem;
+    }
+
+    .chart-wrapper {
+        height: 250px;
+    }
+
+    .filter-bar {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .timeline-wrapper {
+        max-height: 300px;
+    }
+
+    .chart-wrapper {
+        height: 200px;
+    }
+}
+
+/* ========== UTILITIES ========== */
+.text-audit-primary {
+    color: #dc2626 !important;
+}
+
+.text-audit-secondary {
+    color: var(--audit-text-secondary) !important;
+}
+
+.bg-audit-light {
+    background: rgba(220, 38, 38, 0.05) !important;
+}
+
+[data-theme="dark"] .bg-audit-light {
+    background: rgba(220, 38, 38, 0.1) !important;
+}

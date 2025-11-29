@@ -13,6 +13,8 @@ require_once '../templates/header.php';
 require_once '../templates/sidebar.php';
 ?>
 
+<link rel="stylesheet" href="../css/auditoria-premium.css">
+
 <main class="main-content">
     <div class="content-wrapper">
         <!-- Header -->
@@ -238,3 +240,5 @@ code {
 </style>
 
 <?php include '../templates/footer.php'; ?>
+
+<link rel="stylesheet" href="../css/auditoria-premium.css">

@@ -13,21 +13,23 @@ require_once '../templates/header.php';
 require_once '../templates/sidebar.php';
 ?>
 
+<link rel="stylesheet" href="../css/auditoria-premium.css">
+
 <main class="main-content">
     <div class="content-wrapper">
         <!-- Hero Header -->
-        <div class="page-header-advanced" style="background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); color: white; padding: 48px; border-radius: 20px; margin-bottom: 40px; box-shadow: 0 20px 60px rgba(220, 38, 38, 0.4); position: relative; overflow: hidden;">
-            <div class="position-absolute top-0 end-0 opacity-25" style="width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%); transform: translate(30%, -30%);"></div>
+        <div class="page-header-advanced gradient-red">
+            <div class="header-decoration"></div>
             
             <div class="row align-items-center position-relative">
                 <div class="col-lg-8">
                     <div class="d-flex align-items-center gap-3 mb-3">
-                        <div class="icon-wrapper" style="width: 70px; height: 70px; background: rgba(255,255,255,0.2); border-radius: 16px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px);">
+                        <div class="icon-wrapper">
                             <i class="fas fa-shield-halved fa-2x"></i>
                         </div>
                         <div>
-                            <h1 class="mb-1" style="font-size: 2.5rem; font-weight: 800;">Centro de Auditoría</h1>
-                            <p class="mb-0 opacity-90" style="font-size: 1.15rem;">Monitoreo y trazabilidad completa del sistema</p>
+                            <h1 class="mb-1">Centro de Auditoría</h1>
+                            <p class="mb-0 opacity-90">Monitoreo y trazabilidad completa del sistema</p>
                         </div>
                     </div>
                 </div>
@@ -45,57 +47,57 @@ require_once '../templates/sidebar.php';
         <!-- Estadísticas Principales -->
         <div class="row g-4 mb-4">
             <div class="col-lg-3 col-md-6">
-                <div class="stat-card text-white shadow-lg h-100" style="background: linear-gradient(135deg, #dc2626, #b91c1c); border-radius: 16px; overflow: hidden;">
+                <div class="stat-card gradient-red text-white shadow-lg h-100">
                     <div class="p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div style="width: 60px; height: 60px; background: rgba(255,255,255,0.25); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <div class="stat-icon-wrapper">
                                 <i class="fas fa-database fa-2x"></i>
                             </div>
                         </div>
-                        <div style="font-size: 2.5rem; font-weight: 800;" id="statTotal">0</div>
-                        <div style="opacity: 0.9; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.5px;">Total Registros</div>
+                        <div class="stat-number-wrapper" id="statTotal">0</div>
+                        <div class="stat-label">Total Registros</div>
                     </div>
                 </div>
             </div>
             
             <div class="col-lg-3 col-md-6">
-                <div class="stat-card text-white shadow-lg h-100" style="background: linear-gradient(135deg, #f59e0b, #d97706); border-radius: 16px; overflow: hidden;">
+                <div class="stat-card gradient-orange text-white shadow-lg h-100">
                     <div class="p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div style="width: 60px; height: 60px; background: rgba(255,255,255,0.25); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <div class="stat-icon-wrapper">
                                 <i class="fas fa-calendar-day fa-2x"></i>
                             </div>
                         </div>
-                        <div style="font-size: 2.5rem; font-weight: 800;" id="statHoy">0</div>
-                        <div style="opacity: 0.9; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.5px;">Registros Hoy</div>
+                        <div class="stat-number-wrapper" id="statHoy">0</div>
+                        <div class="stat-label">Registros Hoy</div>
                     </div>
                 </div>
             </div>
             
             <div class="col-lg-3 col-md-6">
-                <div class="stat-card text-white shadow-lg h-100" style="background: linear-gradient(135deg, #6366f1, #4f46e5); border-radius: 16px; overflow: hidden;">
+                <div class="stat-card gradient-indigo text-white shadow-lg h-100">
                     <div class="p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div style="width: 60px; height: 60px; background: rgba(255,255,255,0.25); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <div class="stat-icon-wrapper">
                                 <i class="fas fa-calendar-week fa-2x"></i>
                             </div>
                         </div>
-                        <div style="font-size: 2.5rem; font-weight: 800;" id="statSemana">0</div>
-                        <div style="opacity: 0.9; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.5px;">Últimos 7 Días</div>
+                        <div class="stat-number-wrapper" id="statSemana">0</div>
+                        <div class="stat-label">Últimos 7 Días</div>
                     </div>
                 </div>
             </div>
             
             <div class="col-lg-3 col-md-6">
-                <div class="stat-card text-white shadow-lg h-100" style="background: linear-gradient(135deg, #059669, #047857); border-radius: 16px; overflow: hidden;">
+                <div class="stat-card gradient-emerald text-white shadow-lg h-100">
                     <div class="p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div style="width: 60px; height: 60px; background: rgba(255,255,255,0.25); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <div class="stat-icon-wrapper">
                                 <i class="fas fa-calendar-alt fa-2x"></i>
                             </div>
                         </div>
-                        <div style="font-size: 2.5rem; font-weight: 800;" id="statMes">0</div>
-                        <div style="opacity: 0.9; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.5px;">Último Mes</div>
+                        <div class="stat-number-wrapper" id="statMes">0</div>
+                        <div class="stat-label">Último Mes</div>
                     </div>
                 </div>
             </div>
@@ -104,8 +106,8 @@ require_once '../templates/sidebar.php';
         <!-- Gráficos -->
         <div class="row g-4 mb-4">
             <div class="col-lg-6">
-                <div class="card-advanced shadow-lg h-100" style="border: none; border-radius: 16px; overflow: hidden;">
-                    <div class="card-header" style="background: linear-gradient(135deg, #dc2626, #b91c1c); color: white; padding: 20px; border: none;">
+                <div class="card-advanced shadow-lg h-100">
+                    <div class="card-header gradient-red">
                         <h3 class="mb-0">
                             <i class="fas fa-table"></i>
                             Actividad por Tabla
@@ -118,8 +120,8 @@ require_once '../templates/sidebar.php';
             </div>
 
             <div class="col-lg-6">
-                <div class="card-advanced shadow-lg h-100" style="border: none; border-radius: 16px; overflow: hidden;">
-                    <div class="card-header" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: white; padding: 20px; border: none;">
+                <div class="card-advanced shadow-lg h-100">
+                    <div class="card-header gradient-orange">
                         <h3 class="mb-0">
                             <i class="fas fa-user-cog"></i>
                             Actividad por Usuario
@@ -132,8 +134,8 @@ require_once '../templates/sidebar.php';
             </div>
 
             <div class="col-lg-12">
-                <div class="card-advanced shadow-lg" style="border: none; border-radius: 16px; overflow: hidden;">
-                    <div class="card-header" style="background: linear-gradient(135deg, #6366f1, #4f46e5); color: white; padding: 20px; border: none;">
+                <div class="card-advanced shadow-lg">
+                    <div class="card-header gradient-indigo">
                         <h3 class="mb-0">
                             <i class="fas fa-history"></i>
                             Timeline de Actividad
@@ -164,8 +166,8 @@ require_once '../templates/sidebar.php';
         <!-- Accesos Rápidos -->
         <div class="row g-4">
             <div class="col-12">
-                <div class="card-advanced shadow-sm" style="border: none; border-radius: 16px; overflow: hidden;">
-                    <div class="card-header bg-light" style="padding: 20px; border: none;">
+                <div class="card-advanced shadow-sm">
+                    <div class="card-header bg-light">
                         <h4 class="mb-0">
                             <i class="fas fa-bolt text-danger"></i>
                             Accesos Rápidos
@@ -174,44 +176,44 @@ require_once '../templates/sidebar.php';
                     <div class="card-body p-4">
                         <div class="row g-3">
                             <div class="col-md-3">
-                                <a href="auditoria_cambios_registros.php" class="audit-link-card" style="display: block; padding: 20px; background: linear-gradient(135deg, #dc2626, #b91c1c); border-radius: 12px; text-decoration: none; color: white; transition: all 0.3s;">
+                                <a href="auditoria_cambios_registros.php" class="quick-access-card gradient-red">
                                     <div class="d-flex align-items-center gap-3">
                                         <i class="fas fa-history fa-2x"></i>
                                         <div>
-                                            <strong style="display: block;">Cambios</strong>
+                                            <strong>Cambios</strong>
                                             <small>En registros</small>
                                         </div>
                                     </div>
                                 </a>
                             </div>
                             <div class="col-md-3">
-                                <a href="auditoria_actividad_usuarios.php" class="audit-link-card" style="display: block; padding: 20px; background: linear-gradient(135deg, #f59e0b, #d97706); border-radius: 12px; text-decoration: none; color: white; transition: all 0.3s;">
+                                <a href="auditoria_actividad_usuarios.php" class="quick-access-card gradient-orange">
                                     <div class="d-flex align-items-center gap-3">
                                         <i class="fas fa-user-clock fa-2x"></i>
                                         <div>
-                                            <strong style="display: block;">Actividad</strong>
+                                            <strong>Actividad</strong>
                                             <small>De usuarios</small>
                                         </div>
                                     </div>
                                 </a>
                             </div>
                             <div class="col-md-3">
-                                <a href="auditoria_accesos.php" class="audit-link-card" style="display: block; padding: 20px; background: linear-gradient(135deg, #6366f1, #4f46e5); border-radius: 12px; text-decoration: none; color: white; transition: all 0.3s;">
+                                <a href="auditoria_accesos.php" class="quick-access-card gradient-indigo">
                                     <div class="d-flex align-items-center gap-3">
                                         <i class="fas fa-sign-in-alt fa-2x"></i>
                                         <div>
-                                            <strong style="display: block;">Accesos</strong>
+                                            <strong>Accesos</strong>
                                             <small>Al sistema</small>
                                         </div>
                                     </div>
                                 </a>
                             </div>
                             <div class="col-md-3">
-                                <a href="auditoria_backup.php" class="audit-link-card" style="display: block; padding: 20px; background: linear-gradient(135deg, #059669, #047857); border-radius: 12px; text-decoration: none; color: white; transition: all 0.3s;">
+                                <a href="auditoria_backup.php" class="quick-access-card gradient-emerald">
                                     <div class="d-flex align-items-center gap-3">
                                         <i class="fas fa-database fa-2x"></i>
                                         <div>
-                                            <strong style="display: block;">Backups</strong>
+                                            <strong>Backups</strong>
                                             <small>Resguardos</small>
                                         </div>
                                     </div>
@@ -391,25 +393,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<style>
-.stat-card {
-    transition: transform 0.3s;
-}
 
-.stat-card:hover {
-    transform: scale(1.03);
-}
-
-.card-advanced:hover {
-    transform: translateY(-5px);
-}
-
-@media (max-width: 768px) {
-    .page-header-advanced h1 {
-        font-size: 1.75rem !important;
-    }
-}
-</style>
 
 <?php include '../templates/footer.php'; ?>
 

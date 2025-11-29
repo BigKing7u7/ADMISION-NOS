@@ -13,6 +13,8 @@ require_once '../templates/header.php';
 require_once '../templates/sidebar.php';
 ?>
 
+<link rel="stylesheet" href="../css/auditoria-premium.css">
+
 <main class="main-content">
     <div class="content-wrapper">
         <div class="page-header" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; padding: 32px; border-radius: 16px; margin-bottom: 32px; box-shadow: 0 10px 25px rgba(245, 158, 11, 0.3);">
@@ -190,3 +192,5 @@ function exportarDatos() {
 </style>
 
 <?php include '../templates/footer.php'; ?>
+
+<link rel="stylesheet" href="../css/auditoria-premium.css">
