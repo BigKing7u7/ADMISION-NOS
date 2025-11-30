@@ -371,27 +371,66 @@ $codigo = (string)$stmt_codigo->fetchColumn();
         $ap_tel    = limpiarEntrada($_POST['ap_telefono'] ?? '');
         $ap_dir    = limpiarEntrada($_POST['ap_direccion'] ?? '');
 
-        // Validar datos obligatorios del apoderado
-        if (empty($ap_dni) || empty($ap_nom) || empty($ap_apPat) || empty($ap_fnac)) {
-            throw new Exception('Faltan datos obligatorios del apoderado: DNI, nombres, apellido paterno y fecha de nacimiento son requeridos');
+        // ✅ VALIDACIÓN REFORZADA: Verificar todos los campos obligatorios del apoderado
+        $erroresApoderado = [];
+        
+        if (empty($ap_dni)) {
+            $erroresApoderado[] = 'DNI del apoderado';
         }
-
-        if (!preg_match('/^\d{8}$/', $ap_dni)) {
-            throw new Exception('DNI del apoderado inválido: debe tener 8 dígitos');
+        if (empty($ap_nom)) {
+            $erroresApoderado[] = 'Nombres del apoderado';
         }
-
-        // Validar fecha de nacimiento del apoderado
-        if (!strtotime($ap_fnac)) {
-            throw new Exception('Fecha de nacimiento del apoderado inválida');
+        if (empty($ap_apPat)) {
+            $erroresApoderado[] = 'Apellido paterno del apoderado';
         }
-
-        // Ubigeo del apoderado
+        if (empty($ap_fnac)) {
+            $erroresApoderado[] = 'Fecha de nacimiento del apoderado';
+        }
+        if (empty($ap_tel)) {
+            $erroresApoderado[] = 'Teléfono del apoderado';
+        }
+        if (empty($ap_dir)) {
+            $erroresApoderado[] = 'Dirección del apoderado';
+        }
+        
+        // Validar ubigeo del apoderado
         $ap_dep = limpiarEntrada($_POST['apoderado_departamento'] ?? '');
         $ap_prov = limpiarEntrada($_POST['apoderado_provincia'] ?? '');
         $ap_dist = limpiarEntrada($_POST['apoderado_distrito'] ?? '');
+        
+        if (empty($ap_dep)) {
+            $erroresApoderado[] = 'Departamento del apoderado';
+        }
+        if (empty($ap_prov)) {
+            $erroresApoderado[] = 'Provincia del apoderado';
+        }
+        if (empty($ap_dist)) {
+            $erroresApoderado[] = 'Distrito del apoderado';
+        }
+        
+        if (!empty($erroresApoderado)) {
+            throw new Exception(
+                "❌ INSCRIPCIÓN BLOQUEADA\n\n" .
+                "📋 Faltan datos obligatorios del apoderado:\n• " .
+                implode("\n• ", $erroresApoderado) .
+                "\n\n🔒 Complete todos los datos del apoderado para continuar."
+            );
+        }
 
-        if (empty($ap_dep) || empty($ap_prov) || empty($ap_dist)) {
-            throw new Exception('Ubigeo del apoderado incompleto: departamento, provincia y distrito son requeridos');
+        // Validar formato DNI del apoderado
+        if (!preg_match('/^\d{8}$/', $ap_dni)) {
+            throw new Exception('❌ DNI del apoderado inválido: debe tener exactamente 8 dígitos numéricos');
+        }
+        
+        // Validar formato teléfono del apoderado
+        if (!preg_match('/^\d{9}$/', $ap_tel)) {
+            throw new Exception('❌ Teléfono del apoderado inválido: debe tener exactamente 9 dígitos');
+        }
+        
+        // Validar edad del apoderado (debe ser mayor de edad)
+        $edad_apoderado = calcularEdad($ap_fnac);
+        if ($edad_apoderado < 18) {
+            throw new Exception('❌ El apoderado debe ser mayor de 18 años. Edad actual: ' . $edad_apoderado . ' años');
         }
 
         $stmt = $dbh->prepare("SELECT id FROM ubigeo WHERE departamento = :dep AND provincia = :prov AND distrito = :dist");
