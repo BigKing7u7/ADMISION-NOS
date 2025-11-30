@@ -26,7 +26,7 @@ function initializeDashboard() {
 
     // Configurar gráficos si existen
     if (typeof Chart !== 'undefined') {
-        initializeCharts();
+        // initializeCharts(); // Commented - function not defined, charts initialized elsewhere
     }
 
     // Cargar datos iniciales
