@@ -488,23 +488,29 @@ $codigo = (string)$stmt_codigo->fetchColumn();
             
             // Marcar como subido
             $documentos_subidos[] = $d['id'];
-        } else {
-            // Verificar documentos obligatorios
-            if (in_array($d['id'], $documentos_obligatorios)) {
-                $documentos_faltantes[] = $d['nombre_doc'];
-            }
         }
     }
     
-    // VALIDACIÓN CRÍTICA: Verificar que todos los documentos obligatorios estén subidos
-    if (!empty($documentos_faltantes)) {
-        $mensajeError = "❌ INSCRIPCIÓN BLOQUEADA\n\n🚫 Faltan documentos obligatorios:\n\n";
-        foreach ($documentos_faltantes as $doc) {
-            $mensajeError .= "• $doc\n";
+    // ✅ VALIDACIÓN CENTRALIZADA: Usar función de functions.php
+    $validacion = validarDocumentosObligatorios($documentos_subidos, $documentos_obligatorios);
+    
+    if (!$validacion['valido']) {
+        // Obtener nombres de documentos faltantes para mensaje más claro
+        $nombresFaltantes = [];
+        foreach ($validacion['documentos_faltantes'] as $docId) {
+            foreach ($docs as $doc) {
+                if ($doc['id'] == $docId) {
+                    $nombresFaltantes[] = $doc['nombre_doc'];
+                    break;
+                }
+            }
         }
-        $mensajeError .= "\n🔒 Por seguridad, la inscripción ha sido bloqueada hasta que se suban todos los documentos obligatorios.";
-        
-        throw new Exception($mensajeError);
+        throw new Exception(
+            "❌ INSCRIPCIÓN BLOQUEADA\n\n" .
+            "📋 Falta subir documentos obligatorios:\n• " . 
+            implode("\n• ", $nombresFaltantes) . 
+            "\n\n🔄 Por favor, suba todos los documentos requeridos."
+        );
     }
 
     // Generar código de inscripción usando constantes centralizadas

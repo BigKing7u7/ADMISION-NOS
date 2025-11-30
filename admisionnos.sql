@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 21-11-2025 a las 21:40:09
+-- Tiempo de generación: 30-11-2025 a las 07:10:34
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -703,7 +703,8 @@ ALTER TABLE `documento_inscripcion`
   ADD KEY `idx_estado` (`estado`),
   ADD KEY `idx_fecha_subida` (`fecha_subida`),
   ADD KEY `idx_documento_inscripcion_estado` (`estado`,`fecha_subida`),
-  ADD KEY `idx_revision_pendiente` (`estado`,`fecha_revision`);
+  ADD KEY `idx_revision_pendiente` (`estado`,`fecha_revision`),
+  ADD KEY `idx_documento_estado_inscripcion` (`inscripcion_id`,`estado`,`documento_id`) COMMENT 'Optimiza verificación de documentos obligatorios y aprobados';
 
 --
 -- Indices de la tabla `estado_inscripcion`
@@ -739,7 +740,8 @@ ALTER TABLE `inscripcion`
   ADD KEY `idx_inscripcion_fecha_estado` (`fecha_inscripcion`,`estado_inscripcion_id`),
   ADD KEY `idx_proceso_fecha` (`proceso_admision_id`,`fecha_inscripcion`),
   ADD KEY `idx_inscripcion_estado_fecha` (`estado_inscripcion_id`,`fecha_inscripcion`),
-  ADD KEY `idx_inscripcion_postulante` (`postulante_id`);
+  ADD KEY `idx_inscripcion_postulante` (`postulante_id`),
+  ADD KEY `idx_inscripcion_estado_proceso_fecha` (`estado_inscripcion_id`,`proceso_admision_id`,`fecha_inscripcion`) COMMENT 'Optimiza consultas de listado con filtros por estado y proceso';
 
 --
 -- Indices de la tabla `inscripcion_programa`
@@ -748,7 +750,8 @@ ALTER TABLE `inscripcion_programa`
   ADD PRIMARY KEY (`inscripcion_id`,`programa_id`),
   ADD KEY `fk_inscripcion_programa_programa` (`programa_id`),
   ADD KEY `idx_orden` (`orden`),
-  ADD KEY `idx_inscripcion_programa_lookup` (`inscripcion_id`,`orden`,`programa_id`);
+  ADD KEY `idx_inscripcion_programa_lookup` (`inscripcion_id`,`orden`,`programa_id`),
+  ADD KEY `idx_inscripcion_programa_completo` (`inscripcion_id`,`orden`,`programa_id`) COMMENT 'Optimiza búsqueda de programas por inscripción y orden';
 
 --
 -- Indices de la tabla `modalidad`

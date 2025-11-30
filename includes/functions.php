@@ -155,3 +155,33 @@ function obtenerEstadoDocumentos($dni, $dbh) {
         ];
     }
 }
+
+/**
+ * Valida que todos los documentos obligatorios hayan sido subidos
+ * @param array $documentosSubidos Array de IDs de documentos que fueron subidos
+ * @param array $documentosObligatorios Array de IDs de documentos obligatorios (default [1,2,3,4,5])
+ * @return array Array con 'valido' (bool) y 'mensaje' (string)
+ */
+function validarDocumentosObligatorios($documentosSubidos, $documentosObligatorios = [1, 2, 3, 4, 5]) {
+    $faltantes = [];
+    
+    foreach ($documentosObligatorios as $docId) {
+        if (!in_array($docId, $documentosSubidos)) {
+            $faltantes[] = $docId;
+        }
+    }
+    
+    if (empty($faltantes)) {
+        return [
+            'valido' => true,
+            'mensaje' => 'Todos los documentos obligatorios han sido subidos',
+            'documentos_faltantes' => []
+        ];
+    }
+    
+    return [
+        'valido' => false,
+        'mensaje' => 'Faltan documentos obligatorios (IDs: ' . implode(', ', $faltantes) . ')',
+        'documentos_faltantes' => $faltantes
+    ];
+}
