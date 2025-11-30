@@ -226,6 +226,16 @@ try {
             throw new Exception('Formato de foto no válido. Solo JPG, JPEG o PNG');
         }
         
+        // 🔒 VALIDACIÓN DE SEGURIDAD: Verificar tipo MIME real del archivo
+        $finfo = finfo_open(FILEINFO_MIME_TYPE);
+        $mimeType = finfo_file($finfo, $_FILES['foto_postulante']['tmp_name']);
+        finfo_close($finfo);
+        
+        $allowedMimes = ['image/jpeg', 'image/png', 'image/jpg'];
+        if (!in_array($mimeType, $allowedMimes)) {
+            throw new Exception('❌ Tipo de archivo no permitido. Solo se aceptan imágenes JPG y PNG reales. Tipo detectado: ' . $mimeType);
+        }
+        
         if ($_FILES['foto_postulante']['size'] > FILE_CONFIG['maxSize']) {
             throw new Exception('La foto es demasiado grande. Máximo 2MB');
         }
