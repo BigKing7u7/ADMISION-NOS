@@ -50,8 +50,13 @@ if (!$inscripcion) {
     die('No se encontró la inscripción con el código proporcionado.');
 }
 
-// Función para mostrar guion si el dato está vacío
-$defaultVal = function($v) { return ($v === null || $v === '') ? '-' : utf8_decode($v); };
+// ✅ Función mejorada para manejar caracteres UTF-8 en PDF
+$defaultVal = function($v) {
+    if ($v === null|| $v === '') return '-';
+    // Convertir de UTF-8 a ISO-8859-1 (Latin1) que es compatible con FPDF
+    // Esto maneja mejor ñ, tildes y otros caracteres especiales
+    return iconv('UTF-8', 'ISO-8859-1//TRANSLIT', $v);
+};
 
 // Obtener datos de ubigeo de nacimiento y domicilio
 function obtenerUbigeo($dbh, $ubigeo_id) {
@@ -60,7 +65,8 @@ function obtenerUbigeo($dbh, $ubigeo_id) {
     $stmt->execute([':id' => $ubigeo_id]);
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
     if (!$row) return '-';
-    return utf8_decode($row['departamento'] . ' / ' . $row['provincia'] . ' / ' . $row['distrito']);
+    $ubigeoStr = $row['departamento'] . ' / ' . $row['provincia'] . ' / ' . $row['distrito'];
+    return iconv('UTF-8', 'ISO-8859-1//TRANSLIT', $ubigeoStr);
 }
 $ubigeo_nacimiento = obtenerUbigeo($dbh, $inscripcion['ubigeo_nacimiento_id']);
 $ubigeo_domicilio = obtenerUbigeo($dbh, $inscripcion['ubigeo_id']);
@@ -70,8 +76,8 @@ $genero = '-';
 if ($inscripcion['genero_id']) {
     $stmt = $dbh->prepare("SELECT nombre FROM genero WHERE id = :id");
     $stmt->execute([':id' => $inscripcion['genero_id']]);
-    $genero = $stmt->fetchColumn();
-    $genero = utf8_decode($genero);
+    $generoRaw = $stmt->fetchColumn();
+    $genero = iconv('UTF-8', 'ISO-8859-1//TRANSLIT', $generoRaw);
 }
 
 // Calcular edad
@@ -84,9 +90,9 @@ if (!empty($inscripcion['fecha_nacimiento'])) {
 $estado = 'Desconocido';
 if (isset($inscripcion['estado_inscripcion'])) {
     $estados = [0 => 'INSCRITO', 1 => 'MATRICULADO', 2 => 'OBSERVADO'];
-    $estado = $estados[$inscripcion['estado_inscripcion']] ?? 'Desconocido';
+    $estadoRaw = $estados[$inscripcion['estado_inscripcion']] ?? 'Desconocido';
+    $estado = iconv('UTF-8', 'ISO-8859-1//TRANSLIT', $estadoRaw);
 }
-$estado = utf8_decode($estado);
 
 // Foto
 $foto_path = __DIR__ . '/../uploads/fotos/' . $inscripcion['foto'];
@@ -216,14 +222,14 @@ class PDF extends FPDF {
             $this->Image($logo_path, 15, 10, 28);
         }
         $this->SetFont('Arial', 'B', 18);
-        $this->Cell(0, 15, utf8_decode('Ficha de Matrícula'), 0, 1, 'C');
+        $this->Cell(0, 15, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Ficha de Matrícula'), 0, 1, 'C');
         $this->Ln(2);
     }
     function Footer() {
         $this->SetY(-18);
         $this->SetFont('Arial', 'I', 9);
         $this->SetTextColor(120,120,120);
-        $this->Cell(0, 10, utf8_decode('Documento generado automáticamente - Admisión NOS'), 0, 0, 'C');
+        $this->Cell(0, 10, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Documento generado automáticamente - Admisión NOS'), 0, 0, 'C');
     }
 }
 
