@@ -71,21 +71,6 @@ if ($codigo) {
                             <tr><th>Código</th><td><?= htmlspecialchars($inscripcion['codigo_inscripcion'] ?? $codigo) ?></td></tr>
                             <tr><th>Nombres</th><td><?= htmlspecialchars($inscripcion['nombres']) ?></td></tr>
                             <tr><th>Apellidos</th><td><?= htmlspecialchars($inscripcion['apellido_paterno'] . ' ' . $inscripcion['apellido_materno']) ?></td></tr>
-                            <tr><th>DNI</th><td><?= htmlspecialchars($inscripcion['dni']) ?></td></tr>
-                            <tr><th>Proceso de Admisión</th><td><?= htmlspecialchars($proceso_admision ?? '-') ?></td></tr>
-                            <tr><th>Carrera</th><td><?= htmlspecialchars($carrera ?? '-') ?></td></tr>
-                            <tr><th>Modalidad</th><td><?= htmlspecialchars($modalidad ?? '-') ?></td></tr>
-                            <tr><th>Email</th><td><?= htmlspecialchars($inscripcion['email']) ?></td></tr>
-                            <tr><th>Teléfono</th><td><?= htmlspecialchars($inscripcion['telefono']) ?></td></tr>
-                            <tr><th>Estado</th><td><?= htmlspecialchars($estado_nombre ?? '-') ?></td></tr>
-                        </table>
-                        <a href="../index.php" class="btn btn-success mt-3">Volver al inicio</a>
-                    <?php endif; ?>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 </body>
 </html> 
