@@ -1243,14 +1243,208 @@ document.addEventListener('DOMContentLoaded', function () {
                     console.log('- Campo ap_nombres disabled:', apNombres?.disabled);
                     console.log('- Campo ap_nombres required:', apNombres?.required);
                     console.log('- Campo ap_nombres value:', apNombres?.value);
-                }, 500);
+                    console.log('=== INICIANDO VALIDACIÓN DEL FORMULARIO ===');
 
-                console.log('Formulario de inscripción inicializado correctamente');
-            }
+                    // Verificar estado de campos del apoderado antes de validar
+                    const parentesco = document.querySelector('input[name="ap_parentesco"]:checked')?.value;
+                    console.log('Parentesco antes de validar:', parentesco);
 
-            // Ejecutar inicialización
-            init();
-        });
+                    if (parentesco && parentesco !== 'Ninguno') {
+                        console.log('=== VERIFICACIÓN PRE-VALIDACIÓN APODERADO ===');
+                        const camposApoderado = ['ap_dni', 'ap_nombres', 'ap_apellido_paterno', 'ap_fecha_nacimiento'];
+
+                        camposApoderado.forEach(campoId => {
+                            const campo = document.getElementById(campoId);
+                            console.log(`Campo ${campoId}:`, {
+                                existe: !!campo,
+                                valor: campo?.value,
+                                valorTrim: campo?.value?.trim(),
+                                disabled: campo?.disabled,
+                                required: campo?.required,
+                                elemento: campo
+                            });
+                        });
+                    }
+
+                    // Validar paso 2
+                    const errors = validateStep2();
+                    console.log('Errores encontrados:', errors);
+
+                    if (errors.length > 0) {
+                        showSmartError('Datos Incompletos', errors);
+                        return;
+                    }
+
+                    // Validar que la foto esté presente
+                    let hiddenFileInput = document.getElementById('hiddenFotoFile');
+                    if (!hiddenFileInput || !hiddenFileInput.files.length) {
+                        Swal.fire('Falta la foto', 'Debes cargar y recortar tu fotografía antes de continuar.', 'error');
+                        return;
+                    }
+
+                    console.log('Validación exitosa, enviando formulario...');
+
+                    // Mostrar loading elegante
+                    const submitBtn = e.target.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+
+                    showLoading();
+                    submitBtn.disabled = true;
+
+                    // Preparar y enviar datos
+                    const formData = new FormData(this);
+                    // Adjuntar la foto recortada
+                    if (hiddenFileInput && hiddenFileInput.files.length) {
+                        formData.set('foto_postulante', hiddenFileInput.files[0]);
+                    }
+
+                    // Debug: mostrar datos que se van a enviar
+                    console.log('Datos del formulario a enviar:');
+                    for (let [key, value] of formData.entries()) {
+                        if (key.startsWith('ap_')) {
+                            console.log(`${key}: ${value}`);
+                        }
+                    }
+
+                    fetch('../controllers/guardar_inscripcion.php', {
+                        method: 'POST',
+                        body: formData
+                    })
+
+                        .then(async response => {
+                            const text = await response.text();
+                            const ct = (response.headers.get('content-type') || '').toLowerCase();
+                            if (!response.ok) {
+                                // Devuelve el cuerpo para diagnóstico
+                                throw new Error(`HTTP ${response.status} - ${text.substring(0, 500)}`);
+                            }
+                            try {
+                                // Si content-type es JSON o el texto parsea como JSON, devolver objeto
+                                if (ct.includes('application/json')) {
+                                    return JSON.parse(text);
+                                }
+                                return JSON.parse(text); // intenta igual
+                            } catch (e) {
+                                // No es JSON: lanzar error con vista previa del cuerpo
+                                throw new Error(`Respuesta no JSON del servidor: ${text.substring(0, 500)}`);
+                            }
+                        })
+
+                        .then(data => {
+                            Swal.close();
+
+                            if (data.success) {
+                                showSuccessWithActions(data);
+                            } else {
+                                showSmartError('Error en la inscripción', data.message, data.error_code);
+                            }
+                        })
+                        .catch(error => {
+                            Swal.close();
+                            console.error('Error:', error);
+                            showSmartError('Error de conexión', error.message);
+                        })
+                        .finally(() => {
+                            submitBtn.innerHTML = originalText;
+                            submitBtn.disabled = false;
+                        });
+                });
+
+                // ========================
+                // INICIALIZACIÓN
+                // ========================
+                function init() {
+                    console.log('=== INICIANDO CONFIGURACIÓN DEL FORMULARIO ===');
+
+                    // Configurar estado inicial
+                    updateStepper(1);
+
+                    // Verificar que todos los elementos necesarios existan
+                    const elementosRequeridos = [
+                        'ap_dni', 'ap_nombres', 'ap_apellido_paterno', 'ap_apellido_materno',
+                        'ap_fecha_nacimiento', 'ap_telefono', 'ap_direccion',
+                        'apoderado_departamento', 'apoderado_provincia', 'apoderado_distrito'
+                    ];
+
+                    console.log('Verificando elementos del apoderado:');
+                    elementosRequeridos.forEach(id => {
+                        const elemento = document.getElementById(id);
+                        console.log(`${id}: ${!!elemento ? '✅ Existe' : '❌ No existe'}`);
+                    });
+
+                    // Configurar apoderado con timing correcto
+                    setTimeout(() => {
+                        console.log('=== CONFIGURANDO APODERADO (200ms) ===');
+
+                        // Agregar event listeners a todos los radio buttons de parentesco
+                        const parentescoRadios = document.querySelectorAll('input[name="ap_parentesco"]');
+                        console.log('Radio buttons de parentesco encontrados:', parentescoRadios.length);
+
+                        parentescoRadios.forEach((radio, index) => {
+                            console.log(`Radio ${index}: value="${radio.value}", checked=${radio.checked}`);
+                            radio.addEventListener('change', handleParentescoChange);
+                        });
+
+                        // Configurar estado inicial del apoderado
+                        const parentescoNinguno = document.querySelector('input[name="ap_parentesco"][value="Ninguno"]');
+                        if (parentescoNinguno) {
+                            console.log('Configurando estado inicial: Ninguno seleccionado');
+                            parentescoNinguno.checked = true;
+                            handleParentescoChange();
+                        } else {
+                            console.log('❌ No se encontró el radio button "Ninguno"');
+                        }
+
+                        console.log('Event listeners del apoderado configurados');
+                    }, 200);
+
+                    // Configurar otros elementos con timing adicional
+                    setTimeout(() => {
+                        console.log('=== CONFIGURANDO OTROS ELEMENTOS (300ms) ===');
+
+                        // Trigger inicial para discapacidad
+                        const discapacidadNinguna = document.querySelector('input[name="discapacidad"][value="Ninguna"]');
+                        if (discapacidadNinguna) {
+                            discapacidadNinguna.checked = true;
+                            discapacidadNinguna.dispatchEvent(new Event('change'));
+                            console.log('✅ Discapacidad configurada');
+                        } else {
+                            console.log('❌ No se encontró el radio button de discapacidad');
+                        }
+
+                        // Trigger inicial para medio de difusión
+                        const medioInternet = document.querySelector('input[name="medio"][value="Internet"]');
+                        if (medioInternet) {
+                            medioInternet.checked = true;
+                            medioInternet.dispatchEvent(new Event('change'));
+                            console.log('✅ Medio de difusión configurado');
+                        } else {
+                            console.log('❌ No se encontró el radio button de medio de difusión');
+                        }
+
+                        console.log('Configuración inicial completada');
+                    }, 300);
+
+                    // Verificación final después de todo el setup
+                    setTimeout(() => {
+                        console.log('=== VERIFICACIÓN FINAL (500ms) ===');
+                        const apNombres = document.getElementById('ap_nombres');
+                        const parentesco = document.querySelector('input[name="ap_parentesco"]:checked')?.value;
+
+                        console.log('Estado final del apoderado:');
+                        console.log('- Parentesco seleccionado:', parentesco);
+                        console.log('- Campo ap_nombres existe:', !!apNombres);
+                        console.log('- Campo ap_nombres disabled:', apNombres?.disabled);
+                        console.log('- Campo ap_nombres required:', apNombres?.required);
+                        console.log('- Campo ap_nombres value:', apNombres?.value);
+                    }, 500);
+
+                    console.log('Formulario de inscripción inicializado correctamente');
+                }
+
+                // Ejecutar inicialización
+                init();
+            });
 
 // ========================
 // FUNCIONES AUXILIARES
@@ -1258,40 +1452,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // Función para formatear números de teléfono
 function formatPhoneNumber(input) {
-    let value = input.value.replace(/\D/g, '');
-    if (value.length > 9) {
-        value = value.slice(0, 9);
-    }
-    input.value = value;
-}
-
-// Función para formatear DNI
-function formatDNI(input) {
-    let value = input.value.replace(/\D/g, '');
-    if (value.length > 8) {
-        value = value.slice(0, 8);
-    }
-    input.value = value;
-}
-
-// Aplicar formateo a campos específicos
-document.addEventListener('DOMContentLoaded', function () {
-    // Formatear DNI
-    const dniInputs = document.querySelectorAll('#dni, #ap_dni');
-    dniInputs.forEach(input => {
-        input.addEventListener('input', function () {
-            formatDNI(this);
-        });
-    });
-
-    // Formatear teléfonos
-    const phoneInputs = document.querySelectorAll('#telefono, #ap_telefono');
-    phoneInputs.forEach(input => {
-        input.addEventListener('input', function () {
-            formatPhoneNumber(this);
-        });
-    });
-});ction formatPhoneNumber(input) {
     let value = input.value.replace(/\D/g, '');
     if (value.length > 9) {
         value = value.slice(0, 9);
