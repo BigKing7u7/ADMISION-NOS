@@ -1305,47 +1305,31 @@ document.addEventListener('DOMContentLoaded', function () {
         input.addEventListener('input', function () {
             formatDNI(this);
         });
-    });
 
-    // Formatear teléfonos
-    const phoneInputs = document.querySelectorAll('#telefono, #ap_telefono');
-    phoneInputs.forEach(input => {
-        input.addEventListener('input', function () {
-            formatPhoneNumber(this);
+        // Función para formatear DNI
+        function formatDNI(input) {
+            let value = input.value.replace(/\D/g, '');
+            if (value.length > 8) {
+                value = value.slice(0, 8);
+            }
+            input.value = value;
+        }
+
+        // Aplicar formateo a campos específicos
+        document.addEventListener('DOMContentLoaded', function () {
+            // Formatear DNI
+            const dniInputs = document.querySelectorAll('#dni, #ap_dni');
+            dniInputs.forEach(input => {
+                input.addEventListener('input', function () {
+                    formatDNI(this);
+                });
+            });
+
+            // Formatear teléfonos
+            const phoneInputs = document.querySelectorAll('#telefono, #ap_telefono');
+            phoneInputs.forEach(input => {
+                input.addEventListener('input', function () {
+                    formatPhoneNumber(this);
+                });
+            });
         });
-    });
-});ction formatPhoneNumber(input) {
-    let value = input.value.replace(/\D/g, '');
-    if (value.length > 9) {
-        value = value.slice(0, 9);
-    }
-    input.value = value;
-}
-
-// Función para formatear DNI
-function formatDNI(input) {
-    let value = input.value.replace(/\D/g, '');
-    if (value.length > 8) {
-        value = value.slice(0, 8);
-    }
-    input.value = value;
-}
-
-// Aplicar formateo a campos específicos
-document.addEventListener('DOMContentLoaded', function () {
-    // Formatear DNI
-    const dniInputs = document.querySelectorAll('#dni, #ap_dni');
-    dniInputs.forEach(input => {
-        input.addEventListener('input', function () {
-            formatDNI(this);
-        });
-    });
-
-    // Formatear teléfonos
-    const phoneInputs = document.querySelectorAll('#telefono, #ap_telefono');
-    phoneInputs.forEach(input => {
-        input.addEventListener('input', function () {
-            formatPhoneNumber(this);
-        });
-    });
-});
