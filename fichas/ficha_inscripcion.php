@@ -238,9 +238,13 @@ $pdf->AddPage();
 $pdf->SetAutoPageBreak(true, 25);
 
 // --- Código de inscripción ---
+$codigo_prefix = defined('CODIGO_PREFIX') ? CODIGO_PREFIX : 'INS-';
+$codigo_year = defined('CODIGO_YEAR') ? CODIGO_YEAR : date('Y');
+$codigo_completo = $codigo_prefix . $codigo_year . '-' . str_pad($inscripcion['inscripcion_id'], 3, '0', STR_PAD_LEFT);
+
 $pdf->SetFont('Arial', 'B', 12);
 $pdf->SetTextColor(34, 34, 34);
-$pdf->Cell(0, 10, utf8_decode("Código de Inscripción: ") . $codigo_prefix . str_pad($inscripcion['inscripcion_id'], 3, '0', STR_PAD_LEFT), 0, 1, 'R');
+$pdf->Cell(0, 10, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', "Código de Inscripción: ") . $codigo_completo, 0, 1, 'R');
 $pdf->Ln(2);
 
 // --- Foto y datos personales alineados ---
@@ -250,7 +254,7 @@ if ($foto_exists) {
 }
 $pdf->SetXY(50, $yStart);
 $pdf->SetFont('Arial', 'B', 12);
-$pdf->Cell(0, 8, utf8_decode('Datos Personales'), 0, 1, 'L');
+$pdf->Cell(0, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Datos Personales'), 0, 1, 'L');
 $pdf->SetFont('Arial', '', 11);
 $pdf->SetFillColor(245, 245, 245);
 
@@ -273,7 +277,7 @@ $pdf->Cell(25, 8, 'Estado:', 0, 0, 'L', true);
 $pdf->Cell(0, 8, $defaultVal($estado), 0, 1, 'L', true);
 
 $pdf->SetX(50);
-$pdf->Cell(35, 8, 'Dirección:', 0, 0, 'L', true);
+$pdf->Cell(35, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Dirección:'), 0, 0, 'L', true);
 $pdf->Cell(50, 8, $defaultVal($inscripcion['direccion']), 0, 0, 'L', true);
 $pdf->Cell(25, 8, 'Domicilio:', 0, 0, 'L', true);
 $pdf->Cell(0, 8, $defaultVal($ubigeo_domicilio), 0, 1, 'L', true);
@@ -281,7 +285,7 @@ $pdf->Cell(0, 8, $defaultVal($ubigeo_domicilio), 0, 1, 'L', true);
 $pdf->SetX(50);
 $pdf->Cell(35, 8, 'Lugar Nac.:', 0, 0, 'L', true);
 $pdf->Cell(50, 8, $defaultVal($ubigeo_nacimiento), 0, 0, 'L', true);
-$pdf->Cell(25, 8, 'Teléfono:', 0, 0, 'L', true);
+$pdf->Cell(25, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Teléfono:'), 0, 0, 'L', true);
 $pdf->Cell(0, 8, $defaultVal($inscripcion['telefono']), 0, 1, 'L', true);
 
 $pdf->SetX(50);
@@ -292,44 +296,85 @@ $pdf->Ln(2);
 
 // --- Datos académicos ---
 $pdf->SetFont('Arial', 'B', 12);
-$pdf->Cell(0, 8, utf8_decode('Datos Académicos'), 0, 1, 'L');
+$pdf->Cell(0, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Datos Académicos'), 0, 1, 'L');
 $pdf->SetFont('Arial', '', 11);
 
-$pdf->Cell(35, 8, 'Carrera:', 0, 0, 'L', true);
-$pdf->Cell(60, 8, $defaultVal($inscripcion['nombre_programa']), 0, 0, 'L', true);
-$pdf->Cell(25, 8, 'Modalidad:', 0, 0, 'L', true);
-$pdf->Cell(0, 8, $defaultVal($inscripcion['modalidad']), 0, 1, 'L', true);
+// Primera opción de programa
+$pdf->Cell(35, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Carrera (1° opción):'), 0, 0, 'L', true);
+$pdf->Cell(0, 8, $defaultVal($inscripcion['nombre_programa']), 0, 1, 'L', true);
 
-$pdf->Cell(35, 8, utf8_decode('Año de egreso:'), 0, 0, 'L', true);
-$pdf->Cell(60, 8, $defaultVal($inscripcion['ano_egreso']), 0, 0, 'L', true);
-$pdf->Cell(25, 8, 'Proceso Adm.:', 0, 0, 'L', true);
-$pdf->Cell(0, 8, $defaultVal($inscripcion['proceso_admision_nombre']), 0, 1, 'L', true);
+// Segunda opción de programa (si existe)
+$stmt = $dbh->prepare("
+    SELECT pr.nombre_programa 
+    FROM inscripcion_programa ip
+    JOIN programa pr ON ip.programa_id = pr.id
+    WHERE ip.inscripcion_id = :ins_id AND ip.orden = 2
+");
+$stmt->execute([':ins_id' => $inscripcion['inscripcion_id']]);
+$programa2 = $stmt->fetchColumn();
+if ($programa2) {
+    $pdf->Cell(35, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Carrera (2° opción):'), 0, 0, 'L', true);
+    $pdf->Cell(0, 8, $defaultVal($programa2), 0, 1, 'L', true);
+}
 
-$pdf->Cell(35, 8, utf8_decode('Fecha Inscripción:'), 0, 0, 'L', true);
+$pdf->Cell(35, 8, 'Modalidad:', 0, 0, 'L', true);
+$pdf->Cell(60, 8, $defaultVal($inscripcion['modalidad']), 0, 0, 'L', true);
+$pdf->Cell(25, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Año egreso:'), 0, 0, 'L', true);
+$pdf->Cell(0, 8, $defaultVal($inscripcion['ano_egreso']), 0, 1, 'L', true);
+
+$pdf->Cell(35, 8, 'Proceso Adm.:', 0, 0, 'L', true);
+$pdf->Cell(60, 8, $defaultVal($inscripcion['proceso_admision_nombre']), 0, 0, 'L', true);
+$pdf->Cell(25, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Fecha Insc.:'), 0, 0, 'L', true);
 $pdf->Cell(0, 8, (!empty($inscripcion['created_at']) ? date('d/m/Y', strtotime($inscripcion['created_at'])) : '-'), 0, 1, 'L', true);
 
 $pdf->Ln(2);
 
-// --- Discapacidad y medio de difusión ---
+// --- Apoderado (si existe) ---
+$stmt = $dbh->prepare("SELECT * FROM apoderado WHERE inscripcion_id = :ins_id");
+$stmt->execute([':ins_id' => $inscripcion['inscripcion_id']]);
+$apoderado = $stmt->fetch(PDO::FETCH_ASSOC);
+
+if ($apoderado) {
+    $pdf->SetFont('Arial', 'B', 12);
+    $pdf->Cell(0, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Datos del Apoderado'), 0, 1, 'L');
+    $pdf->SetFont('Arial', '', 11);
+    
+    $pdf->Cell(35, 8, 'Parentesco:', 0, 0, 'L', true);
+    $pdf->Cell(60, 8, $defaultVal($apoderado['parentesco']), 0, 0, 'L', true);
+    $pdf->Cell(25, 8, 'DNI:', 0, 0, 'L', true);
+    $pdf->Cell(0, 8, $defaultVal($apoderado['dni']), 0, 1, 'L', true);
+    
+    $pdf->Cell(35, 8, 'Nombres:', 0, 0, 'L', true);
+    $pdf->Cell(0, 8, $defaultVal($apoderado['nombres'] . ' ' . $apoderado['apellido_paterno'] . ' ' . $apoderado['apellido_materno']), 0, 1, 'L', true);
+    
+    $pdf->Cell(35, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Teléfono:'), 0, 0, 'L', true);
+    $pdf->Cell(60, 8, $defaultVal($apoderado['telefono']), 0, 0, 'L', true);
+    $pdf->Cell(25, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Dirección:'), 0, 0, 'L', true);
+    $pdf->Cell(0, 8, $defaultVal($apoderado['direccion']), 0, 1, 'L', true);
+    
+    $pdf->Ln(2);
+}
+
+// --- Información adicional ---
 $pdf->SetFont('Arial', 'B', 12);
-$pdf->Cell(0, 8, utf8_decode('Información Adicional'), 0, 1, 'L');
+$pdf->Cell(0, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Información Adicional'), 0, 1, 'L');
 $pdf->SetFont('Arial', '', 11);
 
 $pdf->Cell(35, 8, 'Discapacidad:', 0, 0, 'L', true);
 $pdf->Cell(60, 8, $defaultVal($inscripcion['discapacidad']), 0, 0, 'L', true);
-$pdf->Cell(25, 8, utf8_decode('Descripción:'), 0, 0, 'L', true);
+$pdf->Cell(25, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Descripción:'), 0, 0, 'L', true);
 $pdf->Cell(0, 8, $defaultVal($inscripcion['desc_discapacidad']), 0, 1, 'L', true);
 
-$pdf->Cell(35, 8, utf8_decode('Medio Difusión:'), 0, 0, 'L', true);
+$pdf->Cell(35, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Medio Difusión:'), 0, 0, 'L', true);
 $pdf->Cell(60, 8, $defaultVal($inscripcion['medio_difusion']), 0, 0, 'L', true);
-$pdf->Cell(25, 8, utf8_decode('Otro Medio:'), 0, 0, 'L', true);
+$pdf->Cell(25, 8, 'Otro:', 0, 0, 'L', true);
 $pdf->Cell(0, 8, $defaultVal($inscripcion['medio_otro']), 0, 1, 'L', true);
 
 $pdf->Ln(4);
 
 $pdf->SetFont('Arial', 'I', 10);
 $pdf->SetTextColor(120,120,120);
-$pdf->Cell(0, 8, utf8_decode('Firma del postulante: _____________________________________________'), 0, 1, 'L');
+$pdf->Cell(0, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Firma del postulante: _____________________________________________'), 0, 1, 'L');
 $pdf->Ln(2);
 
 // Mostrar en navegador (no forzar descarga)
