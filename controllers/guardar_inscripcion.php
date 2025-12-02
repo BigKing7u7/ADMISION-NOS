@@ -21,107 +21,9 @@ error_log("FILES data: " . print_r($_FILES, true));
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../includes/dbconnection.php';
 require_once __DIR__ . '/../includes/functions.php';
-require_once(__DIR__ . '/../includes/fpdf/fpdf.php');
+// FPDF solo se usa en fichas/ficha_inscripcion.php (generación dinámica)
 
-// Función para generar y guardar la ficha PDF (diseño similar a ver_inscripcion.php)
-function generarYGuardarFichaPDF($dbh, $codigo, $inscripcion_id) {
-    // Obtener datos básicos de la inscripción (similar a ver_inscripcion.php)
-    $stmt = $dbh->prepare("
-        SELECT i.id, i.proceso_admision_id, i.modalidad_id, i.discapacidad, i.medio_difusion, 
-               i.codigo_inscripcion, i.estado_inscripcion_id,
-               p.dni, p.nombres, p.apellido_paterno, p.apellido_materno, p.email, p.telefono, p.foto
-        FROM inscripcion i
-        JOIN postulante p ON i.postulante_id = p.id
-        WHERE i.codigo_inscripcion = :codigo
-    ");
-    $stmt->execute([':codigo' => $codigo]);
-    $inscripcion = $stmt->fetch(PDO::FETCH_ASSOC);
-    
-    if (!$inscripcion) return;
-    
-    // Obtener datos adicionales
-    $stmt2 = $dbh->prepare("SELECT p.nombre_programa FROM inscripcion_programa ip JOIN programa p ON ip.programa_id = p.id WHERE ip.inscripcion_id = :ins AND ip.orden = 1");
-    $stmt2->execute([':ins' => $inscripcion['id']]);
-    $carrera = $stmt2->fetchColumn() ?: '-';
-    
-    $stmt3 = $dbh->prepare("SELECT nombre FROM modalidad WHERE id = :id");
-    $stmt3->execute([':id' => $inscripcion['modalidad_id']]);
-    $modalidad = $stmt3->fetchColumn() ?: '-';
-    
-    $stmt4 = $dbh->prepare("SELECT nombre FROM proceso_admision WHERE id = :id");
-    $stmt4->execute([':id' => $inscripcion['proceso_admision_id']]);
-    $proceso_admision = $stmt4->fetchColumn() ?: '-';
-    
-    $stmt5 = $dbh->prepare("SELECT nombre FROM estado_inscripcion WHERE id = :id");
-    $stmt5->execute([':id' => $inscripcion['estado_inscripcion_id']]);
-    $estado_nombre = $stmt5->fetchColumn() ?: '-';
-    
-    $foto_path = __DIR__ . '/../uploads/fotos/' . $inscripcion['foto'];
-    $foto_exists = !empty($inscripcion['foto']) && file_exists($foto_path);
-    
-    // Clase PDF con diseño tipo "Detalle de Inscripción"
-    class FichaDetallePDF extends FPDF {
-        function Header() {
-            $this->SetFont('Arial', 'B', 20);
-            $this->SetTextColor(22, 163, 74); // Verde #16a34a
-            $this->Cell(0, 15, utf8_decode('Detalle de Inscripción'), 0, 1, 'L');
-            $this->Ln(5);
-        }
-        function Footer() {
-            $this->SetY(-15);
-            $this->SetFont('Arial', 'I', 9);
-            $this->SetTextColor(120,120,120);
-            $this->Cell(0, 10, utf8_decode('Documento generado automáticamente - Admisión NOS'), 0, 0, 'C');
-        }
-    }
-    
-    $pdf = new FichaDetallePDF();
-    $pdf->AddPage();
-    $pdf->SetAutoPageBreak(true, 20);
-    
-    // Foto centrada (circular en PDF es complejo, se muestra rectangular)
-    if ($foto_exists) {
-        $pdf->Image($foto_path, 85, 35, 30, 30);
-    }
-    $pdf->Ln(50);
-    
-    // Tabla de datos (similar a ver_inscripcion.php)
-    $pdf->SetFont('Arial', '', 11);
-    $pdf->SetFillColor(245, 245, 245);
-    $pdf->SetDrawColor(200, 200, 200);
-    
-    $datos = [
-        ['Código', $inscripcion['codigo_inscripcion'] ?? $codigo],
-        ['Nombres', $inscripcion['nombres']],
-        ['Apellidos', trim(($inscripcion['apellido_paterno'] ?? '') . ' ' . ($inscripcion['apellido_materno'] ?? ''))],
-        ['DNI', $inscripcion['dni']],
-        ['Proceso de Admisión', $proceso_admision],
-        ['Carrera', $carrera],
-        ['Modalidad', $modalidad],
-        ['Email', $inscripcion['email']],
-        ['Teléfono', $inscripcion['telefono']],
-        ['Estado', $estado_nombre]
-    ];
-    
-    foreach ($datos as $fila) {
-        $pdf->SetFont('Arial', 'B', 10);
-        $pdf->SetFillColor(245, 245, 245);
-        $pdf->Cell(60, 10, utf8_decode($fila[0] . ':'), 1, 0, 'L', true);
-        $pdf->SetFont('Arial', '', 10);
-        $pdf->SetFillColor(255, 255, 255);
-        $pdf->Cell(0, 10, utf8_decode($fila[1]), 1, 1, 'L', true);
-    }
-    
-    // Guardar PDF usando el código EXACTO de la BD (sin normalizar)
-    $fichasDir = __DIR__ . '/../fichas/';
-    if (!is_dir($fichasDir)) {
-        mkdir($fichasDir, 0755, true);
-    }
-    $nombreArchivo = 'ficha_' . $codigo . '.pdf';
-    $rutaCompleta = $fichasDir . $nombreArchivo;
-    
-    $pdf->Output('F', $rutaCompleta);
-}
+// Función de generación de PDF removida - se usa generación dinámica vía fichas/ficha_inscripcion.php
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
@@ -567,13 +469,7 @@ $codigo = (string)$stmt_codigo->fetchColumn();
 
     $dbh->commit();
     
-    // Generar y guardar automáticamente la ficha PDF
-    try {
-        generarYGuardarFichaPDF($dbh, $codigo, $inscripcion_id);
-    } catch (Exception $e) {
-        error_log("Error al generar ficha PDF: " . $e->getMessage());
-        // No fallar la inscripción si falla el PDF
-    }
+    // PDF se genera dinámicamente vía fichas/ficha_inscripcion.php cuando el usuario lo descarga
     
     echo json_encode([
         'success' => true, 

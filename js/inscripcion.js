@@ -1,373 +1,15 @@
-// inscripcion.js - Script completo para formulario de inscripción
+// inscripcion.js - Script optimizado para formulario de inscripción
 document.addEventListener('DOMContentLoaded', function () {
     // ========================
-    // VARIABLES GLOBALES
+    // CONFIGURACIÓN Y CONSTANTES
     // ========================
-    const step1 = document.getElementById('step1');
-    const step2 = document.getElementById('step2');
-    const nextBtn = document.getElementById('next1');
-    const prevBtn = document.getElementById('prev2');
-    const form = document.getElementById('inscripcionForm');
-
-    // Datos JSON del servidor
-    let programasData = [];
-    let ubigeosData = [];
-
-    try {
-        const programasScript = document.getElementById('programasData');
-        const ubigeosScript = document.getElementById('ubigeosData');
-
-        if (programasScript) {
-            programasData = JSON.parse(programasScript.textContent);
-        }
-        if (ubigeosScript) {
-            ubigeosData = JSON.parse(ubigeosScript.textContent);
-        }
-    } catch (e) {
-        console.error('Error al cargar datos JSON:', e);
-    }
-
-    // Variables para cropper
-    let cropper;
-    let currentPhotoFile = null;
-
-    // Configuración de archivos (consistente con config.php)
     const FILE_CONFIG = {
-        maxSize: 2 * 1024 * 1024, // 2MB como en config.php
+        maxSize: 2 * 1024 * 1024, // 2MB
         allowedTypes: ['application/pdf', 'image/jpeg', 'image/jpg', 'image/png'],
-        allowedExtensions: ['pdf', 'jpg', 'jpeg', 'png'],
-        documentosObligatorios: [1, 2, 3, 4, 5] // IDs de documentos obligatorios según BD
+        documentosObligatorios: [1, 2, 3, 4, 5]
     };
 
-    // ========================
-    // NAVEGACIÓN ENTRE PASOS
-    // ========================
-    nextBtn.addEventListener('click', function (e) {
-        e.preventDefault();
-        if (validateStep1()) {
-            // Sincronizar el DNI al paso 2
-            const dniPaso1 = document.getElementById('dni').value.trim();
-            const dniPaso2 = document.getElementById('dni_paso2');
-            if (dniPaso2) {
-                dniPaso2.value = dniPaso1;
-            }
-            goToStep(2);
-        }
-    });
-
-    prevBtn.addEventListener('click', function (e) {
-        e.preventDefault();
-        goToStep(1);
-    });
-
-    function goToStep(stepNumber) {
-        // Ocultar todos los pasos
-        document.querySelectorAll('.form-step').forEach(step => {
-            step.classList.remove('active');
-        });
-
-        // Mostrar el paso correspondiente
-        if (stepNumber === 1) {
-            step1.classList.add('active');
-        } else if (stepNumber === 2) {
-            step2.classList.add('active');
-        }
-
-        // Actualizar stepper visual
-        updateStepper(stepNumber);
-
-        // Scroll hacia arriba
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function updateStepper(activeStep) {
-        const steps = document.querySelectorAll('.stepper .step');
-        steps.forEach((step, index) => {
-            if (index + 1 <= activeStep) {
-                step.classList.add('active');
-            } else {
-                step.classList.remove('active');
-            }
-        });
-    }
-
-    // ========================
-    // VALIDACIONES
-    // ========================
-    function validateStep1() {
-        const errors = [];
-
-        // Validar DNI
-        const dni = document.getElementById('dni').value.trim();
-        if (!dni) {
-            errors.push('El DNI es obligatorio');
-        } else if (!/^\d{8}$/.test(dni)) {
-            errors.push('El DNI debe tener exactamente 8 dígitos');
-        }
-
-        // Validar proceso de admisión
-        const proceso = document.getElementById('proceso_admision').value;
-        if (!proceso) {
-            errors.push('Debe seleccionar un proceso de admisión');
-        }
-
-        // Validar modalidad
-        const modalidad = document.getElementById('modalidad_id').value;
-        if (!modalidad) {
-            errors.push('Debe seleccionar una modalidad de admisión');
-        }
-
-        // Validar primera opción de programa
-        const programa1 = document.getElementById('programa1_id').value;
-        if (!programa1) {
-            errors.push('Debe seleccionar su primera opción de carrera');
-        }
-
-        // Validar segunda opción si está marcada
-        const segundaOpcion = document.getElementById('segunda_opcion').checked;
-        if (segundaOpcion) {
-            const programa2 = document.getElementById('programa2_id').value;
-            if (!programa2) {
-                errors.push('Debe seleccionar su segunda opción de carrera');
-            } else if (programa1 === programa2) {
-                errors.push('Las dos opciones de carrera deben ser diferentes');
-            }
-        }
-
-        // Validar tipo de exoneración si es necesario
-        const modalidadSelect = document.getElementById('modalidad_id');
-        const modalidadText = modalidadSelect.options[modalidadSelect.selectedIndex]?.text?.toLowerCase();
-        if (modalidadText && modalidadText.includes('exoner')) {
-            const tipoExoneracion = document.getElementById('tipo_exoneracion_id').value;
-            if (!tipoExoneracion) {
-                errors.push('Debe seleccionar el tipo de exoneración');
-            }
-        }
-
-        // Mostrar errores si los hay
-        if (errors.length > 0) {
-            showError('Errores en el Paso 1:', errors);
-            return false;
-        }
-
-        return true;
-    }
-
-    function validateStep2() {
-        const errors = [];
-
-        // Validar datos básicos
-        const nombres = document.getElementById('nombres').value.trim();
-        const apellidoPaterno = document.getElementById('apellido_paterno').value.trim();
-        const fechaNacimiento = document.getElementById('fecha_nacimiento').value;
-        const email = document.getElementById('email').value.trim();
-        const telefono = document.getElementById('telefono').value.trim();
-        const anoEgreso = document.getElementById('ano_egreso').value;
-        const direccion = document.getElementById('direccion').value.trim();
-
-        if (!nombres) errors.push('Los nombres son obligatorios');
-        if (!apellidoPaterno) errors.push('El apellido paterno es obligatorio');
-        if (!fechaNacimiento) errors.push('La fecha de nacimiento es obligatoria');
-        if (!email) errors.push('El email es obligatorio');
-        if (!telefono) errors.push('El teléfono es obligatorio');
-        if (!anoEgreso) errors.push('El año de egreso es obligatorio');
-        if (!direccion) errors.push('La dirección es obligatoria');
-
-        // Validar formato de email
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (email && !emailRegex.test(email)) {
-            errors.push('El formato del email no es válido');
-        }
-
-        // Validar formato de teléfono
-        if (telefono && !/^\d{9}$/.test(telefono)) {
-            errors.push('El teléfono debe tener 9 dígitos');
-        }
-
-        // Validar año de egreso
-        const currentYear = new Date().getFullYear();
-        if (anoEgreso && (anoEgreso < 1900 || anoEgreso > currentYear)) {
-            errors.push('El año de egreso no es válido');
-        }
-
-        // Validar ubigeos del postulante
-        const ubigeoFields = [
-            ['nacimiento', 'nacimiento'],
-            ['domicilio', 'domicilio actual']
-        ];
-
-        ubigeoFields.forEach(([prefix, label]) => {
-            const dep = document.getElementById(`${prefix}_departamento`).value;
-            const prov = document.getElementById(`${prefix}_provincia`).value;
-            const dist = document.getElementById(`${prefix}_distrito`).value;
-
-            if (!dep) errors.push(`Debe seleccionar el departamento de ${label}`);
-            if (!prov) errors.push(`Debe seleccionar la provincia de ${label}`);
-            if (!dist) errors.push(`Debe seleccionar el distrito de ${label}`);
-        });
-
-        // Validar apoderado si es necesario
-        const parentesco = document.querySelector('input[name="ap_parentesco"]:checked')?.value;
-        console.log('Validando apoderado - Parentesco:', parentesco);
-
-        if (parentesco && parentesco !== 'Ninguno') {
-            const apDni = document.getElementById('ap_dni');
-            const apNombres = document.getElementById('ap_nombres');
-            const apApellidoPaterno = document.getElementById('ap_apellido_paterno');
-            const apFechaNacimiento = document.getElementById('ap_fecha_nacimiento');
-
-            console.log('Estado de campos del apoderado:');
-            console.log('apDni:', {
-                value: apDni?.value,
-                disabled: apDni?.disabled,
-                required: apDni?.required,
-                element: apDni
-            });
-            console.log('apNombres:', {
-                value: apNombres?.value,
-                disabled: apNombres?.disabled,
-                required: apNombres?.required,
-                element: apNombres
-            });
-            console.log('apApellidoPaterno:', {
-                value: apApellidoPaterno?.value,
-                disabled: apApellidoPaterno?.disabled,
-                required: apApellidoPaterno?.required,
-                element: apApellidoPaterno
-            });
-            console.log('apFechaNacimiento:', {
-                value: apFechaNacimiento?.value,
-                disabled: apFechaNacimiento?.disabled,
-                required: apFechaNacimiento?.required,
-                element: apFechaNacimiento
-            });
-
-            // Verificar que los campos estén habilitados y tengan valor
-            if (!apDni || apDni.disabled || !apDni.value.trim()) {
-                console.log('Error: DNI del apoderado vacío o deshabilitado');
-                errors.push('El DNI del apoderado es obligatorio');
-            }
-
-            if (!apNombres || apNombres.disabled || !apNombres.value.trim()) {
-                console.log('Error: Nombres del apoderado vacíos o deshabilitados');
-                console.log('Valor de apNombres:', apNombres?.value);
-                console.log('Disabled:', apNombres?.disabled);
-                errors.push('Los nombres del apoderado son obligatorios');
-            }
-
-            if (!apApellidoPaterno || apApellidoPaterno.disabled || !apApellidoPaterno.value.trim()) {
-                console.log('Error: Apellido paterno del apoderado vacío o deshabilitado');
-                errors.push('El apellido paterno del apoderado es obligatorio');
-            }
-
-            if (!apFechaNacimiento || apFechaNacimiento.disabled || !apFechaNacimiento.value) {
-                console.log('Error: Fecha de nacimiento del apoderado vacía o deshabilitada');
-                errors.push('La fecha de nacimiento del apoderado es obligatoria');
-            }
-
-            if (apDni && apDni.value.trim() && !/^\d{8}$/.test(apDni.value.trim())) {
-                errors.push('El DNI del apoderado debe tener 8 dígitos');
-            }
-
-            // Validar ubigeo del apoderado solo si los campos están habilitados
-            const apDep = document.getElementById('apoderado_departamento');
-            const apProv = document.getElementById('apoderado_provincia');
-            const apDist = document.getElementById('apoderado_distrito');
-
-            console.log('Estado de ubigeos del apoderado:');
-            console.log('Departamento:', apDep?.value, 'Disabled:', apDep?.disabled);
-            console.log('Provincia:', apProv?.value, 'Disabled:', apProv?.disabled);
-            console.log('Distrito:', apDist?.value, 'Disabled:', apDist?.disabled);
-
-            if (!apDep || (!apDep.disabled && !apDep.value)) errors.push('Debe seleccionar el departamento del apoderado');
-            if (!apProv || (!apProv.disabled && !apProv.value)) errors.push('Debe seleccionar la provincia del apoderado');
-            if (!apDist || (!apDist.disabled && !apDist.value)) errors.push('Debe seleccionar el distrito del apoderado');
-        }
-
-        // Validar documentos obligatorios (IDs 1-5 según la BD)
-        const documentosObligatorios = FILE_CONFIG.documentosObligatorios;
-        documentosObligatorios.forEach(docId => {
-            // Si es el documento extra (6), solo validar si está habilitado y requerido
-            if (docId === 6) {
-                const docExtra = document.getElementById('doc_extra');
-                if (docExtra && !docExtra.disabled && docExtra.required && !docExtra.files.length) {
-                    const label = docExtra.parentElement.querySelector('label').textContent.trim();
-                    errors.push(`El documento "${label}" es obligatorio para exonerados`);
-                }
-            } else {
-                const fileInput = document.querySelector(`input[name="doc_${docId}"]`);
-                if (fileInput && !fileInput.files.length) {
-                    const label = fileInput.previousElementSibling.textContent.replace('*', '').trim();
-                    errors.push(`El documento "${label}" es obligatorio`);
-                }
-            }
-        });
-
-        // Validar términos y condiciones
-        const acepto = document.getElementById('acepto').checked;
-        if (!acepto) {
-            errors.push('Debe aceptar los términos y condiciones');
-        }
-
-        return errors;
-    }
-
-    function showError(title, errors) {
-        const errorMsg = `${title}\n\n• ${errors.join('\n• ')}`;
-        if (typeof Swal !== 'undefined') {
-            Swal.fire({
-                icon: 'error',
-                title: title,
-                html: errors.map(error => `• ${error}`).join('<br>'),
-                confirmButtonText: 'Entendido'
-            });
-        } else {
-            alert(errorMsg);
-        }
-    }
-
-    function showSuccess(title, message) {
-        if (typeof Swal !== 'undefined') {
-            Swal.fire({
-                icon: 'success',
-                title: title,
-                text: message,
-                confirmButtonText: 'OK'
-            });
-        } else {
-            alert(`${title}\n\n${message}`);
-        }
-    }
-
-    // ========================
-    // MANEJO DE SEGUNDA OPCIÓN
-    // ========================
-    const segundaOpcion = document.getElementById('segunda_opcion');
-    const programa2Container = document.getElementById('programa2Container');
-
-    segundaOpcion.addEventListener('change', function () {
-        if (this.checked) {
-            programa2Container.style.display = 'block';
-            // Copiar opciones del primer select al segundo
-            const programa1 = document.getElementById('programa1_id');
-            const programa2 = document.getElementById('programa2_id');
-            programa2.innerHTML = programa1.innerHTML;
-        } else {
-            programa2Container.style.display = 'none';
-            document.getElementById('programa2_id').value = '';
-        }
-    });
-
-    // ========================
-    // MANEJO DE MODALIDAD Y EXONERACIÓN
-    // ========================
-    const modalidadSelect = document.getElementById('modalidad_id');
-    const tipoExoneracionContainer = document.getElementById('tipoExoneracionContainer');
-    const docExtraInput = document.getElementById('doc_extra');
-    const tipoExoneracionSelect = document.getElementById('tipo_exoneracion_id');
-
-    // Mapeo de documentos extra por tipo de exoneración
-    const documentosExtraPorExoneracion = {
+    const DOCUMENTOS_EXTRA = {
         '1': { label: 'Resolución de Primeros Puestos', required: true },
         '2': { label: 'Certificado de Discapacidad', required: true },
         '3': { label: 'Resolución PIR', required: true },
@@ -376,797 +18,472 @@ document.addEventListener('DOMContentLoaded', function () {
         '6': { label: 'Constancia CEPRE', required: true }
     };
 
-    function actualizarDocumentoExtra() {
-        const modalidadText = modalidadSelect.options[modalidadSelect.selectedIndex]?.text?.toLowerCase();
-        let tipoExoId = tipoExoneracionSelect ? tipoExoneracionSelect.value : '';
-        if (docExtraInput) {
-            if (modalidadText && modalidadText.includes('exoner') && tipoExoId && documentosExtraPorExoneracion[tipoExoId]) {
-                const docInfo = documentosExtraPorExoneracion[tipoExoId];
-                docExtraInput.disabled = false;
-                docExtraInput.required = docInfo.required;
-                docExtraInput.parentElement.querySelector('label').innerHTML = docInfo.label + (docInfo.required ? ' <span class="text-danger">*</span>' : '');
-                docExtraInput.placeholder = docInfo.label;
-            } else if (modalidadText && modalidadText.includes('exoner')) {
-                // Si es exonerado pero no ha seleccionado tipo, deshabilitar
-                docExtraInput.disabled = true;
-                docExtraInput.required = false;
-                docExtraInput.value = '';
-                docExtraInput.parentElement.querySelector('label').innerHTML = 'Documento Extra';
-                docExtraInput.placeholder = '';
-            } else {
-                docExtraInput.disabled = true;
-                docExtraInput.required = false;
-                docExtraInput.value = '';
-                docExtraInput.parentElement.querySelector('label').innerHTML = 'Documento Extra';
-                docExtraInput.placeholder = '';
+    // Elementos DOM principales
+    const DOM = {
+        step1: document.getElementById('step1'),
+        step2: document.getElementById('step2'),
+        nextBtn: document.getElementById('next1'),
+        prevBtn: document.getElementById('prev2'),
+        form: document.getElementById('inscripcionForm'),
+        cropperModal: document.getElementById('cropperModal'),
+        fotoInput: document.getElementById('fotoInput'),
+        cropperImage: document.getElementById('cropperImage'),
+        cropAndSaveBtn: document.getElementById('cropAndSave'),
+        avatarContainer: document.getElementById('avatarContainer'),
+        fotoPostulanteInput: document.getElementById('foto_postulante')
+    };
+
+    // Datos cargados del servidor
+    let programasData = [];
+    let ubigeosData = [];
+
+    // Estado interno
+    let cropper = null;
+    let currentPhotoFile = null;
+
+    // ========================
+    // CARGA DE DATOS
+    // ========================
+    try {
+        const programasScript = document.getElementById('programasData');
+        const ubigeosScript = document.getElementById('ubigeosData');
+        if (programasScript) programasData = JSON.parse(programasScript.textContent);
+        if (ubigeosScript) ubigeosData = JSON.parse(ubigeosScript.textContent);
+    } catch (e) {
+        console.error('Error al cargar datos JSON:', e);
+    }
+
+    // ========================
+    // UTILIDADES DE VALIDACIÓN
+    // ========================
+    const Validators = {
+        dni: (value) => /^\d{8}$/.test(value),
+        phone: (value) => /^\d{9}$/.test(value),
+        email: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value),
+
+        file: (file) => {
+            if (!file) return { valid: false, message: 'No se ha seleccionado ningún archivo' };
+            if (!FILE_CONFIG.allowedTypes.includes(file.type)) return { valid: false, message: 'Tipo de archivo no permitido (PDF, JPG, PNG)' };
+            if (file.size > FILE_CONFIG.maxSize) return { valid: false, message: 'El archivo excede el tamaño máximo de 2MB' };
+            if (file.size === 0) return { valid: false, message: 'El archivo está vacío' };
+            return { valid: true };
+        },
+
+        step1: () => {
+            const errors = [];
+            const dni = document.getElementById('dni').value.trim();
+
+            if (!dni) errors.push('El DNI es obligatorio');
+            else if (!Validators.dni(dni)) errors.push('El DNI debe tener 8 dígitos');
+
+            if (!document.getElementById('proceso_admision').value) errors.push('Seleccione proceso de admisión');
+            if (!document.getElementById('modalidad_id').value) errors.push('Seleccione modalidad');
+
+            const prog1 = document.getElementById('programa1_id').value;
+            if (!prog1) errors.push('Seleccione primera opción de carrera');
+
+            if (document.getElementById('segunda_opcion').checked) {
+                const prog2 = document.getElementById('programa2_id').value;
+                if (!prog2) errors.push('Seleccione segunda opción de carrera');
+                else if (prog1 === prog2) errors.push('Las opciones de carrera deben ser diferentes');
+            }
+
+            // Validar exoneración
+            const modSelect = document.getElementById('modalidad_id');
+            const modText = modSelect.options[modSelect.selectedIndex]?.text?.toLowerCase() || '';
+            if (modText.includes('exoner') && !document.getElementById('tipo_exoneracion_id').value) {
+                errors.push('Seleccione tipo de exoneración');
+            }
+
+            return errors;
+        },
+
+        step2: () => {
+            const errors = [];
+
+            // Campos obligatorios básicos
+            const requiredFields = {
+                'nombres': 'Nombres',
+                'apellido_paterno': 'Apellido Paterno',
+                'fecha_nacimiento': 'Fecha de Nacimiento',
+                'email': 'Email',
+                'telefono': 'Teléfono',
+                'ano_egreso': 'Año de Egreso',
+                'direccion': 'Dirección'
+            };
+
+            for (const [id, label] of Object.entries(requiredFields)) {
+                if (!document.getElementById(id).value.trim()) errors.push(`${label} es obligatorio`);
+            }
+
+            // Validaciones de formato
+            const email = document.getElementById('email').value.trim();
+            const telefono = document.getElementById('telefono').value.trim();
+
+            if (email && !Validators.email(email)) errors.push('Email inválido');
+            if (telefono && !Validators.phone(telefono)) errors.push('Teléfono debe tener 9 dígitos');
+
+            // Ubigeos Postulante
+            ['nacimiento', 'domicilio'].forEach(type => {
+                if (!document.getElementById(`${type}_departamento`).value) errors.push(`Departamento de ${type} requerido`);
+                if (!document.getElementById(`${type}_provincia`).value) errors.push(`Provincia de ${type} requerida`);
+                if (!document.getElementById(`${type}_distrito`).value) errors.push(`Distrito de ${type} requerido`);
+            });
+
+            // Apoderado
+            const parentesco = document.querySelector('input[name="ap_parentesco"]:checked')?.value;
+            if (parentesco && parentesco !== 'Ninguno') {
+                const apDni = document.getElementById('ap_dni');
+                if (!apDni.value.trim()) errors.push('DNI del apoderado obligatorio');
+                else if (!Validators.dni(apDni.value)) errors.push('DNI apoderado debe tener 8 dígitos');
+
+                if (!document.getElementById('ap_nombres').value.trim()) errors.push('Nombres del apoderado obligatorios');
+                if (!document.getElementById('ap_apellido_paterno').value.trim()) errors.push('Apellido paterno apoderado obligatorio');
+                if (!document.getElementById('ap_fecha_nacimiento').value) errors.push('Fecha nacimiento apoderado obligatoria');
+
+                if (!document.getElementById('apoderado_departamento').value) errors.push('Departamento apoderado requerido');
+                if (!document.getElementById('apoderado_provincia').value) errors.push('Provincia apoderado requerida');
+                if (!document.getElementById('apoderado_distrito').value) errors.push('Distrito apoderado requerido');
+            }
+
+            // Documentos
+            FILE_CONFIG.documentosObligatorios.forEach(docId => {
+                if (docId === 6) { // Documento extra
+                    const docExtra = document.getElementById('doc_extra');
+                    if (docExtra && !docExtra.disabled && docExtra.required && !docExtra.files.length) {
+                        errors.push('Documento extra obligatorio para esta modalidad');
+                    }
+                } else {
+                    const input = document.querySelector(`input[name="doc_${docId}"]`);
+                    if (input && !input.files.length) {
+                        const label = input.previousElementSibling?.textContent.replace('*', '').trim() || `Documento ${docId}`;
+                        errors.push(`El documento "${label}" es obligatorio`);
+                    }
+                }
+            });
+
+            if (!document.getElementById('acepto').checked) errors.push('Debe aceptar los términos y condiciones');
+
+            return errors;
+        }
+    };
+
+    // ========================
+    // NAVEGACIÓN Y UI
+    // ========================
+    function goToStep(stepNumber) {
+        document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+        document.getElementById(`step${stepNumber}`).classList.add('active');
+
+        // Actualizar stepper visual
+        document.querySelectorAll('.stepper .step').forEach((s, i) => {
+            s.classList.toggle('active', i + 1 <= stepNumber);
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    DOM.nextBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const errors = Validators.step1();
+        if (errors.length === 0) {
+            // Sincronizar DNI
+            const dni1 = document.getElementById('dni').value.trim();
+            const dni2 = document.getElementById('dni_paso2');
+            if (dni2) dni2.value = dni1;
+            goToStep(2);
+        } else {
+            showSmartError('Errores en Paso 1', errors);
+        }
+    });
+
+    DOM.prevBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        goToStep(1);
+    });
+
+    // ========================
+    // LÓGICA DE NEGOCIO
+    // ========================
+
+    // Segunda Opción
+    document.getElementById('segunda_opcion').addEventListener('change', function () {
+        const container = document.getElementById('programa2Container');
+        const prog2Select = document.getElementById('programa2_id');
+
+        container.style.display = this.checked ? 'block' : 'none';
+        if (this.checked) {
+            prog2Select.innerHTML = document.getElementById('programa1_id').innerHTML;
+        } else {
+            prog2Select.value = '';
+        }
+    });
+
+    // Modalidad y Exoneración
+    function updateExoneracion() {
+        const modSelect = document.getElementById('modalidad_id');
+        const modText = modSelect.options[modSelect.selectedIndex]?.text?.toLowerCase() || '';
+        const isExonerado = modText.includes('exoner');
+
+        const exoContainer = document.getElementById('tipoExoneracionContainer');
+        const exoSelect = document.getElementById('tipo_exoneracion_id');
+        const docExtra = document.getElementById('doc_extra');
+
+        exoContainer.style.display = isExonerado ? 'block' : 'none';
+        exoSelect.required = isExonerado;
+        if (!isExonerado) exoSelect.value = '';
+
+        // Actualizar documento extra
+        if (docExtra) {
+            const tipoId = exoSelect.value;
+            const config = (isExonerado && tipoId) ? DOCUMENTOS_EXTRA[tipoId] : null;
+
+            docExtra.disabled = !config;
+            docExtra.required = config ? config.required : false;
+            docExtra.value = ''; // Limpiar archivo al cambiar tipo
+
+            const label = docExtra.parentElement.querySelector('label');
+            if (label) {
+                label.innerHTML = config ?
+                    `${config.label} ${config.required ? '<span class="text-danger">*</span>' : ''}` :
+                    'Documento Extra';
             }
         }
     }
 
-    modalidadSelect.addEventListener('change', function () {
-        const modalidadText = this.options[this.selectedIndex]?.text?.toLowerCase();
-        if (modalidadText && modalidadText.includes('exoner')) {
-            tipoExoneracionContainer.style.display = 'block';
-            document.getElementById('tipo_exoneracion_id').required = true;
-        } else {
-            tipoExoneracionContainer.style.display = 'none';
-            document.getElementById('tipo_exoneracion_id').required = false;
-            document.getElementById('tipo_exoneracion_id').value = '';
-        }
-        actualizarDocumentoExtra();
-    });
-    if (tipoExoneracionSelect) {
-        tipoExoneracionSelect.addEventListener('change', function () {
-            actualizarDocumentoExtra();
-        });
-    }
-    actualizarDocumentoExtra();
+    document.getElementById('modalidad_id').addEventListener('change', updateExoneracion);
+    document.getElementById('tipo_exoneracion_id')?.addEventListener('change', updateExoneracion);
 
-    // ========================
-    // MANEJO DE APODERADO - VERSIÓN COMPLETAMENTE CORREGIDA
-    // ========================
-
-    // Función para manejar el cambio de parentesco
+    // Apoderado
     function handleParentescoChange() {
-        console.log('=== HANDLE PARENTESCO CHANGE EJECUTADO ===');
+        const parentesco = document.querySelector('input[name="ap_parentesco"]:checked');
+        const isNinguno = !parentesco || parentesco.value === 'Ninguno';
 
-        const parentescoSeleccionado = document.querySelector('input[name="ap_parentesco"]:checked');
-        const isNinguno = !parentescoSeleccionado || parentescoSeleccionado.value === 'Ninguno';
-
-        console.log('Parentesco seleccionado:', parentescoSeleccionado?.value);
-        console.log('¿Es Ninguno?', isNinguno);
-
-        // Obtener todos los campos del apoderado
-        const camposApoderado = [
+        const fields = [
             'ap_dni', 'ap_nombres', 'ap_apellido_paterno', 'ap_apellido_materno',
             'ap_fecha_nacimiento', 'ap_telefono', 'ap_direccion'
         ];
 
-        const selectsUbigeo = [
-            'apoderado_departamento', 'apoderado_provincia', 'apoderado_distrito'
-        ];
+        const selects = ['apoderado_departamento', 'apoderado_provincia', 'apoderado_distrito'];
 
-        console.log('Procesando campos del apoderado...');
-
-        // Habilitar/deshabilitar campos de texto
-        camposApoderado.forEach(campoId => {
-            const campo = document.getElementById(campoId);
-            if (campo) {
-                const estadoAnterior = {
-                    disabled: campo.disabled,
-                    required: campo.required,
-                    value: campo.value
-                };
-
-                campo.disabled = isNinguno;
+        // Gestionar campos de texto
+        fields.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.disabled = isNinguno;
                 if (isNinguno) {
-                    campo.value = '';
-                    campo.required = false;
+                    el.value = '';
+                    el.required = false;
                 } else {
-                    // Campos obligatorios
-                    if (['ap_dni', 'ap_nombres', 'ap_apellido_paterno', 'ap_fecha_nacimiento'].includes(campoId)) {
-                        campo.required = true;
+                    // Campos obligatorios del apoderado
+                    if (['ap_dni', 'ap_nombres', 'ap_apellido_paterno', 'ap_fecha_nacimiento'].includes(id)) {
+                        el.required = true;
                     }
                 }
-
-                const estadoNuevo = {
-                    disabled: campo.disabled,
-                    required: campo.required,
-                    value: campo.value
-                };
-
-                console.log(`Campo ${campoId}:`, {
-                    antes: estadoAnterior,
-                    despues: estadoNuevo,
-                    cambio: estadoAnterior.disabled !== estadoNuevo.disabled ||
-                        estadoAnterior.required !== estadoNuevo.required
-                });
-            } else {
-                console.log(`❌ Campo ${campoId} no encontrado`);
             }
         });
 
-        console.log('Procesando selects de ubigeo...');
-
-        // Habilitar/deshabilitar selects de ubigeo
-        selectsUbigeo.forEach(selectId => {
-            const select = document.getElementById(selectId);
-            if (select) {
-                const estadoAnterior = {
-                    disabled: select.disabled,
-                    value: select.value,
-                    optionsCount: select.options.length
-                };
-
-                select.disabled = isNinguno;
+        // Gestionar selects de ubigeo
+        selects.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.disabled = isNinguno;
                 if (isNinguno) {
-                    select.value = '';
-                    select.innerHTML = '<option value="">-- Selecciona --</option>';
-                } else {
-                    // Si se está habilitando, configurar el ubigeo del apoderado
-                    if (selectId === 'apoderado_departamento') {
-                        console.log('Configurando ubigeo del apoderado...');
-                        setupApoderadoUbigeo();
-                    }
+                    el.value = '';
+                    el.innerHTML = '<option value="">-- Selecciona --</option>';
+                } else if (id === 'apoderado_departamento') {
+                    setupUbigeoSelects('apoderado');
                 }
-
-                const estadoNuevo = {
-                    disabled: select.disabled,
-                    value: select.value,
-                    optionsCount: select.options.length
-                };
-
-                console.log(`Select ${selectId}:`, {
-                    antes: estadoAnterior,
-                    despues: estadoNuevo,
-                    cambio: estadoAnterior.disabled !== estadoNuevo.disabled
-                });
-            } else {
-                console.log(`❌ Select ${selectId} no encontrado`);
             }
         });
-
-        console.log('=== FIN HANDLE PARENTESCO CHANGE ===');
     }
 
-    // Función específica para configurar ubigeo del apoderado
-    function setupApoderadoUbigeo() {
-        const depSelect = document.getElementById('apoderado_departamento');
-        const provSelect = document.getElementById('apoderado_provincia');
-        const distSelect = document.getElementById('apoderado_distrito');
+    document.querySelectorAll('input[name="ap_parentesco"]').forEach(radio => {
+        radio.addEventListener('change', handleParentescoChange);
+    });
 
-        if (!depSelect || !provSelect || !distSelect) return;
+    // Ubigeos
+    function setupUbigeoSelects(prefix) {
+        const dep = document.getElementById(`${prefix}_departamento`);
+        const prov = document.getElementById(`${prefix}_provincia`);
+        const dist = document.getElementById(`${prefix}_distrito`);
 
-        // Limpiar selects
-        provSelect.innerHTML = '<option value="">-- Selecciona --</option>';
-        distSelect.innerHTML = '<option value="">-- Selecciona --</option>';
-        provSelect.disabled = true;
-        distSelect.disabled = true;
+        if (!dep || !prov || !dist) return;
 
-        // Cargar departamentos si no están cargados
-        if (depSelect.options.length <= 1) {
-            const departamentos = [...new Set(ubigeosData.map(u => u.departamento))].sort();
-            departamentos.forEach(dep => {
-                const option = document.createElement('option');
-                option.value = dep;
-                option.textContent = dep;
-                depSelect.appendChild(option);
-            });
+        // Cargar departamentos
+        if (dep.options.length <= 1) {
+            const deps = [...new Set(ubigeosData.map(u => u.departamento))].sort();
+            deps.forEach(d => dep.add(new Option(d, d)));
         }
 
-        // Event listener para departamento
-        depSelect.removeEventListener('change', handleApoderadoDepartamentoChange);
-        depSelect.addEventListener('change', handleApoderadoDepartamentoChange);
+        // Eventos
+        dep.onchange = function () {
+            prov.innerHTML = '<option value="">-- Selecciona --</option>';
+            dist.innerHTML = '<option value="">-- Selecciona --</option>';
+            prov.disabled = !this.value;
+            dist.disabled = true;
 
-        // Event listener para provincia
-        provSelect.removeEventListener('change', handleApoderadoProvinciaChange);
-        provSelect.addEventListener('change', handleApoderadoProvinciaChange);
+            if (this.value) {
+                const provs = [...new Set(ubigeosData.filter(u => u.departamento === this.value).map(u => u.provincia))].sort();
+                provs.forEach(p => prov.add(new Option(p, p)));
+            }
+        };
 
-        console.log('Ubigeo del apoderado configurado');
+        prov.onchange = function () {
+            dist.innerHTML = '<option value="">-- Selecciona --</option>';
+            dist.disabled = !this.value;
+
+            if (this.value) {
+                const dists = ubigeosData.filter(u => u.departamento === dep.value && u.provincia === this.value).map(u => u.distrito).sort();
+                dists.forEach(d => dist.add(new Option(d, d)));
+            }
+        };
     }
 
-    function handleApoderadoDepartamentoChange() {
-        const depSelect = document.getElementById('apoderado_departamento');
-        const provSelect = document.getElementById('apoderado_provincia');
-        const distSelect = document.getElementById('apoderado_distrito');
+    ['nacimiento', 'domicilio', 'apoderado'].forEach(setupUbigeoSelects);
 
-        const departamento = depSelect.value;
-        provSelect.innerHTML = '<option value="">-- Selecciona --</option>';
-        distSelect.innerHTML = '<option value="">-- Selecciona --</option>';
-        provSelect.disabled = true;
-        distSelect.disabled = true;
-
-        if (departamento) {
-            const provincias = [...new Set(
-                ubigeosData
-                    .filter(u => u.departamento === departamento)
-                    .map(u => u.provincia)
-            )].sort();
-
-            provincias.forEach(prov => {
-                const option = document.createElement('option');
-                option.value = prov;
-                option.textContent = prov;
-                provSelect.appendChild(option);
-            });
-
-            provSelect.disabled = false;
-        }
-    }
-
-    function handleApoderadoProvinciaChange() {
-        const depSelect = document.getElementById('apoderado_departamento');
-        const provSelect = document.getElementById('apoderado_provincia');
-        const distSelect = document.getElementById('apoderado_distrito');
-
-        const departamento = depSelect.value;
-        const provincia = provSelect.value;
-        distSelect.innerHTML = '<option value="">-- Selecciona --</option>';
-        distSelect.disabled = true;
-
-        if (departamento && provincia) {
-            const distritos = ubigeosData
-                .filter(u => u.departamento === departamento && u.provincia === provincia)
-                .map(u => u.distrito)
-                .sort();
-
-            distritos.forEach(dist => {
-                const option = document.createElement('option');
-                option.value = dist;
-                option.textContent = dist;
-                distSelect.appendChild(option);
-            });
-
-            distSelect.disabled = false;
-        }
-    }
-
-    // ========================
-    // CÁLCULO DE EDAD
-    // ========================
-    const fechaNacimiento = document.getElementById('fecha_nacimiento');
-    const edadInput = document.getElementById('edad');
-
-    fechaNacimiento.addEventListener('change', function () {
+    // Cálculo de Edad
+    document.getElementById('fecha_nacimiento').addEventListener('change', function () {
         if (this.value) {
             const hoy = new Date();
-            const nacimiento = new Date(this.value);
-            let edad = hoy.getFullYear() - nacimiento.getFullYear();
-            const mes = hoy.getMonth() - nacimiento.getMonth();
-
-            if (mes < 0 || (mes === 0 && hoy.getDate() < nacimiento.getDate())) {
-                edad--;
-            }
-
-            edadInput.value = edad;
+            const nac = new Date(this.value);
+            let edad = hoy.getFullYear() - nac.getFullYear();
+            const m = hoy.getMonth() - nac.getMonth();
+            if (m < 0 || (m === 0 && hoy.getDate() < nac.getDate())) edad--;
+            document.getElementById('edad').value = edad;
         }
     });
 
-    // ========================
-    // MANEJO DE DISCAPACIDAD
-    // ========================
-    const discapacidadInputs = document.querySelectorAll('input[name="discapacidad"]');
-    const descDiscapacidad = document.getElementById('desc_discapacidad');
-
-    discapacidadInputs.forEach(input => {
-        input.addEventListener('change', function () {
-            const tieneDis = this.value === 'Sí';
-
-            descDiscapacidad.disabled = !tieneDis;
-            descDiscapacidad.required = tieneDis;
-
-            if (!tieneDis) {
-                descDiscapacidad.value = '';
-            }
-        });
-    });
-
-    // ========================
-    // MANEJO DE MEDIO DE DIFUSIÓN
-    // ========================
-    const medioInputs = document.querySelectorAll('input[name="medio"]');
-    const medioOtro = document.getElementById('medio_otro');
-
-    medioInputs.forEach(input => {
-        input.addEventListener('change', function () {
-            const esOtro = this.value === 'Otro';
-
-            medioOtro.disabled = !esOtro;
-            medioOtro.required = esOtro;
-
-            if (!esOtro) {
-                medioOtro.value = '';
-            }
-        });
-    });
-
-    // ========================
-    // MANEJO DE UBIGEOS
-    // ========================
-    function setupUbigeoHandlers(prefix) {
-        const depSelect = document.getElementById(`${prefix}_departamento`);
-        const provSelect = document.getElementById(`${prefix}_provincia`);
-        const distSelect = document.getElementById(`${prefix}_distrito`);
-
-        if (!depSelect || !provSelect || !distSelect) return;
-
-        depSelect.addEventListener('change', function () {
-            const departamento = this.value;
-            provSelect.innerHTML = '<option value="">-- Selecciona --</option>';
-            distSelect.innerHTML = '<option value="">-- Selecciona --</option>';
-            provSelect.disabled = true;
-            distSelect.disabled = true;
-
-            if (departamento) {
-                const provincias = [...new Set(
-                    ubigeosData
-                        .filter(u => u.departamento === departamento)
-                        .map(u => u.provincia)
-                )].sort();
-
-                provincias.forEach(prov => {
-                    const option = document.createElement('option');
-                    option.value = prov;
-                    option.textContent = prov;
-                    provSelect.appendChild(option);
-                });
-
-                provSelect.disabled = false;
-            }
-        });
-
-        provSelect.addEventListener('change', function () {
-            const departamento = depSelect.value;
-            const provincia = this.value;
-            distSelect.innerHTML = '<option value="">-- Selecciona --</option>';
-            distSelect.disabled = true;
-
-            if (departamento && provincia) {
-                const distritos = ubigeosData
-                    .filter(u => u.departamento === departamento && u.provincia === provincia)
-                    .map(u => u.distrito)
-                    .sort();
-
-                distritos.forEach(dist => {
-                    const option = document.createElement('option');
-                    option.value = dist;
-                    option.textContent = dist;
-                    distSelect.appendChild(option);
-                });
-
-                distSelect.disabled = false;
-            }
+    // Discapacidad y Medios
+    function toggleOtherField(radioName, otherInputId, triggerValue) {
+        document.querySelectorAll(`input[name="${radioName}"]`).forEach(radio => {
+            radio.addEventListener('change', function () {
+                const input = document.getElementById(otherInputId);
+                const isActive = this.value === triggerValue;
+                input.disabled = !isActive;
+                input.required = isActive;
+                if (!isActive) input.value = '';
+            });
         });
     }
 
-    // Configurar ubigeos para nacimiento, domicilio y apoderado
-    setupUbigeoHandlers('nacimiento');
-    setupUbigeoHandlers('domicilio');
-    setupUbigeoHandlers('apoderado');
+    toggleOtherField('discapacidad', 'desc_discapacidad', 'Sí');
+    toggleOtherField('medio', 'medio_otro', 'Otro');
 
     // ========================
-    // MANEJO DE FOTO Y CROPPER
+    // CROPPER Y FOTOS
     // ========================
-    const openCropperBtn = document.getElementById('openCropper');
-    let cropperModal = null;
-    // Inicializar modal solo después de que Bootstrap esté disponible
-    if (typeof bootstrap !== 'undefined') {
-        const modalElement = document.getElementById('cropperModal');
-        if (modalElement) {
-            cropperModal = new bootstrap.Modal(modalElement);
+    if (DOM.fotoInput) {
+        // Inicializar modal Bootstrap
+        let bsModal = null;
+        if (typeof bootstrap !== 'undefined' && DOM.cropperModal) {
+            bsModal = new bootstrap.Modal(DOM.cropperModal);
         }
-    }
 
-    const fotoInput = document.getElementById('fotoInput');
-    const cropperImage = document.getElementById('cropperImage');
-    const cropAndSaveBtn = document.getElementById('cropAndSave');
-    const avatarContainer = document.getElementById('avatarContainer');
-    const fotoPostulanteInput = document.getElementById('foto_postulante');
-
-    // El input real de archivo es fotoInput, el campo de texto es solo para mostrar el nombre
-    if (openCropperBtn) {
-        openCropperBtn.addEventListener('click', function () {
-            if (cropperModal) {
-                cropperModal.show();
-            } else {
-                // Fallback si Bootstrap no está disponible
-                const modalElement = document.getElementById('cropperModal');
-                if (modalElement) {
-                    modalElement.style.display = 'block';
-                    modalElement.classList.add('show');
-                }
-            }
+        document.getElementById('openCropper')?.addEventListener('click', () => {
+            if (bsModal) bsModal.show();
+            else DOM.cropperModal.style.display = 'block';
         });
-    }
 
-    fotoInput.addEventListener('change', function (e) {
-        const file = e.target.files[0];
-        if (file) {
-            if (file.type.startsWith('image/')) {
+        DOM.fotoInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
                 const reader = new FileReader();
-                reader.onload = function (e) {
-                    cropperImage.src = e.target.result;
-                    cropperImage.style.display = 'block';
-                    if (cropper) {
-                        cropper.destroy();
-                    }
-                    cropper = new Cropper(cropperImage, {
+                reader.onload = (ev) => {
+                    DOM.cropperImage.src = ev.target.result;
+                    DOM.cropperImage.style.display = 'block';
+                    if (cropper) cropper.destroy();
+                    cropper = new Cropper(DOM.cropperImage, {
                         aspectRatio: 354 / 418,
                         viewMode: 1,
-                        autoCropArea: 1,
-                        responsive: true,
-                        background: false
+                        autoCropArea: 1
                     });
                 };
                 reader.readAsDataURL(file);
             } else {
-                Swal.fire('Archivo inválido', 'Por favor seleccione un archivo de imagen válido', 'error');
+                Swal.fire('Error', 'Seleccione una imagen válida', 'error');
             }
-        }
-    });
+        });
 
-    cropAndSaveBtn.addEventListener('click', function () {
-        if (cropper) {
-            const canvas = cropper.getCroppedCanvas({
-                width: 354,
-                height: 418
-            });
-            canvas.toBlob(function (blob) {
-                currentPhotoFile = new File([blob], 'foto_postulante.jpg', { type: 'image/jpeg' });
-                // Crear un input file virtual para el envío
-                const dataTransfer = new DataTransfer();
-                dataTransfer.items.add(currentPhotoFile);
-                // Creamos un input file oculto para enviar la foto
-                let hiddenFileInput = document.getElementById('hiddenFotoFile');
-                if (!hiddenFileInput) {
-                    hiddenFileInput = document.createElement('input');
-                    hiddenFileInput.type = 'file';
-                    hiddenFileInput.name = 'foto_postulante';
-                    hiddenFileInput.id = 'hiddenFotoFile';
-                    hiddenFileInput.style.display = 'none';
-                    form.appendChild(hiddenFileInput);
-                }
-                hiddenFileInput.files = dataTransfer.files;
-                // Mostrar preview
-                const reader = new FileReader();
-                reader.onload = function (e) {
-                    avatarContainer.innerHTML = `<img src="${e.target.result}" alt="Foto" class="rounded-circle" style="width:100px;height:100px;object-fit:cover;">`;
-                };
-                reader.readAsDataURL(currentPhotoFile);
-                // Mostrar nombre en el input de texto
-                fotoPostulanteInput.value = 'Foto cargada';
+        DOM.cropAndSaveBtn.addEventListener('click', () => {
+            if (cropper) {
+                cropper.getCroppedCanvas({ width: 354, height: 418 }).toBlob((blob) => {
+                    currentPhotoFile = new File([blob], 'foto_postulante.jpg', { type: 'image/jpeg' });
 
-                // Cerrar modal
-                if (cropperModal) {
-                    cropperModal.hide();
-                } else {
-                    // Fallback si Bootstrap no está disponible
-                    const modalElement = document.getElementById('cropperModal');
-                    if (modalElement) {
-                        modalElement.style.display = 'none';
-                        modalElement.classList.remove('show');
+                    // Crear input oculto
+                    const dt = new DataTransfer();
+                    dt.items.add(currentPhotoFile);
+
+                    let hidden = document.getElementById('hiddenFotoFile');
+                    if (!hidden) {
+                        hidden = document.createElement('input');
+                        hidden.type = 'file';
+                        hidden.id = 'hiddenFotoFile';
+                        hidden.name = 'foto_postulante';
+                        hidden.style.display = 'none';
+                        DOM.form.appendChild(hidden);
                     }
-                }
-            }, 'image/jpeg', 0.8);
-        }
-    });
+                    hidden.files = dt.files;
 
-    // ========================
-    // VALIDACIÓN DE ARCHIVOS
-    // ========================
-    function validateFile(file) {
-        if (!file) return { valid: false, message: 'No se ha seleccionado ningún archivo' };
+                    // Preview
+                    const url = URL.createObjectURL(blob);
+                    DOM.avatarContainer.innerHTML = `<img src="${url}" class="rounded-circle" style="width:100px;height:100px;object-fit:cover;">`;
+                    DOM.fotoPostulanteInput.value = 'Foto cargada';
 
-        if (!FILE_CONFIG.allowedTypes.includes(file.type)) {
-            return { valid: false, message: 'Tipo de archivo no permitido. Solo se permiten PDF, JPG, JPEG y PNG' };
-        }
-
-        if (file.size > FILE_CONFIG.maxSize) {
-            return { valid: false, message: `El archivo es demasiado grande. Máximo ${FILE_CONFIG.maxSize / 1024 / 1024}MB` };
-        }
-
-        if (file.size === 0) {
-            return { valid: false, message: 'El archivo está vacío' };
-        }
-
-        return { valid: true };
-    }
-
-    // Validar archivos al seleccionarlos
-    document.querySelectorAll('input[type="file"]').forEach(fileInput => {
-        fileInput.addEventListener('change', function () {
-            if (this.files.length > 0) {
-                const file = this.files[0];
-                const validation = validateFile(file);
-
-                if (!validation.valid) {
-                    alert(validation.message);
-                    this.value = '';
-                }
+                    // Cerrar modal
+                    if (bsModal) bsModal.hide();
+                    else DOM.cropperModal.style.display = 'none';
+                }, 'image/jpeg', 0.8);
             }
         });
-    });
-
-    // ========================
-    // FUNCIONES DE MANEJO DE ERRORES
-    // ========================
-    function showLoading() {
-        Swal.fire({
-            title: 'Procesando...',
-            text: 'Estamos registrando tu inscripción',
-            allowOutsideClick: false,
-            allowEscapeKey: false,
-            showConfirmButton: false,
-            didOpen: () => {
-                Swal.showLoading();
-            }
-        });
-    }
-
-    function showSmartError(title, message, errorCode = null) {
-        // Procesar el mensaje para mostrar texto limpio
-        let displayMessage = '';
-
-        if (Array.isArray(message)) {
-            // Es un array de errores de validación
-            displayMessage = message.join('<br>• ');
-            displayMessage = '• ' + displayMessage;
-        } else {
-            // Es un string simple
-            displayMessage = String(message);
-        }
-
-        Swal.fire({
-            icon: 'error',
-            title: title,
-            html: `
-                <div class="error-message">
-                    <p class="mb-3">${displayMessage}</p>
-                </div>
-            `,
-            showDenyButton: true,
-            showCancelButton: true,
-            denyButtonText: '🔍 Consultar Estado',
-            confirmButtonText: 'Volver',
-            cancelButtonText: '📞 Contactar Soporte',
-            reverseButtons: true,
-            allowOutsideClick: true,
-            allowEscapeKey: true,
-            showCloseButton: true,
-            customClass: {
-                popup: 'swal2-custom-error',
-                confirmButton: 'swal2-confirm btn-secondary',
-                denyButton: 'swal2-deny btn-primary',
-                cancelButton: 'swal2-cancel btn-outline-primary'
-            },
-            buttonsStyling: false
-        }).then((result) => {
-            if (result.isConfirmed) {
-                // Botón "Volver" - no hacer nada, solo cerrar
-                return;
-            } else if (result.isDenied) {
-                // Botón "Consultar Estado"
-                handleErrorAction('check_status', errorCode);
-            } else if (result.dismiss === Swal.DismissReason.cancel) {
-                // Botón "Contactar Soporte"
-                handleErrorAction('contact_support', errorCode);
-            }
-            // Si se cierra con X, Escape o click afuera, no hacer nada
-        });
-    }
-
-    function showSuccessWithActions(data) {
-        let countdown = 15;
-        let countdownInterval;
-        // Elimino la descarga automática del PDF
-        const swalWithCountdown = Swal.fire({
-            icon: 'success',
-            title: '¡Inscripción Exitosa!',
-            html: `
-                <div class="mb-3">
-                    <strong>Código:</strong> <span class="text-primary">${data.codigo || 'INS-2024-001'}</span><br>
-                    <strong>Carrera:</strong> ${data.carrera || 'Tu carrera seleccionada'}
-                </div>
-                <div class="alert alert-info">
-                    <small>💡 Guarda tu código de inscripción para futuras consultas</small>
-                </div>
-                <div class="alert alert-warning mt-3">
-                    <small>⏱️ Serás redirigido a la página principal en <strong id="countdown">${countdown}</strong> segundos</small>
-                </div>
-            `,
-            showDenyButton: true,
-            showCancelButton: true,
-            confirmButtonText: '📄 Descargar Ficha',
-            denyButtonText: '🏠 Ir al Inicio',
-            cancelButtonText: '👀 Ver Inscripción',
-            reverseButtons: true,
-            allowOutsideClick: false,
-            allowEscapeKey: false,
-            showCloseButton: false,
-            didOpen: () => {
-                countdownInterval = setInterval(() => {
-                    countdown--;
-                    const countdownElement = document.getElementById('countdown');
-                    if (countdownElement) {
-                        countdownElement.textContent = countdown;
-                    }
-                    if (countdown <= 0) {
-                        clearInterval(countdownInterval);
-                        Swal.close();
-                        window.location.href = '../index.php';
-                    }
-                }, 1000);
-            },
-            willClose: () => {
-                if (countdownInterval) {
-                    clearInterval(countdownInterval);
-                }
-            }
-        });
-        swalWithCountdown.then((result) => {
-            if (countdownInterval) {
-                clearInterval(countdownInterval);
-            }
-            if (result.isConfirmed) {
-                // Descargar ficha solo cuando el usuario lo solicita
-                if (data.codigo) {
-                    window.open('../fichas/ficha_inscripcion.php?codigo=' + encodeURIComponent(data.codigo), '_blank');
-                }
-            } else if (result.isDenied) {
-                window.location.href = '../index.php';
-            } else if (result.isDismissed && result.dismiss !== Swal.DismissReason.timer) {
-                // Solo redirigir a la vista de inscripción, no descargar
-                window.location.href = `../user/ver_inscripcion.php?codigo=${data.codigo || 'INS-2024-001'}`;
-            }
-        });
-    }
-
-    function handleErrorAction(action, errorCode) {
-        switch (action) {
-            case 'check_status':
-                window.location.href = '../user/consultar_estado.php';
-                break;
-
-            case 'contact_support':
-                window.open('../help/contacto.php', '_blank');
-                break;
-
-            default:
-                // Para cualquier otra acción o "Volver", no hacer nada
-                break;
-        }
-    }
-
-    function downloadFicha(codigo) {
-        const link = document.createElement('a');
-        link.href = `../reports/ficha_inscripcion.php?codigo=${codigo}`;
-        link.download = `ficha_inscripcion_${codigo}.pdf`;
-        link.click();
-
-        setTimeout(() => {
-            Swal.fire({
-                title: '¿Qué deseas hacer ahora?',
-                showDenyButton: true,
-                showCancelButton: true,
-                confirmButtonText: 'Dashboard',
-                denyButtonText: 'Página Principal',
-                cancelButtonText: 'Quedarme aquí'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    window.location.href = '../user/dashboard.php';
-                } else if (result.isDenied) {
-                    window.location.href = '../index.php';
-                }
-            });
-        }, 1000);
     }
 
     // ========================
     // ENVÍO DEL FORMULARIO
     // ========================
-    form.addEventListener('submit', function (e) {
+    DOM.form.addEventListener('submit', function (e) {
         e.preventDefault();
 
-        console.log('=== INICIANDO VALIDACIÓN DEL FORMULARIO ===');
-
-        // Verificar estado de campos del apoderado antes de validar
-        const parentesco = document.querySelector('input[name="ap_parentesco"]:checked')?.value;
-        console.log('Parentesco antes de validar:', parentesco);
-
-        if (parentesco && parentesco !== 'Ninguno') {
-            console.log('=== VERIFICACIÓN PRE-VALIDACIÓN APODERADO ===');
-            const camposApoderado = ['ap_dni', 'ap_nombres', 'ap_apellido_paterno', 'ap_fecha_nacimiento'];
-
-            camposApoderado.forEach(campoId => {
-                const campo = document.getElementById(campoId);
-                console.log(`Campo ${campoId}:`, {
-                    existe: !!campo,
-                    valor: campo?.value,
-                    valorTrim: campo?.value?.trim(),
-                    disabled: campo?.disabled,
-                    required: campo?.required,
-                    elemento: campo
-                });
-            });
-        }
-
-        // Validar paso 2
-        const errors = validateStep2();
-        console.log('Errores encontrados:', errors);
-
+        const errors = Validators.step2();
         if (errors.length > 0) {
             showSmartError('Datos Incompletos', errors);
             return;
         }
 
-        // Validar que la foto esté presente
-        let hiddenFileInput = document.getElementById('hiddenFotoFile');
-        if (!hiddenFileInput || !hiddenFileInput.files.length) {
-            Swal.fire('Falta la foto', 'Debes cargar y recortar tu fotografía antes de continuar.', 'error');
+        if (!document.getElementById('hiddenFotoFile')?.files.length) {
+            Swal.fire('Falta foto', 'Debe cargar y recortar su fotografía', 'warning');
             return;
         }
 
-        console.log('Validación exitosa, enviando formulario...');
-
-        // Mostrar loading elegante
-        const submitBtn = e.target.querySelector('button[type="submit"]');
+        // Enviar
+        const submitBtn = this.querySelector('button[type="submit"]');
         const originalText = submitBtn.innerHTML;
 
-        showLoading();
+        Swal.fire({
+            title: 'Procesando...',
+            text: 'Registrando inscripción',
+            allowOutsideClick: false,
+            didOpen: () => Swal.showLoading()
+        });
         submitBtn.disabled = true;
 
-        // Preparar y enviar datos
         const formData = new FormData(this);
-        // Adjuntar la foto recortada
-        if (hiddenFileInput && hiddenFileInput.files.length) {
-            formData.set('foto_postulante', hiddenFileInput.files[0]);
-        }
-
-        // Debug: mostrar datos que se van a enviar
-        console.log('Datos del formulario a enviar:');
-        for (let [key, value] of formData.entries()) {
-            if (key.startsWith('ap_')) {
-                console.log(`${key}: ${value}`);
-            }
-        }
 
         fetch('../controllers/guardar_inscripcion.php', {
             method: 'POST',
             body: formData
         })
-
-            .then(async response => {
-                const text = await response.text();
-                const ct = (response.headers.get('content-type') || '').toLowerCase();
-                if (!response.ok) {
-                    // Devuelve el cuerpo para diagnóstico
-                    throw new Error(`HTTP ${response.status} - ${text.substring(0, 500)}`);
-                }
-                try {
-                    // Si content-type es JSON o el texto parsea como JSON, devolver objeto
-                    if (ct.includes('application/json')) {
-                        return JSON.parse(text);
-                    }
-                    return JSON.parse(text); // intenta igual
-                } catch (e) {
-                    // No es JSON: lanzar error con vista previa del cuerpo
-                    throw new Error(`Respuesta no JSON del servidor: ${text.substring(0, 500)}`);
-                }
-            })
-
+            .then(res => res.json())
             .then(data => {
-                Swal.close();
-
                 if (data.success) {
                     showSuccessWithActions(data);
                 } else {
-                    showSmartError('Error en la inscripción', data.message, data.error_code);
+                    showSmartError('Error', data.message, data.error_code);
                 }
             })
-            .catch(error => {
-                Swal.close();
-                console.error('Error:', error);
-                showSmartError('Error de conexión', error.message);
+            .catch(err => {
+                console.error(err);
+                showSmartError('Error de conexión', 'No se pudo conectar con el servidor');
             })
             .finally(() => {
                 submitBtn.innerHTML = originalText;
@@ -1175,138 +492,92 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     // ========================
+    // FUNCIONES UI GLOBALES
+    // ========================
+    function showSmartError(title, message, code = null) {
+        const html = Array.isArray(message) ?
+            `<ul style="text-align:left; margin-top:10px">${message.map(m => `<li>${m}</li>`).join('')}</ul>` :
+            `<p>${message}</p>`;
+
+        Swal.fire({
+            icon: 'error',
+            title: title,
+            html: html,
+            confirmButtonText: 'Entendido',
+            showDenyButton: !!code,
+            denyButtonText: 'Consultar Estado'
+        }).then(res => {
+            if (res.isDenied && code) window.location.href = '../user/consultar_estado.php';
+        });
+    }
+
+    function showSuccessWithActions(data) {
+        Swal.fire({
+            icon: 'success',
+            title: '¡Inscripción Exitosa!',
+            html: `
+                <div class="mb-3">
+                    <p>Código: <strong>${data.codigo}</strong></p>
+                    <p>Carrera: <strong>${data.carrera}</strong></p>
+                </div>
+                <div class="alert alert-info">Guarde su código para consultas</div>
+            `,
+            confirmButtonText: '📄 Descargar Ficha',
+            showDenyButton: true,
+            denyButtonText: '🏠 Ir al Inicio',
+            allowOutsideClick: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // FIX: Usar window.open para evitar error file://
+                if (data.codigo) {
+                    window.open('../fichas/ficha_inscripcion.php?codigo=' + encodeURIComponent(data.codigo), '_blank');
+                }
+                // Redirigir después de un momento
+                setTimeout(() => window.location.href = '../index.php', 2000);
+            } else {
+                window.location.href = '../index.php';
+            }
+        });
+    }
+
+    // ========================
     // INICIALIZACIÓN
     // ========================
     function init() {
-        console.log('=== INICIANDO CONFIGURACIÓN DEL FORMULARIO ===');
+        goToStep(1);
 
-        // Configurar estado inicial
-        updateStepper(1);
+        // Inicializar estado de radio buttons
+        const parentescoNinguno = document.querySelector('input[name="ap_parentesco"][value="Ninguno"]');
+        if (parentescoNinguno) {
+            parentescoNinguno.checked = true;
+            handleParentescoChange();
+        }
 
-        // Verificar que todos los elementos necesarios existan
-        const elementosRequeridos = [
-            'ap_dni', 'ap_nombres', 'ap_apellido_paterno', 'ap_apellido_materno',
-            'ap_fecha_nacimiento', 'ap_telefono', 'ap_direccion',
-            'apoderado_departamento', 'apoderado_provincia', 'apoderado_distrito'
-        ];
+        const discNinguna = document.querySelector('input[name="discapacidad"][value="Ninguna"]');
+        if (discNinguna) {
+            discNinguna.checked = true;
+            discNinguna.dispatchEvent(new Event('change'));
+        }
 
-        console.log('Verificando elementos del apoderado:');
-        elementosRequeridos.forEach(id => {
-            const elemento = document.getElementById(id);
-            console.log(`${id}: ${!!elemento ? '✅ Existe' : '❌ No existe'}`);
-        });
+        const medioInternet = document.querySelector('input[name="medio"][value="Internet"]');
+        if (medioInternet) {
+            medioInternet.checked = true;
+            medioInternet.dispatchEvent(new Event('change'));
+        }
 
-        // Configurar apoderado con timing correcto
-        setTimeout(() => {
-            console.log('=== CONFIGURANDO APODERADO (200ms) ===');
-
-            // Agregar event listeners a todos los radio buttons de parentesco
-            const parentescoRadios = document.querySelectorAll('input[name="ap_parentesco"]');
-            console.log('Radio buttons de parentesco encontrados:', parentescoRadios.length);
-
-            parentescoRadios.forEach((radio, index) => {
-                console.log(`Radio ${index}: value="${radio.value}", checked=${radio.checked}`);
-                radio.addEventListener('change', handleParentescoChange);
+        // Formateadores de input
+        document.querySelectorAll('#dni, #ap_dni').forEach(el => {
+            el.addEventListener('input', function () {
+                this.value = this.value.replace(/\D/g, '').slice(0, 8);
             });
+        });
 
-            // Configurar estado inicial del apoderado
-            const parentescoNinguno = document.querySelector('input[name="ap_parentesco"][value="Ninguno"]');
-            if (parentescoNinguno) {
-                console.log('Configurando estado inicial: Ninguno seleccionado');
-                parentescoNinguno.checked = true;
-                handleParentescoChange();
-            } else {
-                console.log('❌ No se encontró el radio button "Ninguno"');
-            }
-
-            console.log('Event listeners del apoderado configurados');
-        }, 200);
-
-        // Configurar otros elementos con timing adicional
-        setTimeout(() => {
-            console.log('=== CONFIGURANDO OTROS ELEMENTOS (300ms) ===');
-
-            // Trigger inicial para discapacidad
-            const discapacidadNinguna = document.querySelector('input[name="discapacidad"][value="Ninguna"]');
-            if (discapacidadNinguna) {
-                discapacidadNinguna.checked = true;
-                discapacidadNinguna.dispatchEvent(new Event('change'));
-                console.log('✅ Discapacidad configurada');
-            } else {
-                console.log('❌ No se encontró el radio button de discapacidad');
-            }
-
-            // Trigger inicial para medio de difusión
-            const medioInternet = document.querySelector('input[name="medio"][value="Internet"]');
-            if (medioInternet) {
-                medioInternet.checked = true;
-                medioInternet.dispatchEvent(new Event('change'));
-                console.log('✅ Medio de difusión configurado');
-            } else {
-                console.log('❌ No se encontró el radio button de medio de difusión');
-            }
-
-            console.log('Configuración inicial completada');
-        }, 300);
-
-        // Verificación final después de todo el setup
-        setTimeout(() => {
-            console.log('=== VERIFICACIÓN FINAL (500ms) ===');
-            const apNombres = document.getElementById('ap_nombres');
-            const parentesco = document.querySelector('input[name="ap_parentesco"]:checked')?.value;
-
-            console.log('Estado final del apoderado:');
-            console.log('- Parentesco seleccionado:', parentesco);
-            console.log('- Campo ap_nombres existe:', !!apNombres);
-            console.log('- Campo ap_nombres disabled:', apNombres?.disabled);
-            console.log('- Campo ap_nombres required:', apNombres?.required);
-            console.log('- Campo ap_nombres value:', apNombres?.value);
-        }, 500);
-
-        console.log('Formulario de inscripción inicializado correctamente');
+        document.querySelectorAll('#telefono, #ap_telefono').forEach(el => {
+            el.addEventListener('input', function () {
+                this.value = this.value.replace(/\D/g, '').slice(0, 9);
+            });
+        });
     }
 
-    // Ejecutar inicialización
     init();
-});
-
-// ========================
-// FUNCIONES AUXILIARES
-// ========================
-
-// Función para formatear números de teléfono
-function formatPhoneNumber(input) {
-    let value = input.value.replace(/\D/g, '');
-    if (value.length > 9) {
-        value = value.slice(0, 9);
-    }
-    input.value = value;
-}
-
-// Función para formatear DNI
-function formatDNI(input) {
-    let value = input.value.replace(/\D/g, '');
-    if (value.length > 8) {
-        value = value.slice(0, 8);
-    }
-    input.value = value;
-}
-
-// Aplicar formateo a campos específicos
-document.addEventListener('DOMContentLoaded', function () {
-    // Formatear DNI
-    const dniInputs = document.querySelectorAll('#dni, #ap_dni');
-    dniInputs.forEach(input => {
-        input.addEventListener('input', function () {
-            formatDNI(this);
-        });
-    });
-
-    // Formatear teléfonos
-    const phoneInputs = document.querySelectorAll('#telefono, #ap_telefono');
-    phoneInputs.forEach(input => {
-        input.addEventListener('input', function () {
-            formatPhoneNumber(this);
-        });
-    });
 });

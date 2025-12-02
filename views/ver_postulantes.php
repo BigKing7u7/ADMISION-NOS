@@ -642,11 +642,7 @@ require_once '../templates/sidebar.php';
 <script src="../js/ver_postulantesAJAX.js"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // Inicializar PostulantesManager si existe
-        if (typeof PostulantesManager !== 'undefined') {
-            window.postulantesManager = new PostulantesManager();
-        }
+        window.postulantesManager = new PostulantesManager();
     });
 </script>
-
 <?php require_once '../templates/footer.php'; ?>
