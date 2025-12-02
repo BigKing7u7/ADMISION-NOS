@@ -1,0 +1,834 @@
+/* ============================================
+   PREMIUM MODAL SYSTEM - Ver Postulantes
+   Professional Grade Design System v2.0
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Premium Color Palette */
+    --modal-primary: #6366F1;
+    --modal-primary-light: #818CF8;
+    --modal-primary-dark: #4F46E5;
+    --modal-success: #10B981;
+    --modal-warning: #F59E0B;
+    --modal-danger: #EF4444;
+    --modal-info: #3B82F6;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-success: linear-gradient(135deg, #0F9D58 0%, #16C172 100%);
+    --gradient-info: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+    --gradient-warning: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
+
+    /* Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.98);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --glass-shadow: 0 20px 60px 0 rgba(31, 38, 135, 0.2);
+
+    /* Backdrop */
+    --backdrop-blur: blur(16px);
+    --backdrop-bg: rgba(0, 0, 0, 0.6);
+
+    /* Text */
+    --text-primary: #1F2937;
+    --text-secondary: #6B7280;
+    --text-muted: #9CA3AF;
+    --text-white: #FFFFFF;
+
+    /* Spacing */
+    --modal-spacing: 2rem;
+    --modal-spacing-sm: 1.5rem;
+    --modal-radius: 24px;
+    --modal-radius-md: 16px;
+    --modal-radius-sm: 12px;
+
+    /* Animations */
+    --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Typography */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ============================================
+   GLOBAL MODAL IMPROVEMENTS
+   ============================================ */
+
+.modal {
+    font-family: var(--font-family) !important;
+}
+
+.modal-backdrop {
+    background: var(--backdrop-bg) !important;
+    backdrop-filter: var(--backdrop-blur);
+    -webkit-backdrop-filter: var(--backdrop-blur);
+    animation: fadeIn var(--transition-normal) ease-out;
+}
+
+.modal.fade .modal-dialog {
+    transition: transform var(--transition-slow) cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity var(--transition-normal) ease-out;
+    transform: scale(0.92) translateY(-30px);
+    opacity: 0;
+}
+
+.modal.show .modal-dialog {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+/* Enhanced Modal Content */
+.modal-premium-content,
+.modal-content {
+    background: var(--glass-bg) !important;
+    border-radius: var(--modal-radius) !important;
+    box-shadow: var(--glass-shadow) !important;
+    border: 1px solid var(--glass-border) !important;
+    overflow: hidden;
+    font-family: var(--font-family);
+}
+
+/* ============================================
+   MODAL HEADER - Premium Design
+   ============================================ */
+
+.modal-premium-header,
+.modal-header {
+    background: var(--gradient-primary) !important;
+    color: var(--text-white) !important;
+    padding: 2rem var(--modal-spacing) !important;
+    border-bottom: none !important;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated shimmer background */
+.modal-premium-header::before,
+.modal-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+    animation: shimmer 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes shimmer {
+
+    0%,
+    100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Header Variants */
+.modal-premium-header.modal-success {
+    background: var(--gradient-success) !important;
+}
+
+.modal-premium-header.modal-info {
+    background: var(--gradient-info) !important;
+}
+
+.modal-premium-header.modal-warning {
+    background: var(--gradient-warning) !important;
+}
+
+/* Header Icon Container */
+.modal-header-icon {
+    width: 56px;
+    height: 56px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: var(--modal-radius-md);
+    margin-right: 1.25rem;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+}
+
+.modal-header-icon i {
+    font-size: 1.75rem;
+    color: var(--text-white);
+}
+
+/* Enhanced Title */
+.modal-premium-title,
+.modal-title {
+    font-size: 1.625rem !important;
+    font-weight: 700 !important;
+    color: var(--text-white) !important;
+    margin: 0 !important;
+    letter-spacing: -0.03em !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+    line-height: 1.3 !important;
+}
+
+/* Professional Close Button */
+.modal-premium-header .btn-close,
+.modal-header .btn-close,
+.btn-close-white {
+    filter: brightness(0) invert(1) !important;
+    opacity: 0.9 !important;
+    transition: all var(--transition-fast) !important;
+    background-size: 55% !important;
+    width: 40px !important;
+    height: 40px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.modal-premium-header .btn-close:hover,
+.modal-header .btn-close:hover {
+    opacity: 1 !important;
+    transform: rotate(90deg) scale(1.1) !important;
+    background-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* ============================================
+   MODAL BODY - Clean & Professional
+   ============================================ */
+
+.modal-premium-body,
+.modal-body {
+    padding: var(--modal-spacing) !important;
+    color: var(--text-primary) !important;
+    background: linear-gradient(to bottom, #FFFFFF 0%, #F9FAFB 100%) !important;
+    font-family: var(--font-family) !important;
+}
+
+.modal-premium-body.scrollable {
+    max-height: 65vh;
+    overflow-y: auto;
+}
+
+/* Premium Scrollbar */
+.modal-premium-body.scrollable::-webkit-scrollbar,
+.modal-body::-webkit-scrollbar {
+    width: 10px;
+}
+
+.modal-premium-body.scrollable::-webkit-scrollbar-track,
+.modal-body::-webkit-scrollbar-track {
+    background: #F3F4F6;
+    border-radius: 10px;
+    margin: 8px 0;
+}
+
+.modal-premium-body.scrollable::-webkit-scrollbar-thumb,
+.modal-body::-webkit-scrollbar-thumb {
+    background: var(--modal-primary);
+    border-radius: 10px;
+    border: 2px solid #F3F4F6;
+    transition: background var(--transition-fast);
+}
+
+.modal-premium-body.scrollable::-webkit-scrollbar-thumb:hover,
+.modal-body::-webkit-scrollbar-thumb:hover {
+    background: var(--modal-primary-dark);
+}
+
+/* ============================================
+   MODAL FOOTER - Professional Actions
+   ============================================ */
+
+.modal-premium-footer,
+.modal-footer {
+    padding: 1.5rem var(--modal-spacing) !important;
+    background: #FFFFFF !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
+    display: flex !important;
+    gap: 0.875rem !important;
+    align-items: center !important;
+}
+
+/* ============================================
+   PREMIUM FORM ELEMENTS
+   ============================================ */
+
+.modal-premium-body .form-label,
+.modal-premium-body .form-label-bold,
+.modal-body .form-label,
+.modal-body .form-label-bold {
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+    margin-bottom: 0.625rem !important;
+    font-size: 0.9375rem !important;
+    letter-spacing: -0.01em !important;
+    font-family: var(--font-family) !important;
+}
+
+.modal-premium-body .form-control,
+.modal-premium-body .form-select,
+.modal-body .form-control,
+.modal-body .form-select,
+.modal-premium-body textarea,
+.modal-body textarea {
+    border: 2px solid #E5E7EB !important;
+    border-radius: var(--modal-radius-sm) !important;
+    padding: 0.875rem 1.125rem !important;
+    transition: all var(--transition-fast) !important;
+    background: #FFFFFF !important;
+    font-size: 0.9375rem !important;
+    font-family: var(--font-family) !important;
+    color: var(--text-primary) !important;
+}
+
+.modal-premium-body .form-control:focus,
+.modal-premium-body .form-select:focus,
+.modal-body .form-control:focus,
+.modal-body .form-select:focus,
+.modal-premium-body textarea:focus,
+.modal-body textarea:focus {
+    border-color: var(--modal-primary) !important;
+    box-shadow: 0 0 0 5px rgba(99, 102, 241, 0.12) !important;
+    outline: none !important;
+    background: #FFFFFF !important;
+}
+
+/* Premium Checkboxes */
+.modal-premium-body .form-check-input,
+.modal-body .form-check-input {
+    width: 1.375rem !important;
+    height: 1.375rem !important;
+    border: 2.5px solid #D1D5DB !important;
+    border-radius: 0.5rem !important;
+    transition: all var(--transition-fast) !important;
+    cursor: pointer !important;
+    margin-top: 0.125rem !important;
+}
+
+.modal-premium-body .form-check-input:checked,
+.modal-body .form-check-input:checked {
+    background-color: var(--modal-primary) !important;
+    border-color: var(--modal-primary) !important;
+    box-shadow: 0 0 0 5px rgba(99, 102, 241, 0.12) !important;
+}
+
+.modal-premium-body .form-check-label,
+.modal-body .form-check-label {
+    margin-left: 0.75rem !important;
+    cursor: pointer !important;
+    user-select: none !important;
+    transition: color var(--transition-fast) !important;
+    font-size: 0.9375rem !important;
+    color: var(--text-primary) !important;
+    font-family: var(--font-family) !important;
+}
+
+.modal-premium-body .form-check-input:checked+.form-check-label,
+.modal-body .form-check-input:checked+.form-check-label {
+    color: var(--modal-primary) !important;
+    font-weight: 600 !important;
+}
+
+/* Section Titles */
+.form-section-title {
+    font-size: 1.125rem !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+    margin-bottom: 1.25rem !important;
+    padding-bottom: 0.75rem !important;
+    border-bottom: 2px solid #E5E7EB !important;
+    font-family: var(--font-family) !important;
+}
+
+.form-section-title i {
+    color: var(--modal-primary);
+    margin-right: 0.5rem;
+}
+
+/* ============================================
+   PREMIUM BUTTONS
+   ============================================ */
+
+.modal-premium-footer .btn,
+.modal-footer .btn,
+.modal-body .btn {
+    padding: 0.875rem 1.75rem !important;
+    border-radius: var(--modal-radius-sm) !important;
+    font-weight: 600 !important;
+    transition: all var(--transition-normal) !important;
+    border: none !important;
+    position: relative;
+    overflow: hidden;
+    font-size: 0.9375rem !important;
+    letter-spacing: -0.01em !important;
+    font-family: var(--font-family) !important;
+}
+
+/* Ripple effect */
+.modal-premium-footer .btn::before,
+.modal-footer .btn::before,
+.modal-body .btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.modal-premium-footer .btn:hover::before,
+.modal-footer .btn:hover::before,
+.modal-body .btn:hover::before {
+    width: 350px;
+    height: 350px;
+}
+
+.modal-premium-footer .btn i,
+.modal-footer .btn i,
+.modal-body .btn i {
+    margin-right: 0.5rem;
+}
+
+/* Primary Button */
+.modal-premium-footer .btn-primary,
+.modal-footer .btn-primary,
+.modal-body .btn-primary,
+.btn-gradient-primary {
+    background: var(--gradient-primary) !important;
+    color: var(--text-white) !important;
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35) !important;
+}
+
+.modal-premium-footer .btn-primary:hover,
+.modal-footer .btn-primary:hover,
+.modal-body .btn-primary:hover,
+.btn-gradient-primary:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.45) !important;
+}
+
+/* Success Button */
+.modal-premium-footer .btn-success,
+.modal-footer .btn-success,
+.modal-body .btn-success {
+    background: var(--modal-success) !important;
+    color: var(--text-white) !important;
+    box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35) !important;
+}
+
+.modal-premium-footer .btn-success:hover,
+.modal-footer .btn-success:hover,
+.modal-body .btn-success:hover {
+    background: #059669 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.45) !important;
+}
+
+/* Secondary/Outline Buttons */
+.modal-premium-footer .btn-secondary,
+.modal-premium-footer .btn-outline-secondary,
+.modal-footer .btn-secondary,
+.modal-footer .btn-outline-secondary,
+.modal-body .btn-secondary,
+.modal-body .btn-outline-secondary {
+    background: #F9FAFB !important;
+    color: var(--text-secondary) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+    border: 2px solid #E5E7EB !important;
+}
+
+.modal-premium-footer .btn-secondary:hover,
+.modal-premium-footer .btn-outline-secondary:hover,
+.modal-footer .btn-secondary:hover,
+.modal-footer .btn-outline-secondary:hover,
+.modal-body .btn-secondary:hover,
+.modal-body .btn-outline-secondary:hover {
+    background: #F3F4F6 !important;
+    color: var(--text-primary) !important;
+    border-color: #D1D5DB !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Large Buttons */
+.modal-footer .btn-lg,
+.modal-body .btn-lg {
+    padding: 1rem 2rem !important;
+    font-size: 1rem !important;
+}
+
+/* ============================================
+   PREMIUM ALERTS
+   ============================================ */
+
+.modal-premium-body .alert,
+.modal-body .alert {
+    border-radius: var(--modal-radius-md) !important;
+    border: none !important;
+    padding: 1.25rem 1.5rem !important;
+    margin-bottom: 1.5rem !important;
+    font-family: var(--font-family) !important;
+    font-size: 0.9375rem !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+}
+
+.modal-premium-body .alert strong,
+.modal-body .alert strong {
+    font-weight: 700 !important;
+}
+
+.modal-premium-body .alert i,
+.modal-body .alert i {
+    margin-right: 0.625rem;
+    font-size: 1.125rem;
+}
+
+.modal-premium-body .alert-info,
+.modal-body .alert-info {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.12) 0%, rgba(139, 92, 246, 0.12) 100%) !important;
+    color: #1E40AF !important;
+    border-left: 4px solid var(--modal-info) !important;
+}
+
+.modal-premium-body .alert-warning,
+.modal-body .alert-warning {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(239, 68, 68, 0.12) 100%) !important;
+    color: #92400E !important;
+    border-left: 4px solid var(--modal-warning) !important;
+}
+
+.modal-premium-body .alert-success,
+.modal-body .alert-success {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(20, 184, 166, 0.12) 100%) !important;
+    color: #065F46 !important;
+    border-left: 4px solid var(--modal-success) !important;
+}
+
+/* ============================================
+   COLUMN CONFIGURATION GRID
+   ============================================ */
+
+.columns-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.column-checkbox-item {
+    background: #FFFFFF;
+    border: 2.5px solid #F3F4F6;
+    border-radius: var(--modal-radius-md);
+    padding: 1.25rem;
+    transition: all var(--transition-normal);
+    cursor: pointer;
+}
+
+.column-checkbox-item:hover {
+    border-color: var(--modal-primary);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.15);
+    transform: translateY(-3px);
+    background: #FAFBFF;
+}
+
+.column-checkbox-item.always-visible {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.06) 0%, rgba(124, 58, 237, 0.06) 100%);
+    border-color: var(--modal-primary-light);
+}
+
+.column-checkbox-item .form-check {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.column-checkbox-item .badge {
+    margin-left: 0.5rem;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.625rem;
+}
+
+/* ============================================
+   DOCUMENT CARDS
+   ============================================ */
+
+.document-card {
+    background: #FFFFFF;
+    border: 2.5px solid #F3F4F6;
+    border-radius: var(--modal-radius-md);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    transition: all var(--transition-normal);
+    cursor: pointer;
+}
+
+.document-card:hover {
+    border-color: var(--modal-primary);
+    box-shadow: 0 12px 28px rgba(99, 102, 241, 0.15);
+    transform: translateY(-4px);
+}
+
+.document-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.document-card-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-primary);
+    color: var(--text-white);
+    border-radius: var(--modal-radius-sm);
+    font-size: 1.375rem;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.document-card-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 1.0625rem;
+    margin: 0;
+    font-family: var(--font-family);
+}
+
+.document-card-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-family: var(--font-family);
+}
+
+.document-card-status.verified {
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--modal-success);
+}
+
+.document-card-status.pending {
+    background: rgba(245, 158, 11, 0.12);
+    color: var(--modal-warning);
+}
+
+/* ============================================
+   LOADING STATES
+   ============================================ */
+
+.modal-loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.modal-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 48px;
+    height: 48px;
+    margin: -24px 0 0 -24px;
+    border: 4px solid var(--modal-primary);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   PDF VIEWER
+   ============================================ */
+
+.pdf-viewer-container {
+    width: 100%;
+    height: calc(100vh - 100px);
+    position: relative;
+    background: #F3F4F6;
+}
+
+.pdf-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.pdf-loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    z-index: 10;
+    font-family: var(--font-family);
+}
+
+.pdf-loading-overlay .spinner-border {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-width: 0.375rem;
+}
+
+.pdf-loading-overlay span {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+
+    .modal-premium-header,
+    .modal-header {
+        padding: 1.5rem 1.25rem !important;
+    }
+
+    .modal-premium-title,
+    .modal-title {
+        font-size: 1.375rem !important;
+    }
+
+    .modal-header-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .modal-header-icon i {
+        font-size: 1.5rem;
+    }
+
+    .columns-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-premium-footer,
+    .modal-footer {
+        flex-direction: column;
+        gap: 0.75rem !important;
+    }
+
+    .modal-premium-footer .btn,
+    .modal-footer .btn {
+        width: 100% !important;
+        justify-content: center;
+    }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.animate-slide-in {
+    animation: slideInUp var(--transition-normal) ease-out;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+.text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.badge-premium {
+    background: var(--gradient-primary);
+    color: var(--text-white);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+}
+
+.divider-gradient {
+    height: 2px;
+    background: var(--gradient-primary);
+    border: none;
+    margin: 2rem 0;
+    opacity: 0.25;
+}
+
+/* Text Utilities */
+.text-sm-muted {
+    font-size: 0.875rem !important;
+    color: var(--text-muted) !important;
+}
+
+/* ============================================
+   DOCUMENTS LIST CONTAINER
+   ============================================ */
+
+.documents-list-container {
+    padding: 0 !important;
+}
+
+.documents-modal-footer {
+    padding: 1.5rem var(--modal-spacing);
+    background: #FFFFFF;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+}

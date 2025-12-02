@@ -653,6 +653,10 @@ class PostulantesManager {
             // Actualizar información de documentos en el modal
             this.actualizarInfoDocumentosEnModal(documentosResult.data);
 
+            // **CRITICAL FIX**: Pass documentosVerificados flag to card UI
+            modal.dataset.documentosVerificados = documentosResult.data.todos_verificados ? 'true' : 'false';
+            console.log('?? Docs verificados:', documentosResult.data.todos_verificados, '- Flag:', modal.dataset.documentosVerificados);
+
             // Deshabilitar opción "Matricular" si no todos los documentos están verificados
             // IMPORTANTE: El estado 2 es MATRICULADO
             if (selectEstado) {

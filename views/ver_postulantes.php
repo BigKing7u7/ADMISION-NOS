@@ -40,6 +40,10 @@ require_once '../templates/sidebar.php';
 <!-- CSS Consolidado y Optimizaciones -->
 <link rel="stylesheet" href="<?= BASE_URL ?>css/data-views.css">
 <link rel="stylesheet" href="<?= BASE_URL ?>css/optimization_overrides.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>css/modals-premium.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>css/modal-polish.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>css/change-status-modal.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>css/dark-mode-polish.css">
 
 <main class="main-content">
     <div class="content-wrapper">
@@ -343,10 +347,13 @@ require_once '../templates/sidebar.php';
     <div class="modal fade" id="documentsModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content modal-premium-content">
-                <div class="modal-header modal-premium-header">
-                    <h5 class="modal-title modal-premium-title">
-                        <i class="fa-solid fa-folder-open me-2"></i> Documentos del Postulante
-                    </h5>
+                <div class="modal-header modal-premium-header modal-success">
+                    <div class="d-flex align-items-center">
+                        <div class="modal-header-icon">
+                            <i class="fa-solid fa-folder-open"></i>
+                        </div>
+                        <h5 class="modal-title modal-premium-title">Documentos del Postulante</h5>
+                    </div>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="documents-list-container modal-premium-body">
@@ -368,42 +375,100 @@ require_once '../templates/sidebar.php';
         </div>
     </div>
 
-    <!-- Modal Cambiar Estado -->
+    <!-- Modal Cambiar Estado - Professional UX Design -->
     <div class="modal fade" id="changeStatusModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 580px;">
             <div class="modal-content modal-premium-content">
-                <div class="modal-header modal-premium-header">
-                    <h5 class="modal-title modal-premium-title">
-                        <i class="fa-solid fa-exchange-alt me-2"></i> Cambiar Estado
-                    </h5>
+                <!-- Header Premium con Gradiente Warning -->
+                <div class="modal-header modal-premium-header modal-warning">
+                    <div class="d-flex align-items-center">
+                        <div class="modal-header-icon">
+                            <i class="fa-solid fa-exchange-alt"></i>
+                        </div>
+                        <h5 class="modal-title modal-premium-title">Cambiar Estado</h5>
+                    </div>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
-                <form id="changeStatusForm"> <!-- Agregado ID al form para JS -->
-                    <div class="modal-body modal-premium-body">
-                        <div id="estadoActualInfo" class="mb-3" style="display: none;"></div>
+                
+                <form id="changeStatusForm">
+                    <div class="modal-body modal-premium-body" style="padding: 2.5rem 2rem;">
+                        <!-- Current Status Info (dinámico via JS) -->
+                        <div id="estadoActualInfo" class="mb-4" style="display: none;"></div>
                         
-                        <div class="alert alert-warning mb-3 text-sm-muted">
-                            <i class="fas fa-exclamation-triangle"></i>
-                            <strong>Importante:</strong> Al cambiar el estado, se validarán automáticamente los documentos.
+                        <!-- Document Status Alert -->
+                        <div class="status-alert status-alert-warning mb-4">
+                            <div class="status-alert-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="status-alert-content">
+                                <div class="status-alert-title">Importante</div>
+                                <div class="status-alert-text">Al cambiar el estado, se validarán automáticamente los documentos del postulante.</div>
+                            </div>
                         </div>
                         
-                        <div class="mb-3">
-                            <label for="estado" class="form-label-bold">Selecciona el nuevo estado:</label>
-                            <select class="form-control" id="estado" name="estado" required>
+                        <!-- Status Selection Section -->
+                        <div class="mb-4">
+                            <label for="estado" class="form-label-modern">
+                                <i class="fas fa-clipboard-check me-2"></i>
+                                Selecciona el nuevo estado
+                            </label>
+                            
+                            <!-- Status Cards Grid -->
+                            <div class="status-cards-grid mb-3">
+                                <div class="status-card" data-status="1">
+                                    <div class="status-card-icon status-icon-inscrito">
+                                        <i class="fas fa-user-check"></i>
+                                    </div>
+                                    <div class="status-card-label">Inscrito</div>
+                                    <div class="status-card-radio">
+                                        <input type="radio" name="estado_radio" value="1" id="status_1">
+                                    </div>
+                                </div>
+                                
+                                <div class="status-card" data-status="2">
+                                    <div class="status-card-icon status-icon-matriculado">
+                                        <i class="fas fa-user-graduate"></i>
+                                    </div>
+                                    <div class="status-card-label">Matriculado</div>
+                                    <div class="status-card-radio">
+                                        <input type="radio" name="estado_radio" value="2" id="status_2">
+                                    </div>
+                                </div>
+                                
+                                <div class="status-card" data-status="3">
+                                    <div class="status-card-icon status-icon-observado">
+                                        <i class="fas fa-user-times"></i>
+                                    </div>
+                                    <div class="status-card-label">Observado</div>
+                                    <div class="status-card-radio">
+                                        <input type="radio" name="estado_radio" value="3" id="status_3">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Hidden select for form compatibility -->
+                            <select class="form-control" id="estado" name="estado" required style="display: none;">
                                 <option value="">-- Selecciona --</option>
                                 <option value="1">Inscrito</option>
                                 <option value="2">Matriculado</option>
                                 <option value="3">Observado</option>
                             </select>
-                            <div class="form-text">
-                                <small>Reglas: Inscrito/Matriculado requieren documentos verificados.</small>
+                            
+                            <div class="form-helper-text">
+                                <i class="fas fa-info-circle"></i>
+                                <small>Inscrito/Matriculado requieren documentos verificados.</small>
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer modal-premium-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                        <button type="submit" class="btn btn-success">
-                            <i class="fas fa-save"></i> Guardar Estado
+                    
+                    <div class="modal-footer modal-premium-footer" style="padding: 1.5rem 2rem; gap: 1rem;">
+                        <button type="button" class="btn btn-secondary btn-modal-action" data-bs-dismiss="modal">
+                            <i class="fas fa-times me-2"></i>
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-success btn-modal-action">
+                            <i class="fas fa-save me-2"></i>
+                            Guardar Estado
                         </button>
                     </div>
                 </form>
@@ -416,9 +481,12 @@ require_once '../templates/sidebar.php';
         <div class="modal-dialog modal-fullscreen">
             <div class="modal-content modal-premium-content">
                 <div class="modal-header modal-premium-header">
-                    <h5 class="modal-title modal-premium-title">
-                        <i class="fa-solid fa-id-card me-2"></i> Ver Ficha de Inscripción
-                    </h5>
+                    <div class="d-flex align-items-center">
+                        <div class="modal-header-icon">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <h5 class="modal-title modal-premium-title">Ver Ficha de Inscripción</h5>
+                    </div>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body p-0 bg-light overflow-hidden">
@@ -639,6 +707,7 @@ require_once '../templates/sidebar.php';
 <!-- SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="../js/view_helpers.js"></script>
+<script src="../js/change-status-modal.js"></script>
 <script src="../js/ver_postulantesAJAX.js"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {

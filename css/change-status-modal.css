@@ -1,0 +1,409 @@
+/* ==============================================
+   CHANGE STATUS MODAL - Professional UX Design
+   Status Cards + Modern Alerts + Beautiful Layout
+   ============================================== */
+
+/* ==============================================
+   STATUS ALERT - Professional Design
+   ============================================== */
+
+.status-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    animation: slideInUp 0.4s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.status-alert-warning {
+    background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+    border-left: 5px solid #F59E0B;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+}
+
+@media (prefers-color-scheme: dark) {
+    .status-alert-warning {
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(251, 191, 36, 0.15) 100%);
+        border-left-color: #FBBF24;
+    }
+}
+
+.status-alert-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.status-alert-icon i {
+    font-size: 1.5rem;
+    color: #D97706;
+}
+
+@media (prefers-color-scheme: dark) {
+    .status-alert-icon {
+        background: rgba(245, 158, 11, 0.3);
+    }
+
+    .status-alert-icon i {
+        color: #FBBF24;
+    }
+}
+
+.status-alert-content {
+    flex: 1;
+}
+
+.status-alert-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #92400E;
+    margin-bottom: 0.375rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    .status-alert-title {
+        color: #FEF3C7;
+    }
+}
+
+.status-alert-text {
+    font-size: 0.9375rem;
+    color: #78350F;
+    line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+    .status-alert-text {
+        color: #FDE68A;
+    }
+}
+
+/* ==============================================
+   FORM LABEL MODERN
+   ============================================== */
+
+.form-label-modern {
+    font-size: 1.0625rem !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+    margin-bottom: 1.25rem !important;
+    display: flex !important;
+    align-items: center !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    .form-label-modern {
+        color: #F9FAFB !important;
+    }
+}
+
+.form-label-modern i {
+    color: #6366F1;
+    font-size: 1.125rem;
+}
+
+/* ==============================================
+   STATUS CARDS GRID - Modern UI Pattern
+   ============================================== */
+
+.status-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+@media (max-width: 576px) {
+    .status-cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.status-card {
+    position: relative;
+    background: #FFFFFF;
+    border: 3px solid #E5E7EB;
+    border-radius: 16px;
+    padding: 1.5rem 1.25rem;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-height: 145px;
+    overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+    .status-card {
+        background: #111827;
+        border-color: #374151;
+    }
+}
+
+.status-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.status-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15);
+    border-color: #6366F1;
+}
+
+@media (prefers-color-scheme: dark) {
+    .status-card:hover {
+        background: #1F2937;
+        border-color: #818CF8;
+    }
+}
+
+.status-card:hover::before {
+    opacity: 1;
+}
+
+/* Active State (Selected) */
+.status-card.active {
+    border-color: #6366F1;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(124, 58, 237, 0.08) 100%);
+    box-shadow: 0 12px 28px rgba(99, 102, 241, 0.3);
+}
+
+@media (prefers-color-scheme: dark) {
+    .status-card.active {
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(124, 58, 237, 0.15) 100%);
+        border-color: #818CF8;
+    }
+}
+
+.status-card.active::before {
+    opacity: 1;
+}
+
+/* Icon Container */
+.status-card-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+    transition: all 0.25s ease;
+}
+
+.status-card:hover .status-card-icon {
+    transform: scale(1.1);
+}
+
+.status-card.active .status-card-icon {
+    transform: scale(1.15);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.status-card-icon i {
+    font-size: 1.875rem;
+    color: #FFFFFF;
+}
+
+/* Status Variants */
+.status-icon-inscrito {
+    background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+}
+
+.status-icon-matriculado {
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+}
+
+.status-icon-observado {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+}
+
+/* Label */
+.status-card-label {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #1F2937;
+    margin-bottom: 0.75rem;
+    position: relative;
+    z-index: 1;
+    transition: color 0.25s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+    .status-card-label {
+        color: #F9FAFB;
+    }
+}
+
+.status-card.active .status-card-label {
+    color: #6366F1;
+}
+
+@media (prefers-color-scheme: dark) {
+    .status-card.active .status-card-label {
+        color: #A5B4FC;
+    }
+}
+
+/* Radio Button - Hidden but Functional */
+.status-card-radio {
+    position: relative;
+    margin-top: auto;
+}
+
+.status-card-radio input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* Custom Radio Visual */
+.status-card-radio::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 24px;
+    border: 3px solid #D1D5DB;
+    border-radius: 50%;
+    transition: all 0.25s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+    .status-card-radio::before {
+        border-color: #6B7280;
+    }
+}
+
+.status-card.active .status-card-radio::before {
+    border-color: #6366F1;
+    background: #6366F1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+}
+
+.status-card.active .status-card-radio::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+/* ==============================================
+   FORM HELPER TEXT
+   ============================================== */
+
+.form-helper-text {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.125rem;
+    background: #F9FAFB;
+    border-left: 3px solid #6366F1;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    color: #6B7280;
+    margin-top: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    .form-helper-text {
+        background: rgba(99, 102, 241, 0.1);
+        color: #9CA3AF;
+        border-left-color: #818CF8;
+    }
+}
+
+.form-helper-text i {
+    color: #6366F1;
+    font-size: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    .form-helper-text i {
+        color: #A5B4FC;
+    }
+}
+
+/* ==============================================
+   MODAL FOOTER BUTTONS - No Cutoff
+   ============================================== */
+
+.btn-modal-action {
+    min-width: 140px !important;
+    padding: 0.875rem 1.75rem !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
+    font-family: 'Inter', sans-serif !important;
+    border-radius: 12px !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    border: none !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.btn-modal-action i {
+    font-size: 1rem;
+}
+
+/* ==============================================
+   RESPONSIVE
+   ============================================== */
+
+@media (max-width: 576px) {
+    .modal-dialog[style*="max-width: 580px"] {
+        max-width: 100% !important;
+        margin: 0.5rem !important;
+    }
+
+    .modal-body[style*="padding: 2.5rem 2rem"] {
+        padding: 1.5rem 1.25rem !important;
+    }
+
+    .modal-footer[style*="padding: 1.5rem 2rem"] {
+        padding: 1.25rem 1.25rem !important;
+        flex-direction: column !important;
+    }
+
+    .btn-modal-action {
+        width: 100% !important;
+    }
+}

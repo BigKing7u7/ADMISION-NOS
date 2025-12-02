@@ -726,7 +726,8 @@ function cambiarEstadoPostulante($dbh, $params) {
     $stmt = $dbh->prepare("SELECT p.id, i.id as inscripcion_id, i.estado_inscripcion_id 
                           FROM postulante p 
                           LEFT JOIN inscripcion i ON i.postulante_id = p.id 
-                          WHERE p.dni = :dni");
+                          WHERE p.dni = :dni
+                          ORDER BY i.id DESC LIMIT 1");
     $stmt->bindValue(':dni', $dni);
     $stmt->execute();
     $resultado = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -776,7 +777,8 @@ function cambiarEstadoPostulante($dbh, $params) {
         // Obtener inscripción_id para las validaciones
         $stmt = $dbh->prepare("SELECT i.id FROM inscripcion i 
                               JOIN postulante p ON i.postulante_id = p.id 
-                              WHERE p.dni = :dni");
+                              WHERE p.dni = :dni
+                              ORDER BY i.id DESC LIMIT 1");
         $stmt->bindValue(':dni', $dni);
         $stmt->execute();
         $inscripcion_id = $stmt->fetchColumn();
@@ -844,7 +846,7 @@ function cambiarEstadoPostulante($dbh, $params) {
         
         // Verificar que se actualizó al menos una fila
         if ($stmt->rowCount() === 0) {
-            throw new Exception('No se pudo actualizar el estado. La inscripción no existe o ya tiene ese estado.');
+            throw new Exception("No se pudo actualizar el estado. La inscripción no existe o ya tiene ese estado. (ID: $inscripcion_id, Nuevo: $estado, Anterior: $estado_anterior)");
         }
         
         // 🔥 REGISTRAR LOG DE ACCIÓN CRÍTICA

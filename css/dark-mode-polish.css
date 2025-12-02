@@ -1,0 +1,438 @@
+/* =====================================================
+   DARK MODE POLISH - Fix Visibility Issues
+   Ensures all UI elements are visible in Dark Mode
+   ===================================================== */
+
+/* =====================================================
+   HEADER ICONS - Force White Color in Dark Mode
+   ===================================================== */
+
+/* Hamburger Button Icon */
+body[data-theme="dark"] #topbarHamburger,
+body[data-theme="dark"] #topbarHamburger i,
+body[data-theme="dark"] .app-icon-btn i {
+    color: #ffffff !important;
+}
+
+/* Theme Toggle Icon */
+body[data-theme="dark"] #themeToggle,
+body[data-theme="dark"] #themeToggle i,
+body[data-theme="dark"] #themeIcon {
+    color: #ffffff !important;
+}
+
+/* All Header Icons in Dark Mode */
+body[data-theme="dark"] .app-topbar .app-icon-btn {
+    color: #ffffff !important;
+}
+
+body[data-theme="dark"] .app-topbar .app-icon-btn i {
+    color: #ffffff !important;
+}
+
+/* Hover State for Header Icons */
+body[data-theme="dark"] .app-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Avatar Button - Chevron Icon */
+body[data-theme="dark"] .avatar-btn i {
+    color: #9ca3af !important;
+}
+
+/* =====================================================
+   TEXT COLORS - Ensure Readability
+   ===================================================== */
+
+/* Primary Text */
+body[data-theme="dark"] {
+    color: #e5e7eb !important;
+}
+
+/* Page Titles and Headers */
+body[data-theme="dark"] .page-title,
+body[data-theme="dark"] h1,
+body[data-theme="dark"] h2,
+body[data-theme="dark"] h3,
+body[data-theme="dark"] h4,
+body[data-theme="dark"] h5,
+body[data-theme="dark"] h6 {
+    color: #f9fafb !important;
+}
+
+/* Page Subtitle */
+body[data-theme="dark"] .page-subtitle {
+    color: #9ca3af !important;
+}
+
+/* Form Labels */
+body[data-theme="dark"] .form-label,
+body[data-theme="dark"] label {
+    color: #e5e7eb !important;
+    font-weight: 500 !important;
+}
+/* Specific for Bold Labels (used in Edit Modal) */
+body[data-theme="dark"] .form-label-bold {
+    color: #f9fafb !important;
+    font-weight: 600 !important;
+}
+
+/* Section Titles in Forms */
+body[data-theme="dark"] .form-section-title {
+    color: #f9fafb !important;
+    font-weight: 700 !important;
+}
+
+/* All labels inside modals */
+body[data-theme="dark"] .modal label,
+body[data-theme="dark"] .modal-body label {
+    color: #e5e7eb !important;
+}
+
+/* Input Placeholders */
+body[data-theme="dark"] input::placeholder,
+body[data-theme="dark"] textarea::placeholder,
+body[data-theme="dark"] select::placeholder {
+    color: #6b7280 !important;
+}
+
+/* =====================================================
+   BUTTONS - Fix Visibility and Contrast
+   ===================================================== */
+
+/* Light Buttons in Dark Mode */
+body[data-theme="dark"] .btn-light {
+    background: #374151 !important;
+    border-color: #4b5563 !important;
+    color: #f9fafb !important;
+}
+
+body[data-theme="dark"] .btn-light:hover {
+    background: #4b5563 !important;
+    border-color: #6b7280 !important;
+    color: #ffffff !important;
+}
+
+body[data-theme="dark"] .btn-light i {
+    color: #f9fafb !important;
+}
+
+/* Outline Buttons */
+body[data-theme="dark"] .btn-outline-secondary {
+    background: transparent !important;
+    border-color: #4b5563 !important;
+    color: #e5e7eb !important;
+}
+
+body[data-theme="dark"] .btn-outline-secondary:hover {
+    background: #374151 !important;
+    border-color: #6b7280 !important;
+    color: #f9fafb !important;
+}
+
+/* =====================================================
+   FORM INPUTS - Better Visibility
+   ===================================================== */
+
+/* Input Fields */
+body[data-theme="dark"] .form-control,
+body[data-theme="dark"] .form-select {
+    background: #1f2937 !important;
+    border-color: #374151 !important;
+    color: #f9fafb !important;
+}
+
+body[data-theme="dark"] .form-control:focus,
+body[data-theme="dark"] .form-select:focus {
+    background: #111827 !important;
+    border-color: #10b981 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2) !important;
+}
+
+/* Select Dropdown Options */
+body[data-theme="dark"] .form-select option {
+    background: #1f2937 !important;
+    color: #f9fafb !important;
+}
+
+/* =====================================================
+   FILTERS SECTION
+   ===================================================== */
+
+body[data-theme="dark"] .filters-section {
+    background: #111827 !important;
+    border-color: #1f2937 !important;
+}
+
+/* =====================================================
+   TABLE - Better Contrast
+   ===================================================== */
+
+/* Table Headers */
+body[data-theme="dark"] .table thead th {
+    background: #1f2937 !important;
+    color: #f9fafb !important;
+    border-bottom-color: #374151 !important;
+    border-right-color: #374151 !important;
+}
+
+/* Table Body Cells */
+body[data-theme="dark"] .table tbody td {
+    background: #111827 !important;
+    color: #e5e7eb !important;
+    border-bottom-color: #1f2937 !important;
+    border-right-color: #1f2937 !important;
+}
+
+/* Table Row Hover */
+body[data-theme="dark"] .table tbody tr:hover td {
+    background: #1f2937 !important;
+}
+
+/* =====================================================
+   ICONS GENERAL - Ensure Visibility
+   ===================================================== */
+
+/* All Font Awesome Icons */
+body[data-theme="dark"] .fa,
+body[data-theme="dark"] .fas,
+body[data-theme="dark"] .far,
+body[data-theme="dark"] .fal,
+body[data-theme="dark"] .fab,
+body[data-theme="dark"] .fa-solid,
+body[data-theme="dark"] .fa-regular,
+body[data-theme="dark"] .fa-light,
+body[data-theme="dark"] .fa-brands {
+    color: inherit;
+}
+
+/* Bootstrap Icons */
+body[data-theme="dark"] .bi {
+    color: inherit;
+}
+
+/* Icons in Buttons */
+body[data-theme="dark"] button i,
+body[data-theme="dark"] .btn i {
+    color: inherit;
+}
+
+/* =====================================================
+   PAGE HEADER - Gradient Adjustments
+   ===================================================== */
+
+body[data-theme="dark"] .page-header {
+    background: linear-gradient(135deg, #065f46 0%, #047857 100%) !important;
+    color: #ffffff !important;
+}
+
+body[data-theme="dark"] .page-header .page-title {
+    color: #ffffff !important;
+}
+
+body[data-theme="dark"] .page-header .page-subtitle {
+    color: #d1fae5 !important;
+}
+
+body[data-theme="dark"] .page-header .btn {
+    color: #ffffff !important;
+}
+
+body[data-theme="dark"] .page-header .btn i {
+    color: #ffffff !important;
+}
+
+/* =====================================================
+   CARDS AND CONTAINERS
+   ===================================================== */
+
+body[data-theme="dark"] .card {
+    background: #111827 !important;
+    border-color: #1f2937 !important;
+    color: #e5e7eb !important;
+}
+
+body[data-theme="dark"] .card-header {
+    background: #1f2937 !important;
+    border-bottom-color: #374151 !important;
+    color: #f9fafb !important;
+}
+
+body[data-theme="dark"] .card-body {
+    background: #111827 !important;
+    color: #e5e7eb !important;
+}
+
+/* =====================================================
+   MODALS - Dark Mode Support
+   ===================================================== */
+
+body[data-theme="dark"] .modal-content {
+    background: #111827 !important;
+    border-color: #1f2937 !important;
+    color: #e5e7eb !important;
+}
+
+body[data-theme="dark"] .modal-header {
+    background: #1f2937 !important;
+    border-bottom-color: #374151 !important;
+    color: #f9fafb !important;
+}
+
+body[data-theme="dark"] .modal-body {
+    background: #111827 !important;
+    color: #e5e7eb !important;
+}
+
+body[data-theme="dark"] .modal-footer {
+    background: #111827 !important;
+    border-top-color: #374151 !important;
+}
+
+/* Close Button */
+body[data-theme="dark"] .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* =====================================================
+   ALERTS
+   ===================================================== */
+
+body[data-theme="dark"] .alert {
+    background: #1f2937 !important;
+    border-color: #374151 !important;
+    color: #e5e7eb !important;
+}
+
+body[data-theme="dark"] .alert-warning {
+    background: rgba(251, 191, 36, 0.2) !important;
+    border-color: rgba(251, 191, 36, 0.4) !important;
+    color: #fde68a !important;
+}
+
+body[data-theme="dark"] .alert-success {
+    background: rgba(16, 185, 129, 0.2) !important;
+    border-color: rgba(16, 185, 129, 0.4) !important;
+    color: #d1fae5 !important;
+}
+
+body[data-theme="dark"] .alert-danger {
+    background: rgba(239, 68, 68, 0.2) !important;
+    border-color: rgba(239, 68, 68, 0.4) !important;
+    color: #fecaca !important;
+}
+
+body[data-theme="dark"] .alert-info {
+    background: rgba(59, 130, 246, 0.2) !important;
+    border-color: rgba(59, 130, 246, 0.4) !important;
+    color: #dbeafe !important;
+}
+
+/* =====================================================
+   DROPDOWNS
+   ===================================================== */
+
+body[data-theme="dark"] .dropdown-menu {
+    background: #1f2937 !important;
+    border-color: #374151 !important;
+}
+
+body[data-theme="dark"] .dropdown-item {
+    color: #e5e7eb !important;
+}
+
+body[data-theme="dark"] .dropdown-item:hover {
+    background: #374151 !important;
+    color: #f9fafb !important;
+}
+
+body[data-theme="dark"] .dropdown-header {
+    color: #9ca3af !important;
+}
+
+body[data-theme="dark"] .dropdown-divider {
+    border-top-color: #374151 !important;
+}
+
+/* =====================================================
+   PAGINATION
+   ===================================================== */
+
+body[data-theme="dark"] .pagination .page-link {
+    background: #1f2937 !important;
+    border-color: #374151 !important;
+    color: #e5e7eb !important;
+}
+
+body[data-theme="dark"] .pagination .page-link:hover {
+    background: #374151 !important;
+    border-color: #4b5563 !important;
+    color: #f9fafb !important;
+}
+
+body[data-theme="dark"] .pagination .page-item.active .page-link {
+    background: #10b981 !important;
+    border-color: #10b981 !important;
+    color: #ffffff !important;
+}
+
+/* =====================================================
+   BADGES AND CHIPS
+   ===================================================== */
+
+/* These typically work well in dark mode, but ensure text is readable */
+body[data-theme="dark"] .badge {
+    filter: brightness(1.1);
+}
+
+/* =====================================================
+   UTILITIES
+   ===================================================== */
+
+/* Text Muted */
+body[data-theme="dark"] .text-muted {
+    color: #9ca3af !important;
+}
+
+/* Text Secondary */
+body[data-theme="dark"] .text-secondary {
+    color: #6b7280 !important;
+}
+
+/* Borders */
+body[data-theme="dark"] .border {
+    border-color: #374151 !important;
+}
+
+/* Background */
+body[data-theme="dark"] .bg-light {
+    background: #111827 !important;
+}
+
+body[data-theme="dark"] .bg-white {
+    background: #1f2937 !important;
+}
+
+/* =====================================================
+   SCROLLBARS - Dark Mode
+   ===================================================== */
+
+body[data-theme="dark"] ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+body[data-theme="dark"] ::-webkit-scrollbar-track {
+    background: #1f2937;
+}
+
+body[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: #4b5563;
+    border-radius: 5px;
+}
+
+body[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+    background: #6b7280;
+}
