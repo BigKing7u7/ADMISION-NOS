@@ -118,7 +118,7 @@ define('PASSWORD_REQUIRE_SPECIAL', true);
 // Configurar headers de seguridad (protección contra ataques)
 if (!headers_sent()) {
     // Prevenir clickjacking
-    header("X-Frame-Options: DENY");
+    header("X-Frame-Options: SAMEORIGIN");
     
     // Prevenir MIME type sniffing
     header("X-Content-Type-Options: nosniff");
@@ -135,7 +135,7 @@ if (!headers_sent()) {
         "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://code.jquery.com https://cdn.datatables.net https://cdnjs.cloudflare.com https://fonts.googleapis.com; " .
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdn.datatables.net https://cdnjs.cloudflare.com; " .
         "font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; " .
-        "img-src 'self' data: https:; " .
+        "img-src 'self' data: https: blob:; " .
         "connect-src 'self' https://cdn.jsdelivr.net https://code.jquery.com https://cdn.datatables.net https://cdnjs.cloudflare.com;"
     );
 }

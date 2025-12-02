@@ -1228,182 +1228,45 @@ class PostulantesManager {
             pdfLoading.style.display = 'flex';
         }
 
-        // Usar el código EXACTO de la BD sin modificaciones
-        let codigo = postulante.codigo_inscripcion || postulante.codigo || null;
+        // USAR EL ID DE INSCRIPCIÓN directamente (más confiable)
+        const inscripcionId = postulante.inscripcion_id;
 
-        // Si no viene en el JSON, obtenerlo del backend
-        if (!codigo && postulante.dni) {
-            try {
-                const result = await this.makeRequest({
-                    action: 'obtener_postulante',
-                    dni: postulante.dni
-                });
-                if (result.data && result.data.codigo_inscripcion) {
-                    codigo = result.data.codigo_inscripcion;
-                }
-            } catch (e) {
-                console.error('Error obteniendo código:', e);
-            }
-        }
-
-        // Si el código existe, usarlo tal cual está en BD para buscar el archivo
-        // El archivo se guardó con el código exacto de la BD
-
-        // Configurar eventos del iframe
-        const self = this;
-        const posiblesCodigos = [];
-
-        // PRIORIDAD 1: Extraer el número del código de BD primero (MÁS IMPORTANTE)
-        // El código de BD es la fuente de verdad, no el inscripcion_id
-        if (codigo && codigo.includes('-')) {
-            const partes = codigo.split('-');
-            if (partes.length === 3) {
-                const numStr = partes[2].trim();
-                const prefix = partes[0];
-                const year = partes[1];
-
-                // PRIORIDAD: Si es formato "0X0" (ej: "050"), el número real es X (5)
-                // Esto debe ser PRIMERO para que se intente antes que 50
-                if (numStr.length === 3 && numStr[0] === '0' && numStr[2] === '0') {
-                    const numMedio = parseInt(numStr[1], 10);
-                    if (!isNaN(numMedio) && numMedio > 0) {
-                        const codigoMedio = `${prefix}-${year}-${String(numMedio).padStart(5, '0')}`;
-                        posiblesCodigos.push(codigoMedio);
-                        console.log(`Caso especial "0X0": "${numStr}" -> ${numMedio} -> ${codigoMedio}`);
-                    }
-                }
-
-                // También probar tomando desde posición 1 hasta final-1: "050" -> "5"
-                if (numStr.length > 2 && numStr.startsWith('0') && numStr.endsWith('0')) {
-                    const numSinExtremos = parseInt(numStr.substring(1, numStr.length - 1), 10);
-                    if (!isNaN(numSinExtremos) && numSinExtremos > 0) {
-                        const codigoSinExtremos = `${prefix}-${year}-${String(numSinExtremos).padStart(5, '0')}`;
-                        if (!posiblesCodigos.includes(codigoSinExtremos)) {
-                            posiblesCodigos.push(codigoSinExtremos);
-                        }
-                    }
-                }
-
-                // Otras variaciones (menos prioritarias)
-                const numCompleto = parseInt(numStr, 10);
-                if (!isNaN(numCompleto)) {
-                    const codigoCompleto = `${prefix}-${year}-${String(numCompleto).padStart(5, '0')}`;
-                    if (!posiblesCodigos.includes(codigoCompleto)) {
-                        posiblesCodigos.push(codigoCompleto);
-                    }
-                }
-
-                const sinCeros = numStr.replace(/^0+/, '');
-                if (sinCeros) {
-                    const numSinCeros = parseInt(sinCeros, 10);
-                    if (!isNaN(numSinCeros)) {
-                        const codigoSinCeros = `${prefix}-${year}-${String(numSinCeros).padStart(5, '0')}`;
-                        if (!posiblesCodigos.includes(codigoSinCeros)) {
-                            posiblesCodigos.push(codigoSinCeros);
-                        }
-                    }
-                }
-            }
-        }
-
-        // PRIORIDAD 2: Código tal cual de BD
-        if (codigo && !posiblesCodigos.includes(codigo)) {
-            posiblesCodigos.push(codigo);
-        }
-
-        // PRIORIDAD 3: Si tenemos inscripcion_id, usarlo como último recurso (MENOS CONFIABLE)
-        // Solo si no hemos encontrado nada con el código de BD
-        if (postulante.inscripcion_id && posiblesCodigos.length === 0) {
-            const prefix = 'INS-';
-            const year = new Date().getFullYear();
-            const id5 = `${prefix}${year}-${String(postulante.inscripcion_id).padStart(5, '0')}`;
-            posiblesCodigos.push(id5);
-            console.log(`Último recurso - Desde inscripcion_id: ${id5}`);
-        }
-
-        function intentarCargarPDF(indice) {
-            if (indice >= posiblesCodigos.length) {
-                // Ya intentó todos los códigos, mostrar error
-                if (pdfLoading) {
-                    pdfLoading.innerHTML = `
-                        <div style="color: #dc3545; font-weight: 500;">
-                            <i class="fas fa-exclamation-triangle me-2"></i>
-                            No se encontró el PDF. Código buscado: ${codigo}
-                        </div>
-                    `;
-                }
-                return;
-            }
-
-            const codigoActual = posiblesCodigos[indice];
-            const rutaPDF = `../fichas/ficha_${codigoActual}.pdf`;
-
-            iframe.onload = function () {
-                if (pdfLoading) {
-                    pdfLoading.style.display = 'none';
-                }
-            };
-
-            iframe.onerror = function () {
-                // Intentar siguiente variación
-                intentarCargarPDF(indice + 1);
-            };
-
-            iframe.src = rutaPDF;
-            console.log(`Intentando cargar PDF: ${rutaPDF}`);
-        }
-
-        let triedHtmlFallback = false;
-        const errorHandler = function () {
+        if (!inscripcionId) {
             if (pdfLoading) {
                 pdfLoading.innerHTML = `
                     <div style="color: #dc3545; font-weight: 500;">
                         <i class="fas fa-exclamation-triangle me-2"></i>
-                        Error al cargar el documento
+                        No se encontró el ID de inscripción.
                     </div>
                 `;
             }
-            // Fallback 1: reintentar en HTML dentro del mismo iframe
-            if (!triedHtmlFallback && codigo) {
-                triedHtmlFallback = true;
-                const dniParam = postulante.dni ? `&dni=${encodeURIComponent(postulante.dni)}` : '';
-                iframe.src = `../fichas/ficha_inscripcion.php?format=html&codigo=${encodeURIComponent(codigo)}${dniParam}`;
-                return;
+            return;
+        }
+
+        // Cargar PDF usando el ID de inscripción
+        const rutaPDF = `../fichas/ficha_inscripcion.php?id=${encodeURIComponent(inscripcionId)}`;
+
+        console.log(`Cargando PDF para inscripción ID: ${inscripcionId}`);
+        console.log(`URL: ${rutaPDF}`);
+
+        iframe.onload = function () {
+            if (pdfLoading) {
+                pdfLoading.style.display = 'none';
             }
-            // Fallback 2: abrir en nueva pestaña (PDF o HTML si no hay código)
-            try {
-                if (codigo) {
-                    window.open(`../fichas/ficha_inscripcion.php?format=html&codigo=${encodeURIComponent(codigo)}`, '_blank');
-                } else if (postulante.dni) {
-                    window.open(`../fichas/ficha_inscripcion.php?format=html&dni=${encodeURIComponent(postulante.dni)}`, '_blank');
-                } else {
-                    self.showError('No se pudo determinar el código/DNI para generar la ficha.');
-                }
-            } catch (_) { }
         };
 
-        if (codigo && posiblesCodigos.length > 0) {
-            // Intentar cargar el PDF con las variaciones posibles
-            intentarCargarPDF(0);
-        } else {
-            // No hay manera de obtener el código: mostrar mensaje claro
-            iframe.src = 'about:blank';
-            setTimeout(() => {
-                try {
-                    const doc = iframe.contentDocument || iframe.contentWindow.document;
-                    doc.open();
-                    doc.write('<div style="display:flex;justify-content:center;align-items:center;height:100%;font-size:1.1rem;color:#0ea5e9;font-weight:600;padding:24px;text-align:center;">No se recibió el código de inscripción del servidor. Intente nuevamente o contacte a soporte.</div>');
-                    doc.close();
-                } catch (error) {
-                    console.error('Error al escribir en iframe:', error);
-                    self.showError('No se pudo mostrar la ficha. Falta el código de inscripción.');
-                } finally {
-                    if (pdfLoading) {
-                        pdfLoading.style.display = 'none';
-                    }
-                }
-            }, 100);
-        }
+        iframe.onerror = function () {
+            if (pdfLoading) {
+                pdfLoading.innerHTML = `
+                    <div style="color: #dc3545; font-weight: 500;">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Error al cargar el PDF.
+                    </div>
+                `;
+            }
+        };
+
+        iframe.src = rutaPDF;
     }
 
     showEditModal(postulante) {

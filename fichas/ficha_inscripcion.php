@@ -5,49 +5,76 @@ require_once __DIR__ . '/../includes/functions.php';
 require_once(__DIR__ . '/../includes/fpdf/fpdf.php');
 
 $codigo = $_GET['codigo'] ?? '';
+$id = $_GET['id'] ?? '';
 $dniFallback = $_GET['dni'] ?? '';
 $format = isset($_GET['format']) ? strtolower($_GET['format']) : 'pdf';
 
-if (!$codigo && $dniFallback) {
+if (!$codigo && !$id && $dniFallback) {
     // Permitir abrir por DNI: tomar la última inscripción del postulante
     try {
         $stmtTmp = $dbh->prepare("SELECT i.id FROM inscripcion i JOIN postulante p ON p.id = i.postulante_id WHERE p.dni = :dni ORDER BY i.created_at DESC, i.id DESC LIMIT 1");
         $stmtTmp->execute([':dni' => $dniFallback]);
         $lastId = $stmtTmp->fetchColumn();
         if ($lastId) {
-            $codigo = str_pad($lastId, 3, '0', STR_PAD_LEFT); // usar correlativo de 3 dígitos
+            $id = $lastId; // Usar ID encontrado
         }
     } catch (Exception $e) {
-        // Ignorar y dejar $codigo vacío; caerá en el mensaje estándar
+        // Ignorar
     }
 }
 
-if (!$codigo) {
-    die('No se proporcionó un código de inscripción.');
+// Lógica de búsqueda
+$inscripcion = null;
+
+if ($id) {
+    // Búsqueda directa por ID (Prioridad 1)
+    $stmt = $dbh->prepare("
+        SELECT i.id AS inscripcion_id, i.proceso_admision_id, i.modalidad_id, i.created_at, i.discapacidad, i.desc_discapacidad, i.medio_difusion, i.medio_otro,
+               p.dni, p.nombres, p.apellido_paterno, p.apellido_materno, p.email, p.telefono, p.foto, p.fecha_nacimiento, p.genero_id, p.direccion, p.ano_egreso, i.estado_inscripcion_id AS estado_inscripcion, p.ubigeo_id, p.ubigeo_nacimiento_id,
+               pr.nombre_programa,
+               m.nombre AS modalidad,
+               pa.nombre AS proceso_admision_nombre,
+               i.codigo_inscripcion
+        FROM inscripcion i
+        JOIN postulante p ON i.postulante_id = p.id
+        LEFT JOIN inscripcion_programa ip ON ip.inscripcion_id = i.id AND ip.orden = 1
+        LEFT JOIN programa pr ON ip.programa_id = pr.id
+        LEFT JOIN modalidad m ON i.modalidad_id = m.id
+        LEFT JOIN proceso_admision pa ON i.proceso_admision_id = pa.id
+        WHERE i.id = :id
+    ");
+    $stmt->execute([':id' => $id]);
+    $inscripcion = $stmt->fetch(PDO::FETCH_ASSOC);
+    
+    if ($inscripcion) {
+        $codigo = $inscripcion['codigo_inscripcion']; // Para uso posterior
+    }
+
+} elseif ($codigo) {
+    // Búsqueda por código (Prioridad 2)
+    $stmt = $dbh->prepare("
+        SELECT i.id AS inscripcion_id, i.proceso_admision_id, i.modalidad_id, i.created_at, i.discapacidad, i.desc_discapacidad, i.medio_difusion, i.medio_otro,
+               p.dni, p.nombres, p.apellido_paterno, p.apellido_materno, p.email, p.telefono, p.foto, p.fecha_nacimiento, p.genero_id, p.direccion, p.ano_egreso, i.estado_inscripcion_id AS estado_inscripcion, p.ubigeo_id, p.ubigeo_nacimiento_id,
+               pr.nombre_programa,
+               m.nombre AS modalidad,
+               pa.nombre AS proceso_admision_nombre,
+               i.codigo_inscripcion
+        FROM inscripcion i
+        JOIN postulante p ON i.postulante_id = p.id
+        LEFT JOIN inscripcion_programa ip ON ip.inscripcion_id = i.id AND ip.orden = 1
+        LEFT JOIN programa pr ON ip.programa_id = pr.id
+        LEFT JOIN modalidad m ON i.modalidad_id = m.id
+        LEFT JOIN proceso_admision pa ON i.proceso_admision_id = pa.id
+        WHERE i.codigo_inscripcion = :codigo
+    ");
+    $stmt->execute([':codigo' => $codigo]);
+    $inscripcion = $stmt->fetch(PDO::FETCH_ASSOC);
 }
 
-// Buscar inscripción y postulante
-$stmt = $dbh->prepare("
-    SELECT i.id AS inscripcion_id, i.proceso_admision, i.modalidad_id, i.created_at, i.discapacidad, i.desc_discapacidad, i.medio_difusion, i.medio_otro,
-           p.dni, p.nombres, p.apellido_paterno, p.apellido_materno, p.email, p.telefono, p.foto, p.fecha_nacimiento, p.genero_id, p.direccion, p.ano_egreso, p.estado_inscripcion, p.ubigeo_id, p.ubigeo_nacimiento_id,
-           pr.nombre_programa,
-           m.nombre AS modalidad,
-           pa.nombre AS proceso_admision_nombre
-    FROM inscripcion i
-    JOIN postulante p ON i.postulante_id = p.id
-    LEFT JOIN inscripcion_programa ip ON ip.inscripcion_id = i.id AND ip.orden = 1
-    LEFT JOIN programa pr ON ip.programa_id = pr.id
-    LEFT JOIN modalidad m ON i.modalidad_id = m.id
-    LEFT JOIN proceso_admision pa ON i.proceso_admision = pa.id
-    WHERE i.codigo_inscripcion = :codigo
-");
-$stmt->execute([
-    ':codigo' => $codigo
-]);
-$inscripcion = $stmt->fetch(PDO::FETCH_ASSOC);
-
 if (!$inscripcion) {
-    die('No se encontró la inscripción con el código proporcionado.');
+    if ($id) die('No se encontró la inscripción con el ID proporcionado: ' . htmlspecialchars($id));
+    if ($codigo) die('No se encontró la inscripción con el código proporcionado: ' . htmlspecialchars($codigo));
+    die('No se proporcionó un código de inscripción, ID o DNI válido.');
 }
 
 // ✅ Función mejorada para manejar caracteres UTF-8 en PDF
