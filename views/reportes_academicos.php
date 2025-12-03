@@ -560,21 +560,6 @@ require_once '../templates/sidebar.php';
             .table-container {
                 font-size: 0.875rem;
             }
-            
-            .table-container th,
-            .table-container td {
-                padding: 8px 4px;
-            }
-        }
-</style>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script>
-// Datos para los gráficos
-const programasData = {
-    activos: <?php echo $programas_activos; ?>,
-    inactivos: <?php echo $total_programas - $programas_activos; ?>
-};
 
 const modalidadesData = {
     activas: <?php echo $modalidades_activas; ?>,
@@ -640,23 +625,6 @@ new Chart(ctxModalidades, {
             legend: {
                 display: false
             }
-        }
-    }
-});
-
-// Funciones de exportación
-function exportarPDF() {
-    alert('Función de exportación a PDF en desarrollo');
-}
-
-function exportarExcel() {
-    alert('Función de exportación a Excel en desarrollo');
-}
-
-// Inicializar DataTables
-$(document).ready(function() {
-    $('#programasTable').DataTable({
-        language: {
             url: 'https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'
         },
         responsive: true,

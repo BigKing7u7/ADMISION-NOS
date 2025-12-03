@@ -12,7 +12,7 @@ if (!isset($dbh)) {
     require_once $base_path . '/includes/dbconnection.php';
 }
 
-if (!isset($_SESSION['rol']) || !in_array($_SESSION['rol'], ['admin', 'secretaria', 'verificador'])) {
+if (!isset($_SESSION['rol']) || !in_array($_SESSION['rol'], ['admin', 'secretario', 'revisor'])) {
     http_response_code(403);
     echo json_encode(['success' => false, 'error' => 'No autorizado']);
     exit;
@@ -502,7 +502,7 @@ function eliminarMatriculado($dbh, $params) {
     }
 
     $rol = $_SESSION['rol'] ?? '';
-    if (!in_array($rol, ['admin', 'secretaria'])) {
+    if (!in_array($rol, ['admin', 'secretario'])) {
         throw new Exception('No tiene permisos para eliminar matriculados');
     }
 

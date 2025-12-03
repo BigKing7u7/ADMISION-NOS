@@ -10,7 +10,7 @@ if (!isset($dbh)) {
 }
 
 // Verificar permisos
-if (!isset($_SESSION['rol']) || !in_array($_SESSION['rol'], ['admin', 'secretaria', 'verificador'])) {
+if (!isset($_SESSION['rol']) || !in_array($_SESSION['rol'], ['admin', 'secretario', 'revisor'])) {
     header('Location: ../auth/login.php');
     exit;
 }

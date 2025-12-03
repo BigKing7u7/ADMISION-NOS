@@ -1375,7 +1375,7 @@ function obtenerEstadisticas($dbh) {
 function guardarVerificacionDocumento($dbh, $params) {
     // Validar permisos (puedes personalizar esto según tu sistema de roles)
     if (session_status() === PHP_SESSION_NONE) session_start();
-    if (!isset($_SESSION['rol']) || ($_SESSION['rol'] !== 'verificador' && $_SESSION['rol'] !== 'admin')) {
+    if (!isset($_SESSION['rol']) || ($_SESSION['rol'] !== 'revisor' && $_SESSION['rol'] !== 'admin')) {
         header('Content-Type: application/json');
         echo json_encode(['success' => false, 'error' => 'No autorizado']);
         ob_end_flush();

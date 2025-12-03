@@ -50,7 +50,7 @@ $menu = [
       ['label'=>'Respaldos','icon'=>'fa-solid fa-database','page'=>'auditoria_backup','href'=>'views/auditoria_backup.php'],
     ]],
   ],
-  'secretaria' => [
+  'secretario' => [
     ['label'=>'Dashboard','icon'=>'fa-solid fa-gauge','page'=>'dashboard','href'=>'views/dashboard.php'],
     ['label'=>'Admisión','icon'=>'fa-solid fa-graduation-cap','page'=>'admision','children'=>[
       ['label'=>'Inscripción','icon'=>'fa-solid fa-user-plus','page'=>'inscripcion','href'=>'views/inscripcion.php'],
@@ -61,7 +61,7 @@ $menu = [
       ['label'=>'Listado Postulantes','icon'=>'fa-solid fa-table','page'=>'reportes','href'=>'views/reportes_listado_postulantes.php'],
     ]],
   ],
-  'verificador' => [
+  'revisor' => [
     ['label'=>'Dashboard','icon'=>'fa-solid fa-gauge','page'=>'dashboard','href'=>'views/dashboard.php'],
     ['label'=>'Documentos','icon'=>'fa-solid fa-folder-open','page'=>'documentos','children'=>[
       ['label'=>'Validar Documentos','icon'=>'fa-solid fa-check-double','page'=>'doc_validar','href'=>'views/doc_validar.php'],
@@ -69,7 +69,7 @@ $menu = [
     ]],
   ],
 ];
-$items = $menu[$rol] ?? $menu['secretaria'];
+$items = $menu[$rol] ?? $menu['secretario'];
 
 function has_active_child(array $children, string $activePage): bool {
   foreach ($children as $c) { if (!empty($c['page']) && $c['page']===$activePage) return true; }

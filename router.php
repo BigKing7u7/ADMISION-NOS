@@ -13,8 +13,8 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['rol'])) {
 // Redirigir según el rol del usuario
 switch ($_SESSION['rol']) {
     case 'admin':
-    case 'secretaria':
-    case 'verificador':
+    case 'secretario':
+    case 'revisor':
         // Redirigir al dashboard de administración
         header('Location: views/dashboard.php');
         exit;

@@ -63,7 +63,7 @@ $roleConfig = [
             ['title' => 'Auditoría', 'icon' => 'fa-shield-alt', 'url' => '#', 'color' => '#ef4444']
         ]
     ],
-    'secretaria' => [
+    'secretario' => [
         'title' => 'Dashboard Secretaría',
         'welcome_message' => 'Gestión de inscripciones y postulantes',
         'stats_cards' => [
@@ -81,7 +81,7 @@ $roleConfig = [
             ['title' => 'Generar Reporte', 'icon' => 'fa-chart-bar', 'url' => '#', 'color' => '#8b5cf6']
         ]
     ],
-    'verificador' => [
+    'revisor' => [
         'title' => 'Dashboard Verificador',
         'welcome_message' => 'Validación y revisión de documentos',
         'stats_cards' => [

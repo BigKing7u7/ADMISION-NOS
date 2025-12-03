@@ -82,11 +82,11 @@ function getStatsByRole($dbh, $rol) {
             // Estadísticas completas para administrador
             $stats = getAdminStats($dbh);
             break;
-        case 'secretaria':
+        case 'secretario':
             // Estadísticas para secretaria
             $stats = getSecretariaStats($dbh);
             break;
-        case 'verificador':
+        case ' revisor':
             // Estadísticas para verificador
             $stats = getVerificadorStats($dbh);
             break;
@@ -150,8 +150,8 @@ function getAdminStats($dbh) {
             $usuariosStmt = $dbh->query("SELECT 
                 COUNT(*) as total_usuarios,
                 SUM(CASE WHEN rol = 'admin' THEN 1 ELSE 0 END) as admins,
-                SUM(CASE WHEN rol = 'secretaria' THEN 1 ELSE 0 END) as secretarias,
-                SUM(CASE WHEN rol = 'verificador' THEN 1 ELSE 0 END) as verificadores
+                SUM(CASE WHEN rol = 'secretario' THEN 1 ELSE 0 END) as secretarias,
+                SUM(CASE WHEN rol = ' revisor' THEN 1 ELSE 0 END) as verificadores
             FROM usuarios WHERE estado = 1");
             $usuarios = $usuariosStmt->fetch(PDO::FETCH_ASSOC);
         } catch (Exception $e) {
@@ -390,10 +390,10 @@ function getRecentActivity($dbh, $rol) {
         case 'admin':
             $activity = getAdminActivity($dbh);
             break;
-        case 'secretaria':
+        case 'secretario':
             $activity = getSecretariaActivity($dbh);
             break;
-        case 'verificador':
+        case ' revisor':
             $activity = getVerificadorActivity($dbh);
             break;
         default:
@@ -623,10 +623,10 @@ function getChartData($dbh, $rol) {
         case 'admin':
             $chartData = getAdminChartData($dbh);
             break;
-        case 'secretaria':
+        case 'secretario':
             $chartData = getSecretariaChartData($dbh);
             break;
-        case 'verificador':
+        case ' revisor':
             $chartData = getVerificadorChartData($dbh);
             break;
         default:

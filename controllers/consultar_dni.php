@@ -3,7 +3,7 @@
 require_once __DIR__ . '/../auth/check_session.php';
 require_once __DIR__ . '/../includes/check_roles.php';
 
-if (!in_array($_SESSION['rol'], ['admin', 'verificador', 'secretaria'])) {
+if (!in_array($_SESSION['rol'], ['admin', 'revisor', 'secretario'])) {
     http_response_code(403);
     echo json_encode(['error' => 'Acceso denegado']);
     exit;

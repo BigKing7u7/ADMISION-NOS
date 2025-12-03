@@ -74,8 +74,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
               <select name="rol" id="rol" class="form-select" required>
                 <option value="">-- Selecciona un rol --</option>
                 <option value="admin">Admin</option>
-                <option value="verificador">Verificador</option>
-                <option value="secretaria">Secretaria</option>
+                <option value="secretario">Secretario</option>
+                <option value="revisor">Revisor</option>
+                <option value="consultor">Consultor</option>
                 <option value="postulante">Postulante</option>
               </select>
             </div>

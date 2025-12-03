@@ -4,7 +4,7 @@ require_once __DIR__ . '/../auth/check_session.php';
 require_once __DIR__ . '/../includes/check_roles.php';
 require_once __DIR__ . '/../includes/dbconnection.php';
 
-if (!in_array($_SESSION['rol'], ['admin', 'verificador'])) {
+if (!in_array($_SESSION['rol'], ['admin', 'revisor'])) {
     header('Location: ../login.php');
     exit;
 }

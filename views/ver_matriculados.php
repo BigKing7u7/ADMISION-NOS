@@ -10,7 +10,7 @@ if (!isset($dbh)) {
 
 // Validación de roles (centralizada en check_roles.php, pero mantenemos doble check por seguridad si se requiere)
 $rol = $_SESSION['rol'] ?? null;
-if (!$rol || !in_array($rol, ['admin', 'secretaria', 'verificador'])) {
+if (!$rol || !in_array($rol, ['admin', 'secretario', 'revisor'])) {
   header('Location: ../auth/login.php');
   exit;
 }

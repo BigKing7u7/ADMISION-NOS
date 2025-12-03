@@ -6,7 +6,7 @@ require_once '../auth/check_session.php';
 if (!isset($dbh)) { require_once '../includes/dbconnection.php'; }
 
 $rol = $_SESSION['rol'];
-if ($rol !== 'admin' && $rol !== 'secretaria') { header('Location: ../auth/error.php'); exit; }
+if ($rol !== 'admin' && $rol !== 'secretario') { header('Location: ../auth/error.php'); exit; }
 
 $nombre_completo = $_SESSION['nombre'] ?? ($_SESSION['username'] ?? 'Usuario');
 $activePage = 'reportes_inscripciones_modalidad';

@@ -4,8 +4,8 @@
 require_once __DIR__ . '/../auth/check_session.php'; // Verifica que el usuario esté autenticado
 require_once __DIR__ . '/../includes/check_roles.php'; // Verifica si el usuario tiene el rol adecuado
 
-// Si el usuario no es 'admin' ni 'secretaria', redirigir a la página de login
-if (!in_array($_SESSION['rol'], ['admin', 'secretaria'])) {
+// Si el usuario no es 'admin' ni 'secretario', redirigir a la página de login
+if (!in_array($_SESSION['rol'], ['admin', 'secretario'])) {
     header('Location: ../auth/login.php');
     exit;
 }
