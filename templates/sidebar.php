@@ -33,6 +33,7 @@ $menu = [
     ]],
     ['label'=>'Reportes','icon'=>'fa-solid fa-file-lines','page'=>'reportes','children'=>[
       ['label'=>'Centro de Reportes','icon'=>'fa-solid fa-chart-line','page'=>'reportes_centro','href'=>'views/reportes_centro.php'],
+      ['label'=>'Reportes Académicos','icon'=>'fa-solid fa-graduation-cap','page'=>'reportes_academicos','href'=>'views/reportes_academicos.php'],
       ['label'=>'Listado Postulantes','icon'=>'fa-solid fa-table','page'=>'reportes_listado','href'=>'views/reportes_listado_postulantes.php'],
       ['label'=>'Por Programa','icon'=>'fa-solid fa-chart-column','page'=>'rep_insc_prog','href'=>'views/reportes_inscripciones_programa.php'],
       ['label'=>'Por Modalidad','icon'=>'fa-solid fa-chart-pie','page'=>'rep_insc_mod','href'=>'views/reportes_inscripciones_modalidad.php'],

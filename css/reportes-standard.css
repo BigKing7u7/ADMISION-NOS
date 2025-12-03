@@ -1,0 +1,285 @@
+/* 
+ * reportes-standard.css
+ * Estilos globales para estandarización de reportes
+ * Sistema de Admisión NOS
+ */
+
+:root {
+    /* Paleta Naranja (Reportes Académicos) */
+    --orange-main: #F97316;
+    --orange-dark: #EA580C;
+    --orange-light: #FED7AA;
+    --orange-bg: #FFF7ED;
+
+    /* Paleta Azul (Gestión) */
+    --blue-main: #3B82F6;
+    --blue-dark: #2563EB;
+    --blue-light: #DBEAFE;
+    --blue-bg: #EFF6FF;
+
+    /* Paleta Verde (Auditoría) */
+    --green-main: #10B981;
+    --green-dark: #059669;
+    --green-light: #D1FAE5;
+    --green-bg: #ECFDF5;
+
+    /* Paleta Morada (Configuración) */
+    --purple-main: #8B5CF6;
+    --purple-dark: #7C3AED;
+    --purple-light: #EDE9FE;
+    --purple-bg: #F5F3FF;
+}
+
+/* --- Header Estándar --- */
+.page-header-standard {
+    color: white;
+    padding: 32px;
+    border-radius: 16px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.page-header-standard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    opacity: 0.2;
+}
+
+.page-header-standard.theme-orange {
+    background: linear-gradient(135deg, var(--orange-main) 0%, var(--orange-dark) 100%);
+    box-shadow: 0 10px 25px rgba(249, 115, 22, 0.3);
+}
+
+.page-header-standard.theme-blue {
+    background: linear-gradient(135deg, var(--blue-main) 0%, var(--blue-dark) 100%);
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+}
+
+.page-header-standard.theme-green {
+    background: linear-gradient(135deg, var(--green-main) 0%, var(--green-dark) 100%);
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+}
+
+.page-header-standard.theme-purple {
+    background: linear-gradient(135deg, var(--purple-main) 0%, var(--purple-dark) 100%);
+    box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+}
+
+.page-title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.page-subtitle {
+    opacity: 0.95;
+    font-size: 1.125rem;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+}
+
+/* --- Botones de Exportación --- */
+.btn-export {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-export:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Cards de Estadísticas --- */
+.stats-grid-standard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.stats-card-standard {
+    background: var(--surface);
+    /* Variable para Dark Mode */
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border);
+    /* Variable para Dark Mode */
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stats-card-standard:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    /* Variable para Dark Mode */
+}
+
+.stats-card-standard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+}
+
+.theme-orange .stats-card-standard::before {
+    background: linear-gradient(to right, var(--orange-main), var(--orange-dark));
+}
+
+.theme-blue .stats-card-standard::before {
+    background: linear-gradient(to right, var(--blue-main), var(--blue-dark));
+}
+
+.theme-green .stats-card-standard::before {
+    background: linear-gradient(to right, var(--green-main), var(--green-dark));
+}
+
+.stats-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text);
+    /* Variable para Dark Mode */
+    line-height: 1.2;
+    margin-bottom: 4px;
+}
+
+.stats-label {
+    color: var(--muted);
+    /* Variable para Dark Mode */
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.stats-subtitle {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+/* --- Tablas y Cards Generales --- */
+.card-standard {
+    background: var(--surface);
+    /* Variable para Dark Mode */
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    /* Borde sutil en dark mode */
+}
+
+.card-header-standard {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    /* Variable para Dark Mode */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface);
+}
+
+.theme-orange .card-header-standard {
+    border-left: 4px solid var(--orange-main);
+}
+
+.theme-blue .card-header-standard {
+    border-left: 4px solid var(--blue-main);
+}
+
+.theme-green .card-header-standard {
+    border-left: 4px solid var(--green-main);
+}
+
+.card-title-standard {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text);
+    /* Variable para Dark Mode */
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-body {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.table-responsive {
+    padding: 0;
+}
+
+.table {
+    margin-bottom: 0;
+    color: var(--text);
+}
+
+.table thead th {
+    background: var(--app-bg);
+    /* Fondo ligeramente distinto para header */
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    /* Variable para Dark Mode */
+    border-bottom: 1px solid var(--border);
+    /* Variable para Dark Mode */
+    padding: 16px;
+}
+
+.table tbody td {
+    padding: 16px;
+    vertical-align: middle;
+    color: var(--text);
+    /* Variable para Dark Mode */
+    border-bottom: 1px solid var(--border);
+    /* Variable para Dark Mode */
+    background: var(--surface);
+}
+
+.table tbody tr:hover td {
+    background-color: var(--app-bg);
+    /* Hover effect compatible */
+}
+
+/* Ajustes específicos para Dark Mode */
+[data-theme="dark"] .table-hover tbody tr:hover {
+    color: var(--text);
+}
+
+[data-theme="dark"] .card-standard,
+[data-theme="dark"] .stats-card-standard {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}

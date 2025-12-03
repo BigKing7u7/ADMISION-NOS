@@ -8,91 +8,107 @@ if (!isset($dbh)) { require_once '../includes/dbconnection.php'; }
 $rol = $_SESSION['rol'];
 if ($rol !== 'admin' && $rol !== 'secretario') { header('Location: ../auth/error.php'); exit; }
 
-$nombre_completo = $_SESSION['nombre'] ?? ($_SESSION['username'] ?? 'Usuario');
 $activePage = 'reportes_inscripciones_programa';
 require_once '../templates/header.php';
 require_once '../templates/sidebar.php';
 ?>
 
+<!-- Estilos Estándar -->
+<link rel="stylesheet" href="../css/reportes-standard.css">
+
 <main class="main-content">
     <div class="content-wrapper">
-        <div class="page-header" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; padding: 32px; border-radius: 16px; margin-bottom: 32px; box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);">
+        <!-- Page Header Standard -->
+        <div class="page-header-standard theme-blue">
             <div class="d-flex justify-content-between align-items-center flex-wrap">
                 <div class="flex-grow-1">
-                    <h1 class="page-title" style="font-size: 2.25rem; font-weight: 700; margin: 0;">
-                        <i class="fas fa-chart-bar"></i>
+                    <h1 class="page-title">
+                        <i class="fas fa-chart-bar"></i> 
                         Inscripciones por Programa
                     </h1>
-                    <p class="page-subtitle" style="opacity: 0.9; margin-top: 8px; font-size: 1.125rem;">
-                        Distribución de inscripciones por programa académico
-                    </p>
+                    <p class="page-subtitle">Distribución y análisis de inscripciones por programa académico</p>
                 </div>
-                <div class="d-flex gap-2">
-                    <button class="btn btn-light" onclick="exportarChart()">
-                        <i class="fas fa-download"></i>
-                        <span class="d-none d-sm-inline">Exportar</span>
+                <div class="d-flex gap-2 flex-shrink-0">
+                    <button class="btn-export" onclick="exportarReporteCompletoPDF()" title="Generar Reporte Completo PDF">
+                        <i class="fas fa-file-pdf"></i>
+                        <span class="d-none d-sm-inline">Reporte General PDF</span>
+                    </button>
+                    <button class="btn-export" onclick="exportarExcel()" title="Exportar Datos Excel">
+                        <i class="fas fa-file-excel"></i>
+                        <span class="d-none d-sm-inline">Exportar Excel</span>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Estadísticas -->
-        <div class="stats-grid mb-4" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 32px;">
-            <div class="stats-card bg-primary text-white p-3 rounded-3 shadow-sm">
-                <div class="d-flex align-items-center justify-content-between">
-                    <div>
-                        <div class="h5 mb-0" id="totalInscripciones">0</div>
-                        <small>Total Inscripciones</small>
-                    </div>
-                    <i class="fas fa-users fa-2x opacity-50"></i>
-                </div>
+        <!-- Stats Grid -->
+        <div class="stats-grid-standard" id="statsSection">
+            <div class="stats-card-standard">
+                <div class="stats-number" id="totalInscripciones">0</div>
+                <div class="stats-label">Total Inscripciones</div>
+                <div class="stats-subtitle">Registros activos</div>
             </div>
-            <div class="stats-card bg-success text-white p-3 rounded-3 shadow-sm">
-                <div class="d-flex align-items-center justify-content-between">
-                    <div>
-                        <div class="h5 mb-0" id="totalProgramas">0</div>
-                        <small>Programas con Inscripciones</small>
-                    </div>
-                    <i class="fas fa-graduation-cap fa-2x opacity-50"></i>
-                </div>
+            <div class="stats-card-standard">
+                <div class="stats-number" id="totalProgramas">0</div>
+                <div class="stats-label">Programas Activos</div>
+                <div class="stats-subtitle">Con inscripciones</div>
+            </div>
+            <div class="stats-card-standard">
+                <div class="stats-number" id="promedioInscripciones">0</div>
+                <div class="stats-label">Promedio</div>
+                <div class="stats-subtitle">Inscripciones/Programa</div>
             </div>
         </div>
 
         <!-- Gráfico Principal -->
-        <div class="card shadow-sm mb-4">
-            <div class="card-header bg-primary text-white">
-                <h3 class="card-title mb-0">
-                    <i class="fas fa-chart-bar"></i>
-                    Distribución por Programa
-                </h3>
-            </div>
-            <div class="card-body p-4">
-                <canvas id="chartPrograma" height="80"></canvas>
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card-standard theme-blue">
+                    <div class="card-header-standard">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h3 class="card-title-standard mb-0">
+                                <i class="fas fa-chart-pie"></i> Distribución Visual
+                            </h3>
+                            <button class="btn btn-sm btn-light" onclick="exportChart('programa', 'Distribucion_Programas')" title="Descargar Gráfico">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body p-4">
+                        <div style="height: 400px;">
+                            <canvas id="chartPrograma"></canvas>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
         <!-- Tabla de Detalle -->
-        <div class="card shadow-sm">
-            <div class="card-header bg-secondary text-white">
-                <h3 class="card-title mb-0">
-                    <i class="fas fa-table"></i>
-                    Detalle de Programas
-                </h3>
-            </div>
-            <div class="card-body">
-                <div class="table-responsive">
-                    <table class="table table-hover" id="detalleTable">
-                        <thead>
-                            <tr>
-                                <th>Programa</th>
-                                <th>Total Inscripciones</th>
-                                <th>Porcentaje</th>
-                                <th>Distribución</th>
-                            </tr>
-                        </thead>
-                        <tbody id="detalleTableBody">
-                        </tbody>
-                    </table>
+        <div class="row">
+            <div class="col-12">
+                <div class="card-standard">
+                    <div class="card-header-standard">
+                        <h3 class="card-title-standard">
+                            <i class="fas fa-list"></i> Detalle por Programa
+                        </h3>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0" id="detalleTable">
+                                <thead>
+                                    <tr>
+                                        <th>Programa</th>
+                                        <th class="text-center">Inscripciones</th>
+                                        <th class="text-center">Porcentaje</th>
+                                        <th>Barra de Distribución</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="detalleTableBody">
+                                    <!-- Se llena vía JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -100,165 +116,263 @@ require_once '../templates/sidebar.php';
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 <script>
-let chart;
+let charts = {};
+let reportData = []; // Para almacenar los datos cargados
 
 async function loadData() {
+    Swal.fire({
+        title: 'Cargando datos...',
+        allowOutsideClick: false,
+        didOpen: () => { Swal.showLoading(); }
+    });
+
     try {
         const res = await fetch('../controllers/reportesController.php', {
             method: 'POST',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
             body: 'action=inscripciones_por_programa'
         });
+        
+        if (!res.ok) throw new Error('Error en la respuesta del servidor');
+        
         const json = await res.json();
         
         if (!json.data || json.data.length === 0) {
-            document.getElementById('chartPrograma').parentElement.innerHTML = 
-                '<div class="alert alert-info"><i class="fas fa-info-circle"></i> No hay datos disponibles</div>';
+            Swal.fire('Info', 'No hay datos de inscripciones disponibles', 'info');
             return;
         }
         
-        const labels = json.data.map(i => i.programa);
-        const values = json.data.map(i => parseInt(i.total || 0));
-        
-        // Calcular totales
-        const total = values.reduce((a, b) => a + b, 0);
-        document.getElementById('totalInscripciones').textContent = total;
-        document.getElementById('totalProgramas').textContent = labels.length;
-        
-        // Colores dinámicos
-        const colors = generateColors(labels.length);
-        
-        // Crear gráfico
-        const ctx = document.getElementById('chartPrograma').getContext('2d');
-        chart = new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: labels,
-                datasets: [{
-                    label: 'Inscripciones',
-                    data: values,
-                    backgroundColor: colors,
-                    borderColor: colors.map(c => shadeColor(c, -20)),
-                    borderWidth: 2
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: true,
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        callbacks: {
-                            afterLabel: function(context) {
-                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                                const percentage = ((context.parsed.y / total) * 100).toFixed(1);
-                                return 'Porcentaje: ' + percentage + '%';
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        ticks: {
-                            stepSize: 1
-                        }
-                    },
-                    x: {
-                        ticks: {
-                            maxRotation: 45,
-                            minRotation: 45
-                        }
-                    }
-                }
-            }
-        });
-        
-        // Llenar tabla de detalle
-        fillDetailTable(json.data, total);
+        reportData = json.data; // Guardar para exportación
+        processData(reportData);
+        Swal.close();
         
     } catch (error) {
         console.error('Error:', error);
-        document.getElementById('chartPrograma').parentElement.innerHTML = 
-            '<div class="alert alert-danger"><i class="fas fa-exclamation-triangle"></i> Error al cargar datos</div>';
+        Swal.fire('Error', 'No se pudieron cargar los datos', 'error');
     }
 }
 
-function fillDetailTable(data, total) {
+function processData(data) {
+    const labels = data.map(i => i.programa);
+    const values = data.map(i => parseInt(i.total || 0));
+    const total = values.reduce((a, b) => a + b, 0);
+    
+    // Actualizar Stats
+    animateValue(document.getElementById('totalInscripciones'), 0, total, 1000);
+    animateValue(document.getElementById('totalProgramas'), 0, labels.length, 1000);
+    
+    const promedio = labels.length > 0 ? Math.round(total / labels.length) : 0;
+    animateValue(document.getElementById('promedioInscripciones'), 0, promedio, 1000);
+
+    // Configurar Gráfico
+    const ctx = document.getElementById('chartPrograma').getContext('2d');
+    charts.programa = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Inscripciones',
+                data: values,
+                backgroundColor: 'rgba(59, 130, 246, 0.8)', // Blue-500
+                borderColor: 'rgba(37, 99, 235, 1)', // Blue-600
+                borderWidth: 1,
+                borderRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        afterLabel: function(context) {
+                            const val = context.parsed.y;
+                            const percentage = ((val / total) * 100).toFixed(1);
+                            return `Total: ${val} (${percentage}%)`;
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: { beginAtZero: true, grid: { color: '#f3f4f6' } },
+                x: { grid: { display: false }, ticks: { autoSkip: false, maxRotation: 45, minRotation: 45 } }
+            }
+        }
+    });
+
+    // Llenar Tabla
     const tbody = document.getElementById('detalleTableBody');
     tbody.innerHTML = '';
     
     data.forEach(item => {
-        const percentage = ((item.total / total) * 100).toFixed(1);
+        const val = parseInt(item.total);
+        const percentage = ((val / total) * 100).toFixed(1);
+        
         const row = document.createElement('tr');
         row.innerHTML = `
-            <td><strong>${item.programa}</strong></td>
-            <td><span class="badge bg-primary">${item.total}</span></td>
-            <td>${percentage}%</td>
-            <td>
-                <div class="progress" style="height: 25px;">
-                    <div class="progress-bar" role="progressbar" style="width: ${percentage}%;" aria-valuenow="${percentage}" aria-valuemin="0" aria-valuemax="100">
-                        ${percentage}%
-                    </div>
+            <td class="fw-medium">${item.programa}</td>
+            <td class="text-center"><span class="badge bg-primary rounded-pill">${val}</span></td>
+            <td class="text-center text-muted small">${percentage}%</td>
+            <td style="width: 40%;">
+                <div class="progress" style="height: 8px;">
+                    <div class="progress-bar bg-primary" role="progressbar" style="width: ${percentage}%" aria-valuenow="${percentage}" aria-valuemin="0" aria-valuemax="100"></div>
                 </div>
             </td>
         `;
         tbody.appendChild(row);
     });
-}
 
-function generateColors(count) {
-    const colors = [];
-    for (let i = 0; i < count; i++) {
-        const hue = (i * 360 / count) % 360;
-        colors.push(`hsl(${hue}, 65%, 55%)`);
+    // Inicializar DataTable si hay muchos registros
+    if (data.length > 10) {
+        $('#detalleTable').DataTable({
+            language: { url: 'https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json' },
+            pageLength: 10,
+            dom: 'tp'
+        });
     }
-    return colors;
 }
 
-function shadeColor(color, percent) {
-    const num = parseInt(color.replace("#", ""), 16);
-    const amt = Math.round(2.55 * percent);
-    const R = (num >> 16) + amt;
-    const G = (num >> 8 & 0x00FF) + amt;
-    const B = (num & 0x0000FF) + amt;
-    return "#" + (0x1000000 + R * 0x10000 + G * 0x100 + B).toString(16).slice(1);
+function animateValue(obj, start, end, duration) {
+    let startTimestamp = null;
+    const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        obj.innerHTML = Math.floor(progress * (end - start) + start);
+        if (progress < 1) {
+            window.requestAnimationFrame(step);
+        }
+    };
+    window.requestAnimationFrame(step);
 }
 
-function exportarChart() {
-    if (chart) {
-        const url = chart.toBase64Image();
+// --- FUNCIONES DE EXPORTACIÓN ---
+
+function exportChart(chartId, fileName) {
+    if (charts[chartId]) {
+        const url = charts[chartId].toBase64Image();
         const link = document.createElement('a');
-        link.download = 'inscripciones-por-programa.png';
+        link.download = `${fileName}.png`;
         link.href = url;
         link.click();
     }
 }
 
-// Cargar datos al iniciar
-loadData();
+function exportarExcel() {
+    if (reportData.length === 0) return;
+    
+    const exportData = reportData.map(item => ({
+        'Programa Académico': item.programa,
+        'Total Inscripciones': parseInt(item.total)
+    }));
+
+    exportarExcelProfesional(exportData, {
+        titulo: 'REPORTE DE INSCRIPCIONES POR PROGRAMA',
+        subtitulo: 'Distribución detallada de postulantes',
+        nombreArchivo: 'Inscripciones_Programa',
+        colorTema: 'blue',
+        columnas: [{ wch: 60 }, { wch: 20 }]
+    });
+}
+
+async function exportarReporteCompletoPDF() {
+    Swal.fire({
+        title: 'Generando PDF...',
+        html: 'Procesando gráficos y datos.',
+        allowOutsideClick: false,
+        didOpen: () => { Swal.showLoading(); }
+    });
+
+    try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF('p', 'mm', 'a4');
+        const pageWidth = doc.internal.pageSize.width;
+        let yOffset = 20;
+
+        // Encabezado
+        doc.setFontSize(20);
+        doc.setTextColor(37, 99, 235); // Blue-600
+        doc.text('INSCRIPCIONES POR PROGRAMA', pageWidth / 2, yOffset, { align: 'center' });
+        
+        yOffset += 10;
+        doc.setFontSize(10);
+        doc.setTextColor(100);
+        doc.text(`Generado: ${new Date().toLocaleString('es-ES')}`, pageWidth / 2, yOffset, { align: 'center' });
+        
+        yOffset += 15;
+
+        // Stats (Captura)
+        const statsSection = document.getElementById('statsSection');
+        if (statsSection) {
+            const canvas = await html2canvas(statsSection, { scale: 2, backgroundColor: '#ffffff' });
+            const imgData = canvas.toDataURL('image/png');
+            const imgWidth = 170;
+            const imgHeight = (canvas.height * imgWidth) / canvas.width;
+            
+            doc.addImage(imgData, 'PNG', (pageWidth - imgWidth) / 2, yOffset, imgWidth, imgHeight);
+            yOffset += imgHeight + 15;
+        }
+
+        // Gráfico
+        if (charts.programa) {
+            doc.setFontSize(14);
+            doc.setTextColor(50);
+            doc.text('Distribución Gráfica', 14, yOffset);
+            yOffset += 10;
+            
+            const imgData = charts.programa.toBase64Image();
+            // Ajustar tamaño para que quepa bien (landscape aspect ratio)
+            doc.addImage(imgData, 'PNG', 14, yOffset, 180, 90);
+            yOffset += 100;
+        }
+
+        // Tabla
+        if (yOffset > 220) { doc.addPage(); yOffset = 20; }
+        
+        doc.setFontSize(14);
+        doc.setTextColor(50);
+        doc.text('Detalle de Datos', 14, yOffset);
+        yOffset += 10;
+
+        const tableBody = reportData.map(item => [item.programa, item.total]);
+
+        doc.autoTable({
+            head: [['Programa Académico', 'Inscripciones']],
+            body: tableBody,
+            startY: yOffset,
+            theme: 'grid',
+            headStyles: { fillColor: [37, 99, 235] }, // Blue
+            margin: { left: 14, right: 14 }
+        });
+
+        // Pie de página
+        const pageCount = doc.internal.getNumberOfPages();
+        for (let i = 1; i <= pageCount; i++) {
+            doc.setPage(i);
+            doc.setFontSize(8);
+            doc.setTextColor(150);
+            doc.text(`Página ${i} de ${pageCount} - Sistema de Admisión NOS`, pageWidth / 2, doc.internal.pageSize.height - 10, { align: 'center' });
+        }
+
+        doc.save(`Inscripciones_Programa_${new Date().toISOString().split('T')[0]}.pdf`);
+        
+        Swal.fire({
+            icon: 'success',
+            title: '¡Reporte Listo!',
+            timer: 2000,
+            showConfirmButton: false
+        });
+
+    } catch (error) {
+        console.error('Error PDF:', error);
+        Swal.fire('Error', 'No se pudo generar el PDF', 'error');
+    }
+}
+
+// Iniciar carga
+document.addEventListener('DOMContentLoaded', loadData);
 </script>
-
-<style>
-.stats-card {
-    transition: transform 0.2s;
-}
-
-.stats-card:hover {
-    transform: translateY(-5px);
-}
-
-.card {
-    border: none;
-    border-radius: 12px;
-}
-
-.page-title {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-</style>
 
 <?php include '../templates/footer.php'; ?>
