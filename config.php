@@ -67,6 +67,10 @@ define('FICHAS_DIR', __DIR__ . '/fichas/');
 define('LOGS_DIR',    __DIR__ . '/logs/');
 define('BACKUPS_DIR', __DIR__ . '/backups/');
 
+// Documentos descargables (rutas relativas desde la raíz)
+define('DOCS_DIR', __DIR__ . '/docs/');
+define('DOC_BECAS_CUADRO', 'docs/becas/250818071627_cuadro-de-merito2025.pdf');
+
 // Configuración de archivos mejorada
 define('MAX_UPLOAD_SIZE', 5 * 1024 * 1024); // 5MB (aumentado)
 define('ALLOWED_EXTENSIONS', ['pdf', 'jpg', 'jpeg', 'png', 'doc', 'docx']);
