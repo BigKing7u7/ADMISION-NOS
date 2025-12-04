@@ -27,6 +27,9 @@ $iniciales = strtoupper(substr(preg_replace('/\s+/', ' ', trim($nombre)), 0, 2))
 
   <!-- Bootstrap 5 (CSS) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- FontAwesome 6.4.0 (Iconos) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <!-- Bootstrap Icons + Font Awesome -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
@@ -92,15 +95,31 @@ $iniciales = strtoupper(substr(preg_replace('/\s+/', ' ', trim($nombre)), 0, 2))
     }
     .app-topbar .brand{ gap:.6rem; }
     .app-topbar .brand-name{ font-weight:600; color: var(--text); }
+    
+    /* Botones de íconos (hamburguesa, tema, etc.) */
     .app-icon-btn{
       --size: 36px;
       width: var(--size); height: var(--size);
       display:inline-flex; align-items:center; justify-content:center;
       border:1px solid var(--border); background: var(--surface);
       border-radius:10px; transition: .15s;
+      color: var(--muted); /* Color de íconos por defecto */
+      cursor: pointer;
     }
-    .app-icon-btn:hover{ background:#f8fafc; border-color:#dbe1ea; }
-    body[data-theme="dark"] .app-icon-btn:hover{ background:#0b1220; }
+    .app-icon-btn:hover{ 
+      background:#f8fafc; 
+      border-color:#dbe1ea;
+      color: var(--brand); /* Verde al hover en modo claro */
+    }
+    
+    /* DARK MODE: íconos más claros para mejor visibilidad */
+    body[data-theme="dark"] .app-icon-btn{ 
+      color: #e5e7eb; /* Casi blanco para máxima visibilidad */
+    }
+    body[data-theme="dark"] .app-icon-btn:hover{ 
+      background:#0b1220; 
+      color: var(--brand); /* Verde al hover en modo oscuro */
+    }
 
     /* Avatar botón */
     .avatar-btn{

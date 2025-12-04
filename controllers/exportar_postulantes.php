@@ -15,13 +15,6 @@ if (!isset($_SESSION['rol']) || !in_array($_SESSION['rol'], ['admin', 'secretari
     exit;
 }
 
-// Configurar headers para descarga de CSV
-header('Content-Type: text/csv; charset=utf-8');
-header('Content-Disposition: attachment; filename="postulantes_' . date('Y-m-d_H-i-s') . '.csv"');
-
-// Agregar BOM para UTF-8
-echo "\xEF\xBB\xBF";
-
 // Obtener filtros del POST
 $estado = $_POST['estado'] ?? '';
 $programa = $_POST['programa'] ?? '';
@@ -36,11 +29,9 @@ $bind = [];
 // IMPORTANTE: Por defecto, excluir matriculados (estado 2) de Ver Postulantes
 // Solo mostrar INSCRITOS (1) y OBSERVADOS (3)
 if (!empty($estado) && $estado !== '') {
-    // Si hay filtro específico de estado, usarlo
     $where[] = 'i.estado_inscripcion_id = :estado';
     $bind[':estado'] = $estado;
 } else {
-    // Por defecto: solo inscritos y observados (excluir matriculados)
     $where[] = 'i.estado_inscripcion_id IN (1, 3)';
 }
 
@@ -111,7 +102,19 @@ $stmt = $dbh->prepare($sql);
 $stmt->execute($bind);
 $postulantes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// Crear el archivo CSV
+// Configurar headers para descarga de Excel (CSV con separador punto y coma)
+// Este formato se abre automáticamente en Excel sin advertencias
+$filename = 'Postulantes_' . date('Y-m-d_H-i-s') . '.csv';
+header('Content-Type: text/csv; charset=utf-8');
+header('Content-Disposition: attachment; filename="' . $filename . '"');
+header('Cache-Control: max-age=0');
+header('Pragma: public');
+
+// Agregar BOM para UTF-8 (asegura correcta visualización de tildes)
+echo "\xEF\xBB\xBF";
+
+// Usar punto y coma (;) como separador - Excel lo detecta automáticamente
+// y lo muestra en columnas separadas correctamente
 $output = fopen('php://output', 'w');
 
 // Headers del CSV
@@ -134,7 +137,8 @@ $headers = [
     'Medio de Difusión'
 ];
 
-fputcsv($output, $headers);
+// Escribir headers usando punto y coma como delimitador
+fputcsv($output, $headers, ';');
 
 // Datos
 foreach ($postulantes as $postulante) {
@@ -157,7 +161,8 @@ foreach ($postulantes as $postulante) {
         $postulante['medio_difusion'] ?? ''
     ];
     
-    fputcsv($output, $row);
+    // Escribir fila usando punto y coma como delimitador
+    fputcsv($output, $row, ';');
 }
 
 fclose($output);

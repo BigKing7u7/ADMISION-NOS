@@ -33,6 +33,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['rol'] = $user['rol'];
             $_SESSION['nombre'] = $user['nombres'] . ' ' . $user['apellidos'];
 
+            // REGISTRAR LOGIN EN HISTORIAL
+            try {
+                $logStmt = $dbh->prepare("INSERT INTO historial_accesos (usuario_id, username, evento, ip_address, user_agent) VALUES (?, ?, 'LOGIN', ?, ?)");
+                $logStmt->execute([
+                    $user['id_usuario'],
+                    $user['username'],
+                    $_SERVER['REMOTE_ADDR'] ?? 'UNKNOWN',
+                    $_SERVER['HTTP_USER_AGENT'] ?? 'UNKNOWN'
+                ]);
+            } catch (Exception $e) {
+                // Silenciar error de log para no bloquear login
+                error_log("Error registrando login: " . $e->getMessage());
+            }
+
             // Redirigir después de un login exitoso
              header('Location: ../router.php');
             exit;
