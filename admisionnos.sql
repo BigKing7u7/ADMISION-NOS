@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 30-11-2025 a las 07:10:34
+-- Tiempo de generación: 04-12-2025 a las 09:08:05
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -175,6 +175,22 @@ CREATE TABLE `genero` (
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabla para la tabla `historial_accesos`
+--
+
+CREATE TABLE `historial_accesos` (
+  `id` int(11) NOT NULL,
+  `usuario_id` int(11) NOT NULL,
+  `username` varchar(50) NOT NULL,
+  `evento` enum('LOGIN','LOGOUT','FAILED_LOGIN') NOT NULL,
+  `ip_address` varchar(45) DEFAULT NULL,
+  `user_agent` text DEFAULT NULL,
+  `fecha_hora` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `inscripcion`
 --
 
@@ -258,6 +274,19 @@ CREATE TABLE `inscripcion_programa` (
   `programa_id` int(11) NOT NULL,
   `orden` tinyint(4) NOT NULL DEFAULT 1,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `login_attempts`
+--
+
+CREATE TABLE `login_attempts` (
+  `id` int(11) NOT NULL,
+  `identifier` varchar(255) NOT NULL COMMENT 'IP address o username',
+  `attempt_time` datetime NOT NULL DEFAULT current_timestamp(),
+  `success` tinyint(1) DEFAULT 0 COMMENT '1 = éxito, 0 = fallido'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -723,6 +752,14 @@ ALTER TABLE `genero`
   ADD KEY `idx_activo` (`activo`);
 
 --
+-- Indices de la tabla `historial_accesos`
+--
+ALTER TABLE `historial_accesos`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `usuario_id` (`usuario_id`),
+  ADD KEY `fecha_hora` (`fecha_hora`);
+
+--
 -- Indices de la tabla `inscripcion`
 --
 ALTER TABLE `inscripcion`
@@ -752,6 +789,14 @@ ALTER TABLE `inscripcion_programa`
   ADD KEY `idx_orden` (`orden`),
   ADD KEY `idx_inscripcion_programa_lookup` (`inscripcion_id`,`orden`,`programa_id`),
   ADD KEY `idx_inscripcion_programa_completo` (`inscripcion_id`,`orden`,`programa_id`) COMMENT 'Optimiza búsqueda de programas por inscripción y orden';
+
+--
+-- Indices de la tabla `login_attempts`
+--
+ALTER TABLE `login_attempts`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_identifier_time` (`identifier`,`attempt_time`),
+  ADD KEY `idx_attempt_time` (`attempt_time`);
 
 --
 -- Indices de la tabla `modalidad`
@@ -889,9 +934,21 @@ ALTER TABLE `genero`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT de la tabla `historial_accesos`
+--
+ALTER TABLE `historial_accesos`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT de la tabla `inscripcion`
 --
 ALTER TABLE `inscripcion`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `login_attempts`
+--
+ALTER TABLE `login_attempts`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --

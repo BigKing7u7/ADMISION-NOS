@@ -9,54 +9,100 @@ if (isset($_SESSION['user_id'])) {
 
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../includes/dbconnection.php';
+require_once __DIR__ . '/../includes/RateLimiter.php';
+require_once __DIR__ . '/../includes/secure_logging.php';
+
+// Generate CSRF token for form protection
+if (!isset($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
 
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = trim($_POST['username']);
-    $password = trim($_POST['password']);
-
-    if (empty($username) || empty($password)) {
-        $error = 'Por favor ingrese ambos campos: usuario y contraseña.';
+    // Validate CSRF token
+    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+        $error = 'Token de seguridad inválido. Por favor, recarga la página.';
+        secureLog('Intento de login con CSRF token inválido', 'WARNING');
     } else {
-        // Consulta a la base de datos para obtener el usuario
-        $stmt = $dbh->prepare("SELECT * FROM usuarios WHERE username = :username AND estado = 1");
-        $stmt->execute([':username' => $username]);
-        $user = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        if ($user && password_verify($password, $user['password_hash'])) {
-            session_regenerate_id(true);  // Regenerar el ID de la sesión para prevenir fijación de sesión
-            
-            // Almacenar datos del usuario en la sesión
-            $_SESSION['user_id'] = $user['id_usuario'];
-            $_SESSION['username'] = $user['username'];
-            $_SESSION['rol'] = $user['rol'];
-            $_SESSION['nombre'] = $user['nombres'] . ' ' . $user['apellidos'];
-
-            // REGISTRAR LOGIN EN HISTORIAL
-            try {
-                $logStmt = $dbh->prepare("INSERT INTO historial_accesos (usuario_id, username, evento, ip_address, user_agent) VALUES (?, ?, 'LOGIN', ?, ?)");
-                $logStmt->execute([
-                    $user['id_usuario'],
-                    $user['username'],
-                    $_SERVER['REMOTE_ADDR'] ?? 'UNKNOWN',
-                    $_SERVER['HTTP_USER_AGENT'] ?? 'UNKNOWN'
-                ]);
-            } catch (Exception $e) {
-                // Silenciar error de log para no bloquear login
-                error_log("Error registrando login: " . $e->getMessage());
-            }
-
-            // Redirigir después de un login exitoso
-             header('Location: ../router.php');
-            exit;
+        $username = trim($_POST['username']);
+        $password = trim($_POST['password']);
+        $userIp = $_SERVER['REMOTE_ADDR'] ?? 'UNKNOWN';
+        
+        // Initialize rate limiter (5 attempts per 15 minutes)
+        $rateLimiter = new RateLimiter($dbh, 5, 900);
+        
+        // Check rate limit
+        if (!$rateLimiter->checkLimit($userIp)) {
+            $remainingTime = $rateLimiter->getBlockedTimeRemaining($userIp);
+            $minutes = ceil($remainingTime / 60);
+            $error = "Demasiados intentos fallidos. Intenta nuevamente en {$minutes} minutos.";
+            secureLog("Rate limit excedido para IP: {$userIp}", 'WARNING');
+        } else if (empty($username) || empty($password)) {
+            $error = 'Por favor ingrese ambos campos: usuario y contraseña.';
         } else {
-            // Mensaje genérico de error
-            $error = 'Credenciales incorrectas. Intenta nuevamente.';
-            // Registro del error para monitoreo
-            error_log("Intento fallido de login para usuario: $username", 3, '../logs/login_errors.log');
+            // Consulta a la base de datos para obtener el usuario
+            $stmt = $dbh->prepare("SELECT * FROM usuarios WHERE username = :username AND estado = 1");
+            $stmt->execute([':username' => $username]);
+            $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($user && password_verify($password, $user['password_hash'])) {
+                session_regenerate_id(true);  // Regenerar el ID de la sesión para prevenir fijación de sesión
+                
+                // Almacenar datos del usuario en la sesión
+                $_SESSION['user_id'] = $user['id_usuario'];
+                $_SESSION['username'] = $user['username'];
+                $_SESSION['rol'] = $user['rol'];
+                $_SESSION['nombre'] = $user['nombres'] . ' ' . $user['apellidos'];
+
+                // REGISTRAR LOGIN EN HISTORIAL
+                try {
+                    $logStmt = $dbh->prepare("INSERT INTO historial_accesos (usuario_id, username, evento, ip_address, user_agent) VALUES (?, ?, 'LOGIN', ?, ?)");
+                    $logStmt->execute([
+                        $user['id_usuario'],
+                        $user['username'],
+                        $_SERVER['REMOTE_ADDR'] ?? 'UNKNOWN',
+                        $_SERVER['HTTP_USER_AGENT'] ?? 'UNKNOWN'
+                    ]);
+                } catch (Exception $e) {
+                    // Silenciar error de log para no bloquear login
+                    error_log("Error registrando login: " . $e->getMessage());
+                }
+                
+                // Record successful login attempt
+                $rateLimiter->recordAttempt($userIp, true);
+                secureLog("Login exitoso para usuario: {$username}", 'INFO');
+
+                // Redirigir después de un login exitoso
+                 header('Location: ../router.php');
+                exit;
+            } else {
+                // Record failed login attempt
+                $rateLimiter->recordAttempt($userIp, false);
+                
+                // Mensaje genérico de error
+                $remainingAttempts = $rateLimiter->getRemainingAttempts($userIp);
+                if ($remainingAttempts > 0) {
+                    $_SESSION['login_error'] = "Credenciales incorrectas. Te quedan {$remainingAttempts} intentos.";
+                } else {
+                    $_SESSION['login_error'] = 'Credenciales incorrectas. Has excedido el número de intentos.';
+                }
+                
+                // Secure logging
+                secureLog("Intento fallido de login para usuario: {$username} desde IP: {$userIp}", 'WARNING');
+                
+                // PRG Pattern: Redirect to avoid form resubmission on refresh
+                header('Location: login.php');
+                exit;
+            }
         }
     }
+}
+
+// Get error from session (PRG pattern)
+if (isset($_SESSION['login_error'])) {
+    $error = $_SESSION['login_error'];
+    unset($_SESSION['login_error']);
 }
 ?>
 
@@ -104,6 +150,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       
       <!-- Formulario mejorado -->
       <form method="POST" class="form" id="loginForm" novalidate>
+        <!-- CSRF Token for security -->
+        <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
+        
         <div class="form__field">
           <input 
             type="text" 
@@ -168,26 +217,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     function showHelp() {
       alert('Para obtener ayuda, contacte al administrador del sistema:\n\n📧 Email: admin@nos.edu.pe\n📞 Teléfono: (01) 123-4567\n🕒 Horario: Lunes a Viernes 8:00 AM - 6:00 PM');
     }
-    
-    // Mejorar accesibilidad con teclado
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter' && e.target.type !== 'submit') {
-        e.preventDefault();
-        const form = document.getElementById('loginForm');
-        const submitBtn = document.getElementById('submitBtn');
-        if (submitBtn && !submitBtn.disabled) {
-          submitBtn.click();
-        }
-      }
-    });
-    
-    // Auto-foco en el primer campo
-    window.addEventListener('load', function() {
-      const usernameField = document.getElementById('username');
-      if (usernameField) {
-        usernameField.focus();
-      }
-    });
   </script>
 </body>
 </html>

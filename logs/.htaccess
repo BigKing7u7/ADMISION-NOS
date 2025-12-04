@@ -1,0 +1,4 @@
+# Deny all web access to logs directory
+<Files "*">
+    Require all denied
+</Files>
