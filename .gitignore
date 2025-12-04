@@ -5,34 +5,56 @@
 # Archivo con contraseñas y credenciales REALES
 .env
 
-# Archivos temporales
+# Archivos temporales y de sistema
 *.tmp
 *.log
 *.cache
+*.bak
+*.backup
+*.old
+*.broken
+*.sql
+Thumbs.db
+desktop.ini
+.DS_Store
 
-# Archivos de usuario (uploads)
+# Directorios de usuario y logs (mantener estructura pero no contenido)
 uploads/*
 !uploads/.htaccess
+# Ignorar contenidos de subcarpetas pero mantener las carpetas si tienen .htaccess o .gitkeep
+uploads/fotos/*
+uploads/documentos/*
+uploads/profiles/*
+uploads/temp/*
 
-# Logs del sistema
+# Paquetes de despliegue
+*.zip
+deploy_paquete.zip
+
+
 logs/*
 !logs/.htaccess
 
-# Backups de base de datos
 backups/*
 !backups/.htaccess
 
-# Archivos de IDE
+cache/*
+!cache/.htaccess
+
+# Archivos de IDE y Editores
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
+*.sublime-project
+*.sublime-workspace
 
-# Archivos del sistema
-.DS_Store
-Thumbs.db
-desktop.ini
+# Dependencias (si se usara composer/npm en el futuro)
+vendor/
+node_modules/
 
-# Archivos de cache de PHP
-*.php~
+# Archivos de análisis y debug
+ANALYSIS_*
+debug_*
+test_*

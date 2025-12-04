@@ -1,0 +1,52 @@
+# .htaccess para Producción
+
+# Deshabilitar listado de directorios
+Options -Indexes
+
+# Proteger archivos sensibles
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "(^#.*#|\.(bak|config|dist|fla|inc|ini|log|psd|sh|sql|sw[op])|~)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Proteger archivo .env explícitamente
+<Files .env>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Proteger composer.json y package.json
+<Files composer.json>
+    Order allow,deny
+    Deny from all
+</Files>
+<Files package.json>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Configuración de PHP (si el servidor lo permite)
+<IfModule mod_php7.c>
+    php_flag display_errors Off
+    php_flag log_errors On
+    php_value session.cookie_httponly 1
+</IfModule>
+
+# Redirección HTTPS (Descomentar si se tiene SSL y se desea forzar)
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Proteger directorio includes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^includes/ - [F,L]
+    RewriteRule ^logs/ - [F,L]
+    RewriteRule ^backups/ - [F,L]
+    RewriteRule ^cache/ - [F,L]
+</IfModule>
