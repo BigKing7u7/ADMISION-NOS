@@ -108,20 +108,21 @@ function loadQuickActions() {
     const role = window.userRole;
     let actions = [];
 
+
     if (role === 'admin') {
         actions = [
-            { icon: 'fa-user-plus', text: 'Nueva Inscripción', link: 'inscripciones.php', color: 'success' },
-            { icon: 'fa-users', text: 'Ver Postulantes', link: 'postulantes.php', color: 'primary' },
-            { icon: 'fa-graduation-cap', text: 'Gestionar Programas', link: 'programas.php', color: 'purple' },
-            { icon: 'fa-file-alt', text: 'Reportes', link: 'reportes.php', color: 'warning' },
+            { icon: 'fa-user-plus', text: 'Nueva Inscripción', link: 'inscripcion.php', color: 'success' },
+            { icon: 'fa-users', text: 'Ver Postulantes', link: 'ver_postulantes.php', color: 'primary' },
+            { icon: 'fa-graduation-cap', text: 'Gestionar Programas', link: 'gestion_programas.php', color: 'purple' },
+            { icon: 'fa-file-alt', text: 'Reportes', link: 'reportes_listado_postulantes.php', color: 'warning' },
             { icon: 'fa-users-cog', text: 'Usuarios', link: 'usuarios_gestion.php', color: 'info' },
-            { icon: 'fa-shield-alt', text: 'Auditoría', link: '#auditTable', color: 'danger' }
+            { icon: 'fa-shield-alt', text: 'Auditoría', link: 'auditoria_dashboard.php', color: 'danger' }
         ];
     } else if (role === 'secretario') {
         actions = [
-            { icon: 'fa-user-plus', text: 'Nueva Inscripción', link: 'inscripciones.php', color: 'success' },
-            { icon: 'fa-search', text: 'Buscar Postulante', link: 'postulantes.php', color: 'primary' },
-            { icon: 'fa-file-contract', text: 'Revisar Documentos', link: 'documentos.php', color: 'warning' }
+            { icon: 'fa-user-plus', text: 'Nueva Inscripción', link: 'inscripcion.php', color: 'success' },
+            { icon: 'fa-search', text: 'Buscar Postulante', link: 'ver_postulantes.php', color: 'primary' },
+            { icon: 'fa-file-contract', text: 'Revisar Documentos', link: 'doc_validar.php', color: 'warning' }
         ];
     }
     // ... otros roles

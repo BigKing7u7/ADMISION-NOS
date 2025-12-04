@@ -27,28 +27,6 @@
 /* ========== PAGE HEADER ADVANCED (AUDIT) ========== */
 .page-header-advanced.gradient-red {
     background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-    box-shadow: 0 20px 60px rgba(220, 38, 38, 0.4);
-}
-
-.page-header-advanced.gradient-indigo {
-    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
-    box-shadow: 0 20px 60px rgba(99, 102, 241, 0.4);
-}
-
-/* ========== GRADIENTES ESPECÍFICOS DE AUDITORÍA ========== */
-.gradient-emerald {
-    background: linear-gradient(135deg, #059669, #047857);
-}
-
-/* ========== TIMELINE (ESPECÍFICO AUDITORÍA) ========== */
-.timeline-wrapper {
-    max-height: 400px;
-    overflow-y: auto;
-}
-
-.timeline-item {
-    padding: 1rem;
-    border-left: 3px solid #e5e7eb;
     margin-left: 1rem;
     position: relative;
     transition: all 0.3s ease;

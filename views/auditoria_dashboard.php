@@ -47,7 +47,7 @@ require_once '../templates/sidebar.php';
         <!-- Estadísticas Principales -->
         <div class="row g-4 mb-4">
             <div class="col-lg-3 col-md-6">
-                <div class="stat-card gradient-red text-white shadow-lg h-100">
+                <div class="stat-card text-white shadow-lg h-100" style="background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);">
                     <div class="p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <div class="stat-icon-wrapper">
@@ -61,7 +61,7 @@ require_once '../templates/sidebar.php';
             </div>
             
             <div class="col-lg-3 col-md-6">
-                <div class="stat-card gradient-orange text-white shadow-lg h-100">
+                <div class="stat-card text-white shadow-lg h-100" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
                     <div class="p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <div class="stat-icon-wrapper">
@@ -75,7 +75,7 @@ require_once '../templates/sidebar.php';
             </div>
             
             <div class="col-lg-3 col-md-6">
-                <div class="stat-card gradient-indigo text-white shadow-lg h-100">
+                <div class="stat-card text-white shadow-lg h-100" style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);">
                     <div class="p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <div class="stat-icon-wrapper">
@@ -89,7 +89,7 @@ require_once '../templates/sidebar.php';
             </div>
             
             <div class="col-lg-3 col-md-6">
-                <div class="stat-card gradient-emerald text-white shadow-lg h-100">
+                <div class="stat-card text-white shadow-lg h-100" style="background: linear-gradient(135deg, #059669 0%, #047857 100%);">
                     <div class="p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <div class="stat-icon-wrapper">
