@@ -225,20 +225,20 @@ function renderDocumentFields($docs, $documentosObligatorios) {
                         <div class="col-12">
                             <div class="form-check">
                                 <input class="form-check-input" type="checkbox" id="segunda_opcion" name="segunda_opcion" value="1">
-                                <label class="form-check-label" for="segunda_opcion">¿Desea agregar una segunda opción de carrera?</label>
+                                <label class="form-check-label" for="segunda_opcion">¿Desea agregar una segunda opción de programa?</label>
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <label for="programa1_id" class="form-label required">Primera Opción de Carrera</label>
+                            <label for="programa1_id" class="form-label required">Primera Opción de Programa</label>
                             ' . renderSelect('programa1_id', 'programa1_id', $data['programas'], 'programa_id', 'nombre_programa', true) . '
-                            <div class="invalid-feedback">Seleccione su primera opción de carrera</div>
+                            <div class="invalid-feedback">Seleccione su primera opción de programa</div>
                         </div>
                         <div class="col-md-6" id="programa2Container" style="display:none;">
-                            <label for="programa2_id" class="form-label">Segunda Opción de Carrera</label>
+                            <label for="programa2_id" class="form-label">Segunda Opción de Programa</label>
                             <select id="programa2_id" name="programa2_id" class="form-select">
                                 <option value="">-- Selecciona Programa --</option>
                             </select>
-                            <div class="invalid-feedback">Seleccione su segunda opción de carrera</div>
+                            <div class="invalid-feedback">Seleccione su segunda opción de programa</div>
                         </div>
                     </div>
                 ') ?>

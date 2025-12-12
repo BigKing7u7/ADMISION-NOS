@@ -103,16 +103,21 @@ function obtenerProcesos($dbh) {
 
 // Función para obtener estadísticas de vacantes
 function obtenerEstadisticasVacantes($dbh) {
+    // Incluir JOIN con tabla vacantes para obtener límites dinámicos
     $sql = "SELECT 
                 pr.id as programa_id,
                 pr.nombre_programa,
                 pr.codigo,
                 pr.facultad,
+                COALESCE(v.vacantes_ordinarios, 20) as limite_ordinarios_config,
+                COALESCE(v.vacantes_exonerados, 10) as limite_exonerados_config,
+                COALESCE(v.icono, 'bi-mortarboard') as icono_programa,
                 COALESCE(ordinarios.contador, 0) as ordinarios_matriculados,
                 COALESCE(exonerados.contador, 0) as exonerados_matriculados,
                 COALESCE(observados.contador, 0) as observados,
                 (COALESCE(ordinarios.contador, 0) + COALESCE(exonerados.contador, 0)) as total_matriculados
             FROM programa pr
+            LEFT JOIN vacantes v ON v.programa_id = pr.id AND v.activo = 1 AND v.proceso_admision_id IS NULL
             LEFT JOIN (
                 SELECT ip.programa_id, COUNT(*) as contador
                 FROM postulante p
@@ -145,10 +150,11 @@ function obtenerEstadisticasVacantes($dbh) {
     $vacantes = $stmt->fetchAll(PDO::FETCH_ASSOC);
     
     foreach ($vacantes as &$vacante) {
-        // LÍMITES POR PROGRAMA - SISTEMA DE CUPOS FLEXIBLES
-        $limite_ordinarios = 20;  // Cupos base para ordinarios
-        $limite_exonerados = 10;  // Cupos base para exonerados
-        $limite_total = 30;       // Total de cupos (20 + 10)
+        // LÍMITES POR PROGRAMA - AHORA DINÁMICOS DESDE LA TABLA VACANTES
+        // Si no existe configuración, usa valores por defecto (20/10)
+        $limite_ordinarios = intval($vacante['limite_ordinarios_config'] ?? 20);
+        $limite_exonerados = intval($vacante['limite_exonerados_config'] ?? 10);
+        $limite_total = $limite_ordinarios + $limite_exonerados;
         
         $ordinarios_matriculados = intval($vacante['ordinarios_matriculados']);
         $exonerados_matriculados = intval($vacante['exonerados_matriculados']);

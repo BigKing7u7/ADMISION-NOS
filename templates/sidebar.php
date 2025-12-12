@@ -30,6 +30,7 @@ $menu = [
       ['label'=>'Estados de Inscripción','icon'=>'fa-solid fa-tags','page'=>'gestion_estados','href'=>'views/gestion_estados.php'],
       ['label'=>'Documentos','icon'=>'fa-solid fa-file-alt','page'=>'gestion_documentos','href'=>'views/gestion_documentos.php'],
       ['label'=>'Géneros','icon'=>'fa-solid fa-venus-mars','page'=>'gestion_generos','href'=>'views/gestion_generos.php'],
+      ['label'=>'Vacantes','icon'=>'fa-solid fa-users-rectangle','page'=>'gestion_vacantes','href'=>'views/gestion_vacantes.php'],
     ]],
     ['label'=>'Reportes','icon'=>'fa-solid fa-file-lines','page'=>'reportes','children'=>[
       ['label'=>'Centro de Reportes','icon'=>'fa-solid fa-chart-line','page'=>'reportes_centro','href'=>'views/reportes_centro.php'],
@@ -43,13 +44,14 @@ $menu = [
       ['label'=>'Configuración General','icon'=>'fa-solid fa-sliders','page'=>'configuracion_general','href'=>'views/configuracion_general.php'],
       ['label'=>'Gestión de Usuarios','icon'=>'fa-solid fa-users-cog','page'=>'usuarios_gestion','href'=>'views/usuarios_gestion.php'],
     ]],
-    ['label'=>'Auditoría','icon'=>'fa-solid fa-shield-halved','page'=>'auditoria','children'=>[
-      ['label'=>'Dashboard Auditoría','icon'=>'fa-solid fa-chart-line','page'=>'auditoria_dashboard','href'=>'views/auditoria_dashboard.php'],
-      ['label'=>'Cambios en Registros','icon'=>'fa-solid fa-history','page'=>'auditoria_cambios','href'=>'views/auditoria_cambios_registros.php'],
-      ['label'=>'Actividad de Usuarios','icon'=>'fa-solid fa-user-clock','page'=>'auditoria_actividad','href'=>'views/auditoria_actividad_usuarios.php'],
-      ['label'=>'Accesos','icon'=>'fa-solid fa-key','page'=>'auditoria_accesos','href'=>'views/auditoria_accesos.php'],
-      ['label'=>'Respaldos','icon'=>'fa-solid fa-database','page'=>'auditoria_backup','href'=>'views/auditoria_backup.php'],
-    ]],
+      ['label'=>'Auditoría','icon'=>'fa-solid fa-shield-halved','page'=>'auditoria','children'=>[
+        ['label'=>'Dashboard Auditoría','icon'=>'fa-solid fa-chart-line','page'=>'auditoria_dashboard','href'=>'views/auditoria_dashboard.php'],
+        ['label'=>'Cambios en Registros','icon'=>'fa-solid fa-history','page'=>'auditoria_cambios','href'=>'views/auditoria_cambios_registros.php'],
+        ['label'=>'Actividad de Usuarios','icon'=>'fa-solid fa-user-clock','page'=>'auditoria_actividad','href'=>'views/auditoria_actividad_usuarios.php'],
+        ['label'=>'Accesos','icon'=>'fa-solid fa-key','page'=>'auditoria_accesos','href'=>'views/auditoria_accesos.php'],
+        ['label'=>'Respaldos','icon'=>'fa-solid fa-database','page'=>'auditoria_backup','href'=>'views/auditoria_backup.php'],
+      ]],
+    ['label'=>'Documentación','icon'=>'fa-solid fa-book','page'=>'documentacion','href'=>'views/documentacion.php'],
   ],
   'secretario' => [
     ['label'=>'Dashboard','icon'=>'fa-solid fa-gauge','page'=>'dashboard','href'=>'views/dashboard.php'],

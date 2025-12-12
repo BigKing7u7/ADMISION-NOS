@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación Funcional - Sistema de Admisión NOS</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg);
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            border-bottom: 4px solid var(--primary);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin: 2.5rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            color: var(--text);
+            margin: 2rem 0 0.75rem;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            color: var(--muted);
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        p {
+            margin: 1rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+
+        th,
+        td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: #f1f5f9;
+        }
+
+        tr:hover {
+            background: #e0f2fe;
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+        }
+
+        .mermaid {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        ul,
+        ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        .note {
+            background: #ecfdf5;
+            border-left: 4px solid var(--primary);
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .important {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+            margin: 3rem 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-admin {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-secretario {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-revisor {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-postulante {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .toc {
+            background: #f1f5f9;
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+
+        .toc h2 {
+            margin-top: 0;
+            border: none;
+        }
+
+        .toc ol {
+            margin: 1rem 0 0 1.5rem;
+        }
+
+        .toc a {
+            color: var(--primary-dark);
+            text-decoration: none;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+
+            .container {
+                box-shadow: none;
+                padding: 1.5rem;
+            }
+
+            .mermaid {
+                page-break-inside: avoid;
+            }
+
+            h2 {
+                page-break-after: avoid;
+            }
+
+            table {
+                page-break-inside: avoid;
+            }
+        }
+
+        .header-meta {
+            display: flex;
+            gap: 2rem;
+            background: #f1f5f9;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .header-meta span {
+            color: var(--muted);
+        }
+
+        .header-meta strong {
+            color: var(--text);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📘 Documentación Funcional</h1>
+        <h2 style="border:none; margin-top:0; font-size:1.5rem; color: var(--muted);">Sistema de Admisión NOS v2.0</h2>
+
+        <div class="header-meta">
+            <div><span>Versión:</span> <strong>2.0</strong></div>
+            <div><span>Fecha:</span> <strong>Diciembre 2025</strong></div>
+            <div><span>Autor:</span> <strong>Paul Ander Perdomo Macedo</strong></div>
+        </div>
+
+        <div class="toc">
+            <h2>Tabla de Contenidos</h2>
+            <ol>
+                <li><a href="#intro">Introducción</a></li>
+                <li><a href="#descripcion">Descripción General del Sistema</a></li>
+                <li><a href="#roles">Roles y Permisos</a></li>
+                <li><a href="#modulos">Módulos del Sistema</a></li>
+                <li><a href="#flujos">Flujos de Trabajo</a></li>
+                <li><a href="#reglas">Reglas de Negocio</a></li>
+                <li><a href="#casos">Casos de Uso</a></li>
+                <li><a href="#pantallas">Pantallas del Sistema</a></li>
+            </ol>
+        </div>
+
+        <hr>
+
+        <h2 id="intro">1. Introducción</h2>
+
+        <h3>1.1 Propósito del Documento</h3>
+        <p>Este documento describe funcionalmente el <strong>Sistema de Admisión NOS</strong>, una aplicación web
+            diseñada para gestionar el proceso de admisión de postulantes a programas académicos de instituciones
+            educativas.</p>
+
+        <h3>1.2 Alcance</h3>
+        <p>El sistema cubre el ciclo completo de admisión:</p>
+        <ul>
+            <li>Registro e inscripción de postulantes</li>
+            <li>Carga y validación de documentos</li>
+            <li>Gestión de estados de inscripción</li>
+            <li>Seguimiento y matrícula</li>
+            <li>Generación de reportes y auditoría</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="descripcion">2. Descripción General del Sistema</h2>
+
+        <h3>2.1 Mapa del Sistema</h3>
+        <div class="mermaid">
+            graph TD
+            ROOT((Sistema de Admision NOS))
+
+            ROOT --> INS[Inscripcion]
+            INS --> INS1[Registro de postulante]
+            INS --> INS2[Carga de documentos]
+            INS --> INS3[Generacion de ficha]
+
+            ROOT --> GES[Gestion]
+            GES --> GES1[Validacion de documentos]
+            GES --> GES2[Cambio de estados]
+            GES --> GES3[Matricula]
+
+            ROOT --> ADM[Administracion]
+            ADM --> ADM1[Programas academicos]
+            ADM --> ADM2[Periodos de admision]
+            ADM --> ADM3[Vacantes]
+
+            ROOT --> REP[Reportes]
+            REP --> REP1[Por programa]
+            REP --> REP2[Por modalidad]
+            REP --> REP3[Estadisticas]
+
+            ROOT --> AUD[Auditoria]
+            AUD --> AUD1[Accesos]
+            AUD --> AUD2[Cambios]
+            AUD --> AUD3[Respaldos]
+
+            style ROOT fill:#10b981,color:white,stroke:#059669
+            style INS fill:#3b82f6,color:white
+            style GES fill:#8b5cf6,color:white
+            style ADM fill:#f59e0b,color:white
+            style REP fill:#ec4899,color:white
+            style AUD fill:#6366f1,color:white
+        </div>
+
+        <h3>2.2 Beneficios Clave</h3>
+        <table>
+            <tr>
+                <th>Beneficio</th>
+                <th>Descripción</th>
+            </tr>
+            <tr>
+                <td><strong>Digitalización</strong></td>
+                <td>Eliminación del proceso manual en papel</td>
+            </tr>
+            <tr>
+                <td><strong>Trazabilidad</strong></td>
+                <td>Registro completo de acciones y cambios</td>
+            </tr>
+            <tr>
+                <td><strong>Eficiencia</strong></td>
+                <td>Reducción de tiempos de procesamiento</td>
+            </tr>
+            <tr>
+                <td><strong>Reportería</strong></td>
+                <td>Estadísticas en tiempo real</td>
+            </tr>
+            <tr>
+                <td><strong>Seguridad</strong></td>
+                <td>Control de acceso por roles</td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <h2 id="roles">3. Roles y Permisos</h2>
+
+        <h3>3.1 Sistema de Roles</h3>
+        <div class="mermaid">
+            flowchart TB
+            subgraph Roles["Sistema de Roles"]
+            Admin["🔴 Administrador - Acceso Total"]
+            Secretario["🔵 Secretario - Inscripciones y Postulantes"]
+            Revisor["🟡 Revisor - Validación de Documentos"]
+            end
+
+            Admin --> Secretario --> Revisor
+        </div>
+
+        <h3>3.2 Detalle de Permisos por Rol</h3>
+
+        <h4><span class="badge badge-admin">🔴 Administrador</span></h4>
+        <table>
+            <tr>
+                <th>Módulo</th>
+                <th>Permisos</th>
+            </tr>
+            <tr>
+                <td>Dashboard</td>
+                <td>Acceso completo, estadísticas globales</td>
+            </tr>
+            <tr>
+                <td>Admisión</td>
+                <td>Inscripción, ver/editar postulantes, matriculados</td>
+            </tr>
+            <tr>
+                <td>Gestión Académica</td>
+                <td>Programas, periodos, modalidades, exoneraciones, estados, documentos, géneros, vacantes</td>
+            </tr>
+            <tr>
+                <td>Reportes</td>
+                <td>Todos los reportes disponibles</td>
+            </tr>
+            <tr>
+                <td>Configuración</td>
+                <td>Dashboard, general, usuarios</td>
+            </tr>
+            <tr>
+                <td>Auditoría</td>
+                <td>Dashboard, cambios, actividad, accesos, respaldos</td>
+            </tr>
+        </table>
+
+        <h4><span class="badge badge-secretario">🔵 Secretario</span></h4>
+        <table>
+            <tr>
+                <th>Módulo</th>
+                <th>Permisos</th>
+            </tr>
+            <tr>
+                <td>Dashboard</td>
+                <td>Estadísticas de inscripciones</td>
+            </tr>
+            <tr>
+                <td>Admisión</td>
+                <td>Inscripción, ver postulantes, ver matriculados</td>
+            </tr>
+            <tr>
+                <td>Reportes</td>
+                <td>Listado de postulantes</td>
+            </tr>
+        </table>
+
+        <h4><span class="badge badge-revisor">🟡 Revisor</span></h4>
+        <table>
+            <tr>
+                <th>Módulo</th>
+                <th>Permisos</th>
+            </tr>
+            <tr>
+                <td>Dashboard</td>
+                <td>Documentos pendientes y revisados</td>
+            </tr>
+            <tr>
+                <td>Documentos</td>
+                <td>Validar documentos, estados de documentos</td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <h2 id="modulos">4. Módulos del Sistema</h2>
+
+        <h3>4.1 Diagrama de Módulos</h3>
+        <div class="mermaid">
+            graph TD
+            subgraph Core["Núcleo del Sistema"]
+            AUTH[🔐 Autenticación]
+            DASH[📊 Dashboard]
+            end
+
+            subgraph Admision["Módulo de Admisión"]
+            INS[📝 Inscripción]
+            POST[👥 Postulantes]
+            MAT[🎓 Matriculados]
+            end
+
+            subgraph Gestion["Módulo de Gestión"]
+            PROG[📚 Programas]
+            PER[📅 Periodos]
+            MOD[📋 Modalidades]
+            VAC[👤 Vacantes]
+            end
+
+            subgraph Reportes["Módulo de Reportes"]
+            RPT_C[📈 Centro de Reportes]
+            RPT_P[📋 Por Programa]
+            RPT_M[📊 Por Modalidad]
+            end
+
+            subgraph Sistema["Módulo de Sistema"]
+            AUD[🛡️ Auditoría]
+            CFG[⚙️ Configuración]
+            end
+
+            AUTH --> DASH
+            DASH --> Admision
+            DASH --> Gestion
+            DASH --> Reportes
+            DASH --> Sistema
+        </div>
+
+        <hr>
+
+        <h2 id="flujos">5. Flujos de Trabajo</h2>
+
+        <h3>5.1 Flujo Principal: Inscripción de Postulante</h3>
+        <div class="mermaid">
+            flowchart TD
+            A[🚀 Inicio] --> B[Secretario ingresa DNI]
+            B --> C{¿DNI existe?}
+            C -->|No| D[Completar datos personales]
+            C -->|Sí| E[❌ Error: DNI duplicado]
+            D --> F[Seleccionar Proceso y Modalidad]
+            F --> G[Seleccionar Programas]
+            G --> H[Cargar foto del postulante]
+            H --> I[Completar datos de contacto]
+            I --> J{¿Requiere apoderado?}
+            J -->|Sí| K[Ingresar datos de apoderado]
+            J -->|No| L[Cargar documentos obligatorios]
+            K --> L
+            L --> M{¿Documentos completos?}
+            M -->|No| N[⚠️ Advertencia: Faltan documentos]
+            N --> L
+            M -->|Sí| O[Registrar inscripción]
+            O --> P[Generar código automático]
+            P --> Q[📄 Generar ficha PDF]
+            Q --> R[✅ Inscripción completada]
+
+            style A fill:#10b981,color:white
+            style R fill:#10b981,color:white
+            style E fill:#ef4444,color:white
+            style N fill:#f59e0b,color:white
+        </div>
+
+        <h3>5.2 Flujo de Estados de Inscripción</h3>
+        <div class="mermaid">
+            stateDiagram-v2
+            [*] --> Pendiente: Inscripción Iniciada
+            Pendiente --> Inscrito: Documentos Completos
+            Inscrito --> Observado: Documentos Inválidos
+            Observado --> Inscrito: Documentos Corregidos
+            Inscrito --> Matriculado: Aprobación Final
+            Matriculado --> [*]: Proceso Finalizado
+
+            Inscrito --> Cancelado: Retiro Voluntario
+            Observado --> Cancelado: Sin Corrección
+            Pendiente --> Rechazado: No Cumple Requisitos
+            Cancelado --> [*]
+            Rechazado --> [*]
+        </div>
+
+        <h3>5.3 Flujo de Login con Seguridad</h3>
+        <div class="mermaid">
+            flowchart TD
+            A[Usuario ingresa credenciales] --> B{¿Token CSRF válido?}
+            B -->|No| C[❌ Error: Token inválido]
+            B -->|Sí| D{¿Rate limit?}
+            D -->|Bloqueado| E[❌ Esperar X minutos]
+            D -->|OK| F{¿Credenciales válidas?}
+            F -->|No| G[Registrar intento fallido]
+            G --> H{¿Intentos restantes?}
+            H -->|0| I[🔒 Bloquear cuenta]
+            H -->|mayor a 0| J[⚠️ Mostrar intentos restantes]
+            F -->|Sí| K[Regenerar session ID]
+            K --> L[Registrar login en auditoría]
+            L --> M[Redirigir según rol]
+            M --> N[✅ Acceso concedido]
+
+            style N fill:#10b981,color:white
+            style C fill:#ef4444,color:white
+            style E fill:#ef4444,color:white
+            style I fill:#ef4444,color:white
+        </div>
+
+        <hr>
+
+        <h2 id="reglas">6. Reglas de Negocio</h2>
+
+        <h3>6.1 Reglas de Inscripción</h3>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Regla</th>
+                <th>Validación</th>
+            </tr>
+            <tr>
+                <td>RN-01</td>
+                <td>DNI único por postulante</td>
+                <td>No puede existir duplicado en BD</td>
+            </tr>
+            <tr>
+                <td>RN-02</td>
+                <td>Email único por postulante</td>
+                <td>No puede existir duplicado en BD</td>
+            </tr>
+            <tr>
+                <td>RN-03</td>
+                <td>DNI formato válido</td>
+                <td>8 dígitos numéricos</td>
+            </tr>
+            <tr>
+                <td>RN-04</td>
+                <td>Teléfono formato válido</td>
+                <td>9 dígitos numéricos</td>
+            </tr>
+            <tr>
+                <td>RN-05</td>
+                <td>Año egreso válido</td>
+                <td>Entre 1900 y año actual</td>
+            </tr>
+            <tr>
+                <td>RN-06</td>
+                <td>Documentos obligatorios</td>
+                <td>IDs 1-5 requeridos</td>
+            </tr>
+            <tr>
+                <td>RN-07</td>
+                <td>Foto obligatoria</td>
+                <td>JPG/PNG, máx 2MB</td>
+            </tr>
+            <tr>
+                <td>RN-08</td>
+                <td>Programas diferentes</td>
+                <td>1ª y 2ª opción distintos</td>
+            </tr>
+            <tr>
+                <td>RN-09</td>
+                <td>Proceso admisión activo</td>
+                <td>Solo procesos con estado=1</td>
+            </tr>
+        </table>
+
+        <h3>6.2 Reglas de Documentos</h3>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Regla</th>
+                <th>Validación</th>
+            </tr>
+            <tr>
+                <td>RN-14</td>
+                <td>Extensiones permitidas</td>
+                <td>pdf, jpg, jpeg, png, doc, docx</td>
+            </tr>
+            <tr>
+                <td>RN-15</td>
+                <td>Tamaño máximo</td>
+                <td>5MB por archivo</td>
+            </tr>
+            <tr>
+                <td>RN-16</td>
+                <td>Archivo no vacío</td>
+                <td>size > 0</td>
+            </tr>
+            <tr>
+                <td>RN-17</td>
+                <td>MIME type válido</td>
+                <td>Validación real del contenido</td>
+            </tr>
+        </table>
+
+        <h3>6.3 Reglas de Seguridad</h3>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Regla</th>
+                <th>Validación</th>
+            </tr>
+            <tr>
+                <td>RN-18</td>
+                <td>Sesión timeout</td>
+                <td>1 hora de inactividad</td>
+            </tr>
+            <tr>
+                <td>RN-19</td>
+                <td>Intentos de login</td>
+                <td>Máximo 5 en 15 minutos</td>
+            </tr>
+            <tr>
+                <td>RN-20</td>
+                <td>Bloqueo por intentos</td>
+                <td>15 minutos de bloqueo</td>
+            </tr>
+            <tr>
+                <td>RN-21</td>
+                <td>Contraseña mínima</td>
+                <td>8 caracteres</td>
+            </tr>
+            <tr>
+                <td>RN-22</td>
+                <td>Contraseña fuerte</td>
+                <td>Mayúscula, minúscula, número, especial</td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <h2 id="casos">7. Casos de Uso</h2>
+
+        <h3>7.1 Diagrama de Casos de Uso</h3>
+        <div class="mermaid">
+            flowchart TB
+            subgraph Actores
+            Admin((👤 Admin))
+            Secretario((👤 Secretario))
+            Revisor((👤 Revisor))
+            end
+
+            subgraph UC["Sistema de Admisión"]
+            UC1[Iniciar Sesión]
+            UC2[Registrar Inscripción]
+            UC3[Consultar Postulantes]
+            UC4[Validar Documentos]
+            UC5[Cambiar Estado Inscripción]
+            UC6[Generar Reportes]
+            UC7[Gestionar Usuarios]
+            UC8[Configurar Sistema]
+            end
+
+            Admin --> UC1
+            Admin --> UC2
+            Admin --> UC3
+            Admin --> UC4
+            Admin --> UC5
+            Admin --> UC6
+            Admin --> UC7
+            Admin --> UC8
+
+            Secretario --> UC1
+            Secretario --> UC2
+            Secretario --> UC3
+            Secretario --> UC5
+            Secretario --> UC6
+
+            Revisor --> UC1
+            Revisor --> UC4
+            Revisor --> UC3
+        </div>
+
+        <hr>
+
+        <h2 id="pantallas">8. Pantallas del Sistema</h2>
+
+        <h3>8.1 Inventario de Pantallas</h3>
+        <table>
+            <tr>
+                <th>Código</th>
+                <th>Pantalla</th>
+                <th>Archivo</th>
+                <th>Roles</th>
+            </tr>
+            <tr>
+                <td>P-01</td>
+                <td>Login</td>
+                <td><code>auth/login.php</code></td>
+                <td>Público</td>
+            </tr>
+            <tr>
+                <td>P-02</td>
+                <td>Dashboard</td>
+                <td><code>views/dashboard.php</code></td>
+                <td>Todos</td>
+            </tr>
+            <tr>
+                <td>P-03</td>
+                <td>Inscripción</td>
+                <td><code>views/inscripcion.php</code></td>
+                <td>Admin, Secretario</td>
+            </tr>
+            <tr>
+                <td>P-04</td>
+                <td>Ver Postulantes</td>
+                <td><code>views/ver_postulantes.php</code></td>
+                <td>Admin, Secretario, Revisor</td>
+            </tr>
+            <tr>
+                <td>P-05</td>
+                <td>Ver Matriculados</td>
+                <td><code>views/ver_matriculados.php</code></td>
+                <td>Admin, Secretario</td>
+            </tr>
+            <tr>
+                <td>P-06</td>
+                <td>Gestión Programas</td>
+                <td><code>views/gestion_programas.php</code></td>
+                <td>Admin</td>
+            </tr>
+            <tr>
+                <td>P-07</td>
+                <td>Gestión Periodos</td>
+                <td><code>views/gestion_periodos.php</code></td>
+                <td>Admin</td>
+            </tr>
+            <tr>
+                <td>P-08</td>
+                <td>Centro de Reportes</td>
+                <td><code>views/reportes_centro.php</code></td>
+                <td>Admin</td>
+            </tr>
+            <tr>
+                <td>P-09</td>
+                <td>Configuración General</td>
+                <td><code>views/configuracion_general.php</code></td>
+                <td>Admin</td>
+            </tr>
+            <tr>
+                <td>P-10</td>
+                <td>Gestión Usuarios</td>
+                <td><code>views/usuarios_gestion.php</code></td>
+                <td>Admin</td>
+            </tr>
+            <tr>
+                <td>P-11</td>
+                <td>Mi Perfil</td>
+                <td><code>views/usuarios.php</code></td>
+                <td>Todos</td>
+            </tr>
+            <tr>
+                <td>P-12</td>
+                <td>Auditoría Dashboard</td>
+                <td><code>views/auditoria_dashboard.php</code></td>
+                <td>Admin</td>
+            </tr>
+            <tr>
+                <td>P-13</td>
+                <td>Validar Documentos</td>
+                <td><code>views/doc_validar.php</code></td>
+                <td>Revisor</td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <div class="note">
+            <strong>📌 Nota:</strong> Esta documentación funcional debe actualizarse cuando se agreguen nuevos módulos o
+            funcionalidades al sistema.
+        </div>
+
+        <p style="text-align: center; color: var(--muted); margin-top: 3rem;">
+            <strong>Fin de Documentación Funcional</strong><br>
+            Sistema de Admisión NOS v2.0 - Diciembre 2025
+        </p>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+
+</html>

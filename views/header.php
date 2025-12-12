@@ -5,7 +5,7 @@
   <title><?= htmlspecialchars($title) ?></title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Instituto de Educación Superior Tecnológico Público Nor Oriental de la Selva - Excelencia en formación tecnológica en San Martín.">
-  <meta name="keywords" content="admisión, educación técnica, NOS, instituto, carreras técnicas, computación, mecánica, san martín">
+  <meta name="keywords" content="admisión, educación técnica, NOS, instituto, programas de estudio, computación, mecánica, san martín">
   <meta name="author" content="IESTP Nor Oriental de la Selva">
   <link rel="icon" type="image/png" href="images/logo-mejor.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">

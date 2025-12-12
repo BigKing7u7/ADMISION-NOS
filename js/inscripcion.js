@@ -80,12 +80,12 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!document.getElementById('modalidad_id').value) errors.push('Seleccione modalidad');
 
             const prog1 = document.getElementById('programa1_id').value;
-            if (!prog1) errors.push('Seleccione primera opción de carrera');
+            if (!prog1) errors.push('Seleccione primera opción de programa');
 
             if (document.getElementById('segunda_opcion').checked) {
                 const prog2 = document.getElementById('programa2_id').value;
-                if (!prog2) errors.push('Seleccione segunda opción de carrera');
-                else if (prog1 === prog2) errors.push('Las opciones de carrera deben ser diferentes');
+                if (!prog2) errors.push('Seleccione segunda opción de programa');
+                else if (prog1 === prog2) errors.push('Las opciones de programa deben ser diferentes');
             }
 
             // Validar exoneración
@@ -518,7 +518,7 @@ document.addEventListener('DOMContentLoaded', function () {
             html: `
                 <div class="mb-3">
                     <p>Código: <strong>${data.codigo}</strong></p>
-                    <p>Carrera: <strong>${data.carrera}</strong></p>
+                    <p>Programa: <strong>${data.carrera}</strong></p>
                 </div>
                 <div class="alert alert-info">Guarde su código para consultas</div>
             `,

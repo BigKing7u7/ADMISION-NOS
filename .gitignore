@@ -14,6 +14,7 @@
 *.old
 *.broken
 *.sql
+!docs/*.sql
 Thumbs.db
 desktop.ini
 .DS_Store

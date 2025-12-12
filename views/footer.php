@@ -13,7 +13,7 @@ $institucion = getInstitucionConfig($dbh);
           <img src="images/<?php echo !empty($institucion['logo']) ? htmlspecialchars($institucion['logo']) : 'logo-mejor.jpg'; ?>" alt="Logo NOS" width="50" height="50" class="me-2">
           <h5 class="d-inline-block mb-0"><?php echo !empty($institucion['nombre']) ? htmlspecialchars($institucion['nombre']) : 'IESTP Nor Oriental de la Selva'; ?></h5>
         </div>
-        <p class="mb-3">Al servicio de jóvenes que buscan una carrera técnica de 3 años. Formando líderes del futuro con educación de calidad y enfoque práctico.</p>
+        <p class="mb-3">Al servicio de jóvenes que buscan un programa de estudios técnico de 3 años. Formando líderes del futuro con educación de calidad y enfoque práctico.</p>
         <div class="social-icons">
           <a href="#" aria-label="Facebook" title="Síguenos en Facebook">
             <i class="bi bi-facebook"></i>
@@ -43,9 +43,9 @@ $institucion = getInstitucionConfig($dbh);
         </ul>
       </div>
       
-      <!-- Carreras -->
+      <!-- Programas de Estudio -->
       <div class="col-lg-3 col-md-6 mb-4">
-        <h5>Nuestras Carreras</h5>
+        <h5>Nuestros Programas</h5>
         <ul class="list-unstyled footer-links">
           <li><a href="views/inscripcion.php">Computación e Informática</a></li>
           <li><a href="views/inscripcion.php">Mecánica Automotriz</a></li>

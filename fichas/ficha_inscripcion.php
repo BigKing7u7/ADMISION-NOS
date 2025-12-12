@@ -195,7 +195,7 @@ if ($format === 'html') {
             <hr class="my-4">
             <div class="row g-3">
                 <div class="col-md-6">
-                    <div class="label">Carrera</div>
+                    <div class="label">Programa de Estudio</div>
                     <div><?= htmlspecialchars($inscripcion['nombre_programa'] ?? '-') ?></div>
                 </div>
                 <div class="col-md-3">
@@ -327,7 +327,7 @@ $pdf->Cell(0, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Datos Académicos'), 0,
 $pdf->SetFont('Arial', '', 11);
 
 // Primera opción de programa
-$pdf->Cell(35, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Carrera (1° opción):'), 0, 0, 'L', true);
+$pdf->Cell(35, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Programa (1° opc.):'), 0, 0, 'L', true);
 $pdf->Cell(0, 8, $defaultVal($inscripcion['nombre_programa']), 0, 1, 'L', true);
 
 // Segunda opción de programa (si existe)
@@ -340,7 +340,7 @@ $stmt = $dbh->prepare("
 $stmt->execute([':ins_id' => $inscripcion['inscripcion_id']]);
 $programa2 = $stmt->fetchColumn();
 if ($programa2) {
-    $pdf->Cell(35, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Carrera (2° opción):'), 0, 0, 'L', true);
+    $pdf->Cell(35, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', 'Programa (2° opc.):'), 0, 0, 'L', true);
     $pdf->Cell(0, 8, $defaultVal($programa2), 0, 1, 'L', true);
 }
 

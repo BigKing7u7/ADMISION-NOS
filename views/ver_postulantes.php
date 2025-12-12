@@ -106,7 +106,7 @@ require_once '../templates/sidebar.php';
                     <select class="form-select" id="filterPrograma">
                         <option value="">Todos</option>
                         <?php foreach($data['programas'] as $prog): ?>
-                            <option value="<?= $prog['id'] ?>"><?= htmlspecialchars($prog['nombre']) ?></option>
+                            <option value="<?= $prog['id'] ?>"><?= htmlspecialchars($prog['nombre_programa']) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>

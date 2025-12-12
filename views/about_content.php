@@ -1,3 +1,29 @@
+<?php
+// Cargar vacantes desde la base de datos
+$vacantesData = [];
+$totalVacantes = 0;
+try {
+    if (isset($dbh)) {
+        $stmtVacantes = $dbh->query("
+            SELECT 
+                p.nombre_programa,
+                COALESCE(v.vacantes_ordinarios, 20) + COALESCE(v.vacantes_exonerados, 10) as total_vacantes,
+                COALESCE(v.icono, 'bi-mortarboard') as icono
+            FROM programa p
+            LEFT JOIN vacantes v ON v.programa_id = p.id AND v.activo = 1
+            WHERE p.activo = 1
+            ORDER BY p.nombre_programa
+        ");
+        $vacantesData = $stmtVacantes->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($vacantesData as $v) {
+            $totalVacantes += intval($v['total_vacantes']);
+        }
+    }
+} catch (Exception $e) {
+    // Si hay error, usar valores por defecto hardcodeados
+    $vacantesData = [];
+}
+?>
 <!-- ===== HERO INFORMACIÓN ===== -->
 <section class="info-hero py-5">
   <div class="container">
@@ -166,60 +192,26 @@
               </div>
               <div class="info-card-body">
                 <div class="vacantes-grid">
-                  <div class="vacante-item">
-                    <div class="vacante-icon"><i class="bi bi-pc-display"></i></div>
-                    <span class="vacante-programa">Administración de Centros de Cómputo</span>
-                    <span class="vacante-numero">30</span>
-                  </div>
-                  <div class="vacante-item">
-                    <div class="vacante-icon"><i class="bi bi-tree"></i></div>
-                    <span class="vacante-programa">Manejo Forestal</span>
-                    <span class="vacante-numero">30</span>
-                  </div>
-                  <div class="vacante-item">
-                    <div class="vacante-icon"><i class="bi bi-building"></i></div>
-                    <span class="vacante-programa">Construcción Civil</span>
-                    <span class="vacante-numero">30</span>
-                  </div>
-                  <div class="vacante-item">
-                    <div class="vacante-icon"><i class="bi bi-cash-coin"></i></div>
-                    <span class="vacante-programa">Contabilidad</span>
-                    <span class="vacante-numero">30</span>
-                  </div>
-                  <div class="vacante-item">
-                    <div class="vacante-icon"><i class="bi bi-lightning-charge"></i></div>
-                    <span class="vacante-programa">Electricidad Industrial</span>
-                    <span class="vacante-numero">30</span>
-                  </div>
-                  <div class="vacante-item">
-                    <div class="vacante-icon"><i class="bi bi-cpu"></i></div>
-                    <span class="vacante-programa">Electrónica Industrial</span>
-                    <span class="vacante-numero">30</span>
-                  </div>
-                  <div class="vacante-item">
-                    <div class="vacante-icon"><i class="bi bi-gear"></i></div>
-                    <span class="vacante-programa">Mecánica Agrícola</span>
-                    <span class="vacante-numero">30</span>
-                  </div>
-                  <div class="vacante-item">
-                    <div class="vacante-icon"><i class="bi bi-car-front"></i></div>
-                    <span class="vacante-programa">Mecatrónica Automotriz</span>
-                    <span class="vacante-numero">30</span>
-                  </div>
-                  <div class="vacante-item">
-                    <div class="vacante-icon"><i class="bi bi-tools"></i></div>
-                    <span class="vacante-programa">Mecánica de Producción Industrial</span>
-                    <span class="vacante-numero">30</span>
-                  </div>
-                  <div class="vacante-item">
-                    <div class="vacante-icon"><i class="bi bi-flower2"></i></div>
-                    <span class="vacante-programa">Producción Agropecuaria</span>
-                    <span class="vacante-numero">30</span>
-                  </div>
+                  <?php if (!empty($vacantesData)): ?>
+                    <?php foreach ($vacantesData as $vacante): ?>
+                    <div class="vacante-item">
+                      <div class="vacante-icon"><i class="bi <?= htmlspecialchars($vacante['icono']) ?>"></i></div>
+                      <span class="vacante-programa"><?= htmlspecialchars($vacante['nombre_programa']) ?></span>
+                      <span class="vacante-numero"><?= intval($vacante['total_vacantes']) ?></span>
+                    </div>
+                    <?php endforeach; ?>
+                  <?php else: ?>
+                    <!-- Fallback si no hay datos de BD -->
+                    <div class="vacante-item">
+                      <div class="vacante-icon"><i class="bi bi-mortarboard"></i></div>
+                      <span class="vacante-programa">Programas disponibles</span>
+                      <span class="vacante-numero">30</span>
+                    </div>
+                  <?php endif; ?>
                 </div>
                 <div class="vacantes-total">
                   <span>Total de vacantes disponibles:</span>
-                  <strong>300</strong>
+                  <strong><?= $totalVacantes > 0 ? $totalVacantes : '300' ?></strong>
                 </div>
               </div>
             </div>

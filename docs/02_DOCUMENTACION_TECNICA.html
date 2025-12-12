@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación Técnica - Sistema de Admisión NOS</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg);
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            border-bottom: 4px solid var(--primary);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin: 2.5rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            color: var(--text);
+            margin: 2rem 0 0.75rem;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            color: var(--muted);
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        p {
+            margin: 1rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            padding: 0.6rem 0.8rem;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: #f1f5f9;
+        }
+
+        tr:hover {
+            background: #dbeafe;
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85em;
+        }
+
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-size: 0.85rem;
+        }
+
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+        }
+
+        .mermaid {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        ul,
+        ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        .note {
+            background: #dbeafe;
+            border-left: 4px solid var(--primary);
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .important {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+            margin: 3rem 0;
+        }
+
+        .toc {
+            background: #f1f5f9;
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+
+        .toc h2 {
+            margin-top: 0;
+            border: none;
+        }
+
+        .toc ol {
+            margin: 1rem 0 0 1.5rem;
+        }
+
+        .toc a {
+            color: var(--primary-dark);
+            text-decoration: none;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+
+            .container {
+                box-shadow: none;
+                padding: 1.5rem;
+            }
+
+            .mermaid {
+                page-break-inside: avoid;
+            }
+
+            h2 {
+                page-break-after: avoid;
+            }
+
+            table {
+                page-break-inside: avoid;
+                font-size: 0.8rem;
+            }
+        }
+
+        .header-meta {
+            display: flex;
+            gap: 2rem;
+            background: #f1f5f9;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .header-meta span {
+            color: var(--muted);
+        }
+
+        .header-meta strong {
+            color: var(--text);
+        }
+
+        .file-tree {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📗 Documentación Técnica</h1>
+        <h2 style="border:none; margin-top:0; font-size:1.5rem; color: var(--muted);">Sistema de Admisión NOS v2.0</h2>
+
+        <div class="header-meta">
+            <div><span>Versión:</span> <strong>2.0</strong></div>
+            <div><span>Fecha:</span> <strong>Diciembre 2025</strong></div>
+            <div><span>Autor:</span> <strong>Paul Ander Perdomo Macedo</strong></div>
+        </div>
+
+        <div class="toc">
+            <h2>Tabla de Contenidos</h2>
+            <ol>
+                <li><a href="#arquitectura">Arquitectura del Sistema</a></li>
+                <li><a href="#stack">Stack Tecnológico</a></li>
+                <li><a href="#estructura">Estructura del Proyecto</a></li>
+                <li><a href="#bd">Base de Datos</a></li>
+                <li><a href="#api">API y Endpoints</a></li>
+                <li><a href="#seguridad">Seguridad</a></li>
+                <li><a href="#instalacion">Instalación</a></li>
+            </ol>
+        </div>
+
+        <hr>
+
+        <h2 id="arquitectura">1. Arquitectura del Sistema</h2>
+
+        <h3>1.1 Diagrama de Arquitectura General</h3>
+        <div class="mermaid">
+            flowchart TB
+            subgraph Cliente["🌐 Cliente - Navegador"]
+            HTML[HTML5]
+            CSS[CSS3 + Bootstrap 5]
+            JS[JavaScript + jQuery]
+            end
+
+            subgraph Servidor["🖥️ Servidor Web - Apache"]
+            subgraph PHP["PHP 7.4+"]
+            Router[Router]
+            Controllers[Controllers]
+            Views[Views]
+            Includes[Includes/Helpers]
+            end
+            end
+
+            subgraph Storage["💾 Almacenamiento"]
+            MySQL[(MySQL/MariaDB)]
+            Uploads[Uploads/Documentos]
+            Logs[Logs/Auditoría]
+            end
+
+            Cliente <--> Servidor
+                Controllers <--> MySQL
+                    Controllers --> Uploads
+                    Controllers --> Logs
+        </div>
+
+        <h3>1.2 Patrón MVC Simplificado</h3>
+        <div class="mermaid">
+            flowchart LR
+            subgraph MVC["Patrón MVC"]
+            V["Views - Presentación"]
+            C["Controllers - Lógica"]
+            M["Models - Datos"]
+            end
+
+            Request[Request HTTP] --> V
+            V --> C
+            C --> M
+            M --> DB[(Base de Datos)]
+            M --> C
+            C --> V
+            V --> Response[Response HTML/JSON]
+        </div>
+
+        <h3>1.3 Arquitectura de Capas</h3>
+        <table>
+            <tr>
+                <th>Capa</th>
+                <th>Componentes</th>
+                <th>Responsabilidad</th>
+            </tr>
+            <tr>
+                <td><strong>Presentación</strong></td>
+                <td>Views, Templates, CSS, JS</td>
+                <td>Interfaz de usuario</td>
+            </tr>
+            <tr>
+                <td><strong>Aplicación</strong></td>
+                <td>Controllers, Router</td>
+                <td>Lógica de negocio</td>
+            </tr>
+            <tr>
+                <td><strong>Datos</strong></td>
+                <td>Models, Includes, PDO</td>
+                <td>Persistencia</td>
+            </tr>
+            <tr>
+                <td><strong>Infraestructura</strong></td>
+                <td>Config, Logs, Security</td>
+                <td>Servicios transversales</td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <h2 id="stack">2. Stack Tecnológico</h2>
+
+        <h3>2.1 Backend</h3>
+        <table>
+            <tr>
+                <th>Tecnología</th>
+                <th>Versión</th>
+                <th>Propósito</th>
+            </tr>
+            <tr>
+                <td><strong>PHP</strong></td>
+                <td>7.4+</td>
+                <td>Lenguaje servidor</td>
+            </tr>
+            <tr>
+                <td><strong>MySQL/MariaDB</strong></td>
+                <td>5.7+ / 10.4+</td>
+                <td>Base de datos relacional</td>
+            </tr>
+            <tr>
+                <td><strong>PDO</strong></td>
+                <td>-</td>
+                <td>Abstracción de base de datos</td>
+            </tr>
+            <tr>
+                <td><strong>Apache</strong></td>
+                <td>2.4+</td>
+                <td>Servidor web</td>
+            </tr>
+            <tr>
+                <td><strong>FPDF</strong></td>
+                <td>1.8+</td>
+                <td>Generación de PDFs</td>
+            </tr>
+        </table>
+
+        <h3>2.2 Frontend</h3>
+        <table>
+            <tr>
+                <th>Tecnología</th>
+                <th>Versión</th>
+                <th>Propósito</th>
+            </tr>
+            <tr>
+                <td><strong>Bootstrap</strong></td>
+                <td>5.3.0</td>
+                <td>Framework CSS</td>
+            </tr>
+            <tr>
+                <td><strong>jQuery</strong></td>
+                <td>3.6.0</td>
+                <td>Manipulación DOM</td>
+            </tr>
+            <tr>
+                <td><strong>SweetAlert2</strong></td>
+                <td>11.x</td>
+                <td>Alertas modernas</td>
+            </tr>
+            <tr>
+                <td><strong>Cropper.js</strong></td>
+                <td>1.5.13</td>
+                <td>Recorte de imágenes</td>
+            </tr>
+            <tr>
+                <td><strong>Font Awesome</strong></td>
+                <td>6.x</td>
+                <td>Iconografía</td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <h2 id="estructura">3. Estructura del Proyecto</h2>
+
+        <h3>3.1 Árbol de Directorios</h3>
+        <pre class="file-tree">
+PPP/
+├── 📁 auth/                       # Autenticacion
+│   ├── login.php                  # Inicio de sesion
+│   ├── logout.php                 # Cierre de sesion
+│   └── check_session.php          # Validacion de sesion
+│
+├── 📁 controllers/                # Controladores (Logica)
+│   ├── guardar_inscripcion.php    # ⭐ Core
+│   ├── ver_postulantesAJAX.php    # ⭐ Core
+│   ├── reportesController.php
+│   └── ... (20+ controladores)
+│
+├── 📁 css/                        # Hojas de estilo (34 archivos)
+├── 📁 js/                         # JavaScript (24 archivos)
+├── 📁 views/                      # Vistas (30+ archivos)
+├── 📁 includes/                   # Helpers y librerias
+├── 📁 templates/                  # Header, Sidebar, Footer
+├── 📁 uploads/                    # Documentos y fotos
+├── 📁 logs/                       # Logs del sistema
+│
+├── 📄 config.php                  # ⭐ Configuracion principal
+├── 📄 router.php                  # Enrutador por rol
+└── 📄 .env                        # Variables de entorno
+        </pre>
+
+        <hr>
+
+        <h2 id="bd">4. Base de Datos</h2>
+
+        <div class="note">
+            <strong>📌 Fuente:</strong> Estructura extraída directamente de <code>admisionnos.sql</code> - MariaDB
+            10.4.32
+        </div>
+
+        <h3>4.1 Diagrama Entidad-Relación</h3>
+        <div class="mermaid">
+            erDiagram
+            postulante ||--o{ inscripcion : "realiza"
+            postulante ||--o| genero : "tiene"
+            postulante ||--o| ubigeo : "domicilio"
+
+            inscripcion ||--o| proceso_admision : "en_periodo"
+            inscripcion ||--o| modalidad : "tipo"
+            inscripcion ||--o| estado_inscripcion : "estado"
+            inscripcion ||--o{ inscripcion_programa : "incluye"
+            inscripcion ||--o{ documento_inscripcion : "tiene"
+            inscripcion ||--o| apoderado : "tiene"
+
+            inscripcion_programa ||--o| programa : "referencia"
+            documento_inscripcion ||--o| documento : "tipo_doc"
+
+            usuarios ||--o{ historial_accesos : "registra"
+
+            postulante {
+            int id PK
+            char dni UK
+            varchar nombres
+            varchar apellido_paterno
+            varchar apellido_materno
+            date fecha_nacimiento
+            int genero_id FK
+            varchar email UK
+            varchar telefono
+            int ubigeo_id FK
+            }
+
+            inscripcion {
+            int id PK
+            int postulante_id FK
+            int proceso_admision_id FK
+            int modalidad_id FK
+            int estado_inscripcion_id FK
+            varchar codigo_inscripcion UK
+            timestamp fecha_inscripcion
+            }
+
+            programa {
+            int id PK
+            varchar nombre_programa UK
+            varchar codigo UK
+            varchar facultad
+            }
+
+            usuarios {
+            int id_usuario PK
+            varchar username UK
+            varchar email UK
+            varchar password_hash
+            enum rol
+            }
+        </div>
+
+        <h3>4.2 Catálogo de Tablas (22 tablas)</h3>
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Tabla</th>
+                <th>Descripción</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td><code>postulante</code></td>
+                <td>Datos personales de postulantes</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td><code>inscripcion</code></td>
+                <td>Inscripciones de admisión</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td><code>inscripcion_programa</code></td>
+                <td>Programas seleccionados (1ª y 2ª opción)</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td><code>documento_inscripcion</code></td>
+                <td>Documentos cargados</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td><code>apoderado</code></td>
+                <td>Datos de apoderados</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td><code>usuarios</code></td>
+                <td>Usuarios del sistema</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td><code>programa</code></td>
+                <td>Programas académicos</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td><code>proceso_admision</code></td>
+                <td>Periodos de admisión</td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td><code>modalidad</code></td>
+                <td>Ordinario/Exonerado</td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td><code>tipo_exoneracion</code></td>
+                <td>Tipos de exoneración</td>
+            </tr>
+            <tr>
+                <td>11</td>
+                <td><code>estado_inscripcion</code></td>
+                <td>Estados con colores</td>
+            </tr>
+            <tr>
+                <td>12</td>
+                <td><code>documento</code></td>
+                <td>Catálogo de tipos de documento</td>
+            </tr>
+            <tr>
+                <td>13</td>
+                <td><code>genero</code></td>
+                <td>Masculino/Femenino</td>
+            </tr>
+            <tr>
+                <td>14</td>
+                <td><code>ubigeo</code></td>
+                <td>Ubigeos del Perú (~1,875)</td>
+            </tr>
+            <tr>
+                <td>15</td>
+                <td><code>vacantes</code></td>
+                <td>Vacantes por programa</td>
+            </tr>
+            <tr>
+                <td>16</td>
+                <td><code>historial_accesos</code></td>
+                <td>Log de login/logout</td>
+            </tr>
+            <tr>
+                <td>17</td>
+                <td><code>auditoria_general</code></td>
+                <td>Registro de cambios (triggers)</td>
+            </tr>
+            <tr>
+                <td>18</td>
+                <td><code>configuracion</code></td>
+                <td>Parámetros del sistema</td>
+            </tr>
+            <tr>
+                <td>19</td>
+                <td><code>config_backups</code></td>
+                <td>Registro de respaldos</td>
+            </tr>
+            <tr>
+                <td>20</td>
+                <td><code>login_attempts</code></td>
+                <td>Intentos de login</td>
+            </tr>
+            <tr>
+                <td>21</td>
+                <td><code>secuencia_inscripcion</code></td>
+                <td>Secuencia para códigos</td>
+            </tr>
+            <tr>
+                <td>22</td>
+                <td><code>system_logs</code></td>
+                <td>Logs del sistema</td>
+            </tr>
+        </table>
+
+        <h3>4.3 Triggers Implementados (7)</h3>
+        <table>
+            <tr>
+                <th>Tabla</th>
+                <th>Trigger</th>
+                <th>Función</th>
+            </tr>
+            <tr>
+                <td><code>inscripcion</code></td>
+                <td><code>tr_generar_codigo_inscripcion</code></td>
+                <td>Genera código INS-YYYY-XXXXX</td>
+            </tr>
+            <tr>
+                <td><code>inscripcion</code></td>
+                <td><code>tr_inscripcion_audit_insert</code></td>
+                <td>Audita nuevas inscripciones</td>
+            </tr>
+            <tr>
+                <td><code>inscripcion</code></td>
+                <td><code>tr_inscripcion_audit_update</code></td>
+                <td>Audita cambios de estado</td>
+            </tr>
+            <tr>
+                <td><code>inscripcion</code></td>
+                <td><code>tr_inscripcion_audit_delete</code></td>
+                <td>Audita eliminaciones</td>
+            </tr>
+            <tr>
+                <td><code>postulante</code></td>
+                <td><code>tr_postulante_audit_insert</code></td>
+                <td>Audita nuevos postulantes</td>
+            </tr>
+            <tr>
+                <td><code>postulante</code></td>
+                <td><code>tr_postulante_audit_update</code></td>
+                <td>Audita cambios</td>
+            </tr>
+            <tr>
+                <td><code>postulante</code></td>
+                <td><code>tr_postulante_audit_delete</code></td>
+                <td>Audita eliminaciones</td>
+            </tr>
+        </table>
+
+        <h3>4.4 Vistas (6)</h3>
+        <table>
+            <tr>
+                <th>Vista</th>
+                <th>Descripción</th>
+            </tr>
+            <tr>
+                <td><code>v_postulantes_completos</code></td>
+                <td>Postulantes con datos relacionados y edad calculada</td>
+            </tr>
+            <tr>
+                <td><code>v_inscripciones_completas</code></td>
+                <td>Inscripciones con modalidad, proceso, estado</td>
+            </tr>
+            <tr>
+                <td><code>v_documentos_inscripcion</code></td>
+                <td>Documentos por inscripción</td>
+            </tr>
+            <tr>
+                <td><code>v_inscripciones_pendientes</code></td>
+                <td>Documentos pendientes de revisión</td>
+            </tr>
+            <tr>
+                <td><code>v_programas_inscripcion</code></td>
+                <td>Programas por inscripción</td>
+            </tr>
+            <tr>
+                <td><code>v_stats_programas</code></td>
+                <td>Estadísticas por programa</td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <h2 id="api">5. API y Endpoints</h2>
+
+        <h3>5.1 Endpoints Principales</h3>
+        <table>
+            <tr>
+                <th>Método</th>
+                <th>Endpoint</th>
+                <th>Descripción</th>
+            </tr>
+            <tr>
+                <td>POST</td>
+                <td><code>/controllers/guardar_inscripcion.php</code></td>
+                <td>Guardar inscripción completa</td>
+            </tr>
+            <tr>
+                <td>GET</td>
+                <td><code>/controllers/ver_postulantesAJAX.php?action=listar</code></td>
+                <td>Listar postulantes</td>
+            </tr>
+            <tr>
+                <td>POST</td>
+                <td><code>/controllers/ver_postulantesAJAX.php?action=cambiar_estado</code></td>
+                <td>Cambiar estado</td>
+            </tr>
+            <tr>
+                <td>GET</td>
+                <td><code>/controllers/reportesController.php?action=estadisticas_generales</code></td>
+                <td>KPIs</td>
+            </tr>
+            <tr>
+                <td>GET</td>
+                <td><code>/controllers/profileController.php?action=get_profile</code></td>
+                <td>Obtener perfil</td>
+            </tr>
+        </table>
+
+        <h3>5.2 Respuesta Típica</h3>
+        <pre><code>{
+    "success": true,
+    "message": "Inscripcion guardada correctamente.",
+    "inscripcion_id": 123,
+    "postulante_id": 456,
+    "codigo": "INS-2025-00001",
+    "programa_estudio": "Nombre del Programa"
+}</code></pre>
+
+        <hr>
+
+        <h2 id="seguridad">6. Seguridad</h2>
+
+        <h3>6.1 Capas de Seguridad</h3>
+        <div class="mermaid">
+            flowchart TD
+            subgraph L1["Capa 1: HTTP Headers"]
+            H1[X-Frame-Options]
+            H2[X-Content-Type-Options]
+            H3[Content-Security-Policy]
+            end
+
+            subgraph L2["Capa 2: Autenticación"]
+            A1[password_hash / password_verify]
+            A2[Session Regeneration]
+            A3[Rate Limiting - 5 intentos / 15 min]
+            end
+
+            subgraph L3["Capa 3: Autorización"]
+            AU1[Control de Roles]
+            AU2[Verificación de Permisos]
+            end
+
+            subgraph L4["Capa 4: Validación"]
+            V1[CSRF Tokens]
+            V2[Prepared Statements - PDO]
+            V3[Sanitización de Entrada]
+            end
+
+            subgraph L5["Capa 5: Auditoría"]
+            L51[Logging de Accesos]
+            L52[Triggers de Auditoría]
+            end
+
+            Request --> L1 --> L2 --> L3 --> L4 --> L5 --> Response
+        </div>
+
+        <h3>6.2 Implementaciones Clave</h3>
+        <pre><code>// Rate Limiting
+$rateLimiter = new RateLimiter($dbh, 5, 900); // 5 intentos, 15 min
+
+// CSRF Token
+$_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+
+// Password Hashing
+$hash = password_hash($password, PASSWORD_DEFAULT);
+password_verify($input, $hash);
+
+// Prepared Statements
+$stmt = $dbh->prepare("SELECT * FROM usuarios WHERE username = :user");
+$stmt->execute([':user' => $username]);</code></pre>
+
+        <hr>
+
+        <h2 id="instalacion">7. Instalación</h2>
+
+        <h3>7.1 Requisitos</h3>
+        <table>
+            <tr>
+                <th>Componente</th>
+                <th>Mínimo</th>
+                <th>Recomendado</th>
+            </tr>
+            <tr>
+                <td>PHP</td>
+                <td>7.4</td>
+                <td>8.1+</td>
+            </tr>
+            <tr>
+                <td>MySQL/MariaDB</td>
+                <td>5.7 / 10.4</td>
+                <td>8.0 / 10.11</td>
+            </tr>
+            <tr>
+                <td>Apache</td>
+                <td>2.4</td>
+                <td>2.4+</td>
+            </tr>
+            <tr>
+                <td>Extensiones PHP</td>
+                <td colspan="2">pdo, pdo_mysql, gd, mbstring, fileinfo</td>
+            </tr>
+        </table>
+
+        <h3>7.2 Pasos de Instalación</h3>
+        <ol>
+            <li>Copiar archivos a <code>htdocs/PPP/</code></li>
+            <li>Copiar <code>.env.example</code> a <code>.env</code> y configurar credenciales</li>
+            <li>Crear base de datos <code>admisionnos</code></li>
+            <li>Importar <code>admisionnos.sql</code></li>
+            <li>Dar permisos de escritura a <code>uploads/</code>, <code>logs/</code>, <code>backups/</code></li>
+            <li>Acceder a <code>http://localhost/PPP/</code></li>
+        </ol>
+
+
+        <p style="text-align: center; color: var(--muted); margin-top: 3rem;">
+            <strong>Fin de Documentación Técnica</strong><br>
+            Sistema de Admisión NOS v2.0 - Diciembre 2025
+        </p>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+
+</html>
