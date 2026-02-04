@@ -33,9 +33,9 @@ function loadEnv($path) {
 // Cargar variables de entorno
 loadEnv(__DIR__ . '/.env');
 
-// Base URL de la app (ajústalo si cambias la carpeta "PPP")
+// Base URL de la app
 if (!defined('BASE_URL')) {
-    define('BASE_URL', '/PPP/');
+    define('BASE_URL', '/admision/');
 }
 
 // =====================================================
